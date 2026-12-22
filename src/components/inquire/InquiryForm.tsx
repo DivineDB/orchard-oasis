@@ -3,9 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 /**
- * INQUIRE SECTION 1 (Left): Simple Inquiry Form
- * Fields: Name, Phone/Email, Check-in date, Check-out date, Guests,
- * Room preference dropdown, Message, Submit button.
+ * INQUIRE SECTION 1 (Right): Minimal Underline Editorial Inquiry Form
  */
 export function InquiryForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -16,25 +14,23 @@ export function InquiryForm() {
   }
 
   return (
-    <div className="border border-wire-border bg-wire-surface p-6 sm:p-8 space-y-6">
-      <div className="space-y-1">
-        <h2 id="inquiry-form-heading" className="text-xl font-semibold text-wire-ink">
-          [Send an Inquiry]
-        </h2>
-        <p className="text-sm text-wire-muted">
-          [Short 1-line note: share your dates and preferences.]
-        </p>
-      </div>
+    <div className="space-y-8">
+      <h2
+        id="inquiry-form-heading"
+        className="font-editorial font-normal text-[30px] sm:text-[34px] leading-[1.15] tracking-[-0.015em] text-wire-ink"
+      >
+        Get <em className="italic">in</em> touch
+      </h2>
 
       <form
         aria-labelledby="inquiry-form-heading"
         onSubmit={handleSubmit}
-        className="space-y-5"
+        className="space-y-7"
       >
-        <div className="space-y-1.5">
+        <div>
           <label
             htmlFor="inquiry-name"
-            className="block text-sm font-medium text-wire-ink"
+            className="block text-[10px] uppercase tracking-[0.18em] text-[#7c7972] mb-1.5"
           >
             Name <span aria-hidden="true">*</span>
           </label>
@@ -44,135 +40,92 @@ export function InquiryForm() {
             type="text"
             required
             autoComplete="name"
-            placeholder="[Your full name]"
-            className="w-full min-h-[48px] px-3 py-2 text-base bg-wire-bg border border-wire-border text-wire-ink"
+            className="w-full bg-transparent border-0 border-b border-wire-ink/45 rounded-none px-0 py-2 text-[15px] font-editorial text-wire-ink focus:outline-none focus:border-wire-ink transition-colors"
           />
         </div>
 
-        <div className="space-y-1.5">
+        <div>
           <label
-            htmlFor="inquiry-contact"
-            className="block text-sm font-medium text-wire-ink"
+            htmlFor="inquiry-email"
+            className="block text-[10px] uppercase tracking-[0.18em] text-[#7c7972] mb-1.5"
           >
-            Phone or Email <span aria-hidden="true">*</span>
+            E-mail <span aria-hidden="true">*</span>
           </label>
           <input
-            id="inquiry-contact"
-            name="contact"
-            type="text"
+            id="inquiry-email"
+            name="email"
+            type="email"
             required
             autoComplete="email"
-            placeholder="[Phone number or email address]"
-            className="w-full min-h-[48px] px-3 py-2 text-base bg-wire-bg border border-wire-border text-wire-ink"
+            className="w-full bg-transparent border-0 border-b border-wire-ink/45 rounded-none px-0 py-2 text-[15px] font-editorial text-wire-ink focus:outline-none focus:border-wire-ink transition-colors"
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="inquiry-checkin"
-              className="block text-sm font-medium text-wire-ink"
-            >
-              Check-in date
-            </label>
-            <input
-              id="inquiry-checkin"
-              name="checkIn"
-              type="date"
-              className="w-full min-h-[48px] px-3 py-2 text-base bg-wire-bg border border-wire-border text-wire-ink"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor="inquiry-checkout"
-              className="block text-sm font-medium text-wire-ink"
-            >
-              Check-out date
-            </label>
-            <input
-              id="inquiry-checkout"
-              name="checkOut"
-              type="date"
-              className="w-full min-h-[48px] px-3 py-2 text-base bg-wire-bg border border-wire-border text-wire-ink"
-            />
-          </div>
+        <div>
+          <label
+            htmlFor="inquiry-dates"
+            className="block text-[10px] uppercase tracking-[0.18em] text-[#7c7972] mb-1.5"
+          >
+            Preferred Dates &amp; Guests
+          </label>
+          <input
+            id="inquiry-dates"
+            name="dates"
+            type="text"
+            className="w-full bg-transparent border-0 border-b border-wire-ink/45 rounded-none px-0 py-2 text-[15px] font-editorial text-wire-ink focus:outline-none focus:border-wire-ink transition-colors"
+          />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="inquiry-guests"
-              className="block text-sm font-medium text-wire-ink"
-            >
-              Guests
-            </label>
-            <input
-              id="inquiry-guests"
-              name="guests"
-              type="text"
-              inputMode="numeric"
-              placeholder="[e.g., 2 adults, 1 child]"
-              className="w-full min-h-[48px] px-3 py-2 text-base bg-wire-bg border border-wire-border text-wire-ink"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor="inquiry-room"
-              className="block text-sm font-medium text-wire-ink"
-            >
-              Room preference
-            </label>
-            <select
-              id="inquiry-room"
-              name="roomPreference"
-              defaultValue=""
-              className="w-full min-h-[48px] px-3 py-2 text-base bg-wire-bg border border-wire-border text-wire-ink"
-            >
-              <option value="">[Select a room / No preference]</option>
-              <option value="room-1">[Room 1 Name]</option>
-              <option value="room-2">[Room 2 Name]</option>
-              <option value="room-3">[Room 3 Name]</option>
-              <option value="entire-property">[Entire Property]</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
+        <div>
           <label
             htmlFor="inquiry-message"
-            className="block text-sm font-medium text-wire-ink"
+            className="block text-[10px] uppercase tracking-[0.18em] text-[#7c7972] mb-1.5"
           >
             Message
           </label>
           <textarea
             id="inquiry-message"
             name="message"
-            rows={4}
-            placeholder="[Any questions, dietary notes, or arrival details]"
-            className="w-full p-3 text-base bg-wire-bg border border-wire-border text-wire-ink"
+            rows={3}
+            className="w-full bg-transparent border-0 border-b border-wire-ink/45 rounded-none px-0 py-2 text-[15px] font-editorial text-wire-ink resize-none focus:outline-none focus:border-wire-ink transition-colors"
           />
         </div>
 
-        <button
-          type="submit"
-          className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 bg-wire-ink text-wire-surface border border-wire-ink text-sm font-medium cursor-pointer"
-        >
-          Submit Inquiry
-        </button>
+        <div>
+          <label
+            htmlFor="inquiry-source"
+            className="block text-[10px] uppercase tracking-[0.18em] text-[#7c7972] mb-1.5"
+          >
+            How did you find us?
+          </label>
+          <input
+            id="inquiry-source"
+            name="source"
+            type="text"
+            className="w-full bg-transparent border-0 border-b border-wire-ink/45 rounded-none px-0 py-2 text-[15px] font-editorial text-wire-ink focus:outline-none focus:border-wire-ink transition-colors"
+          />
+        </div>
+
+        <div className="pt-2">
+          <button
+            type="submit"
+            className="w-full h-11 rounded-full border border-wire-ink/65 bg-transparent text-wire-ink text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors cursor-pointer"
+          >
+            Send
+          </button>
+        </div>
 
         {submitted && (
           <p
             role="status"
             aria-live="polite"
-            className="p-3 border border-wire-border bg-wire-bg text-sm text-wire-ink"
+            className="pt-2 font-editorial text-[14px] text-[#3a3834] border-t border-wire-border"
           >
-            [Wireframe confirmation: form submission captured locally.]
+            Thank you—your inquiry has been noted. We&apos;ll get back to you
+            shortly at your email address.
           </p>
         )}
       </form>
     </div>
   );
 }
-

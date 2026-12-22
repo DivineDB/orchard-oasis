@@ -1,63 +1,86 @@
+import { MapPin, MessageCircle } from "lucide-react";
+
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=The+Orchard+Oasis,+144+Bhatt+Estate,+Darima,+Mukteshwar,+Uttarakhand";
+
 /**
- * INQUIRE SECTION 1 (Right): Direct Contact Panel
- * Prominent WhatsApp button slot, Email (orchardoasismkt@gmail.com),
- * Phone slot, and short note on response time.
+ * INQUIRE SECTION 1 (Left): Editorial Contact Info
+ * Mirrors the calm, airy typography and bottom email + social icon stack.
  */
 export function DirectContactPanel() {
   return (
-    <aside className="border border-wire-border bg-wire-surface p-6 sm:p-8 space-y-6">
-      <div className="space-y-1">
-        <h2 className="text-xl font-semibold text-wire-ink">
-          [Direct Contact]
-        </h2>
-        <p className="text-sm text-wire-muted">
-          [Short note on typical response time, e.g., usually replies within a
-          few hours.]
+    <aside className="flex flex-col justify-between space-y-12 md:space-y-20">
+      <div className="space-y-6">
+        <h1 className="font-editorial font-normal text-[30px] sm:text-[34px] leading-[1.15] tracking-[-0.015em] text-wire-ink">
+          Contact <em className="italic">info</em>
+        </h1>
+
+        <p className="font-editorial text-[14.5px] leading-[1.7] text-[#45433e] max-w-[34ch]">
+          Use the form to share your dates or ask anything about the stay. We
+          usually reply within a few hours—whether you&apos;re planning a quiet
+          weekend, a longer retreat, or a family gathering in the hills.
         </p>
       </div>
 
-      {/* Prominent WhatsApp Button Slot */}
-      <div>
-        <a
-          href="#whatsapp-placeholder"
-          className="inline-flex items-center justify-center w-full min-h-[48px] px-6 py-3 bg-wire-ink text-wire-surface border border-wire-ink text-sm font-medium"
-        >
-          [WhatsApp Us Directly]
-        </a>
-      </div>
-
-      <dl className="space-y-4 border-t border-wire-border pt-5 text-sm">
-        <div className="space-y-1">
-          <dt className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
+      <div className="space-y-9">
+        <div className="space-y-2">
+          <p className="text-[10px] uppercase tracking-[0.18em] text-[#8c8a84]">
             Email
-          </dt>
-          <dd>
+          </p>
+          <a
+            href="mailto:orchardoasismkt@gmail.com"
+            className="font-editorial text-[15px] text-wire-ink hover:underline underline-offset-4"
+          >
+            orchardoasismkt@gmail.com
+          </a>
+        </div>
+
+        <div className="space-y-3">
+          <p className="text-[10px] uppercase tracking-[0.18em] text-[#8c8a84]">
+            Connect
+          </p>
+          <div className="flex items-center gap-3">
             <a
-              href="mailto:orchardoasismkt@gmail.com"
-              className="text-wire-ink underline underline-offset-4"
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Orchard Oasis on Instagram"
+              className="w-8 h-8 rounded-full border border-wire-ink/55 inline-flex items-center justify-center text-wire-ink hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors"
             >
-              orchardoasismkt@gmail.com
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-3.5 h-3.5"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+              </svg>
             </a>
-          </dd>
+            <a
+              href="#whatsapp"
+              aria-label="Message Orchard Oasis on WhatsApp"
+              className="w-8 h-8 rounded-full border border-wire-ink/55 inline-flex items-center justify-center text-wire-ink hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors"
+            >
+              <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
+            </a>
+            <a
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Orchard Oasis on Google Maps"
+              className="w-8 h-8 rounded-full border border-wire-ink/55 inline-flex items-center justify-center text-wire-ink hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors"
+            >
+              <MapPin className="w-3.5 h-3.5" strokeWidth={1.5} />
+            </a>
+          </div>
         </div>
-
-        <div className="space-y-1">
-          <dt className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
-            Phone
-          </dt>
-          <dd className="text-wire-muted">[+91 XXXXX XXXXX — Phone slot]</dd>
-        </div>
-
-        <div className="space-y-1">
-          <dt className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
-            Location
-          </dt>
-          <dd className="text-wire-muted">
-            [Orchard Oasis, Mukteshwar, Nainital, Uttarakhand]
-          </dd>
-        </div>
-      </dl>
+      </div>
     </aside>
   );
 }
-
