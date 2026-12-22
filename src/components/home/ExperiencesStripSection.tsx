@@ -1,42 +1,236 @@
-import { WireframeMediaSlot } from "@/components/ui/WireframeMediaSlot";
+"use client";
 
-const EXPERIENCES = [
-  { id: "exp-1", label: "Orchard Walks" },
-  { id: "exp-2", label: "Bonfires" },
-  { id: "exp-3", label: "Home-Cooked Meals" },
-  { id: "exp-4", label: "Views" },
-] as const;
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+const EDITORIAL_FILTER = "[filter:saturate(0.82)_contrast(0.95)_sepia(8%)]";
+
+function useReveal(threshold = 0.14) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold, rootMargin: "0px 0px -32px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  return { ref, visible };
+}
+
+function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const { ref, visible } = useReveal();
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 /**
- * HOME SECTION 4: Life at the Orchard (Experiences Strip)
- * 4-column horizontal grid (2x2 on mobile) for image + short label slots.
+ * HOME SECTION 3: Life at the Orchard (Statement)
+ * Asymmetric Japanese editorial magazine layout on warm sage-cream (#EAECE6).
+ * Strictly left-aligned typography with 2-line headline aligned to the eyebrow
+ * and 3 captionless, sharp-cornered photos with a cohesive warm muted tone.
  */
 export function ExperiencesStripSection() {
   return (
-    <section className="border-b border-wire-border py-12 md:py-16">
-      <div className="wire-container space-y-8">
-        <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
-            [Section Label: Life at the Orchard]
-          </p>
-          <h2 className="text-xl sm:text-2xl font-semibold text-wire-ink">
-            [Experiences Strip Heading]
-          </h2>
-        </div>
+    <section
+      id="life-at-the-orchard"
+      aria-label="Life at the Orchard"
+      className="relative w-full bg-[#EAECE6] border-b border-wire-border pt-20 pb-20 md:pt-28 md:pb-28 overflow-x-clip"
+    >
+      {/* Desktop Asymmetric Editorial Canvas (lg+) */}
+      <div className="hidden lg:block relative max-w-[1440px] mx-auto">
+        {/* Photo 1: Top-Right tall portrait */}
+        <Reveal
+          delay={120}
+          className="absolute right-6 xl:right-12 -top-8 xl:-top-16 w-[300px] xl:w-[340px]"
+        >
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#d8d9d2]">
+            <Image
+              src="/img/hero-day.webp"
+              alt="Stone cottage nestled among terraced orchards and pine hillsides in Mukteshwar"
+              fill
+              quality={88}
+              sizes="(min-width: 1280px) 340px, 300px"
+              className={`object-cover rounded-none ${EDITORIAL_FILTER}`}
+            />
+          </div>
+        </Reveal>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {EXPERIENCES.map((item) => (
-            <div key={item.id} className="space-y-2.5">
-              <WireframeMediaSlot
-                label={`[${item.label} Photo — 1:1]`}
-                className="aspect-square"
+        {/* Photo 2: Mid-Left edge bleed, flush against the far-left edge */}
+        <Reveal
+          delay={180}
+          className="absolute left-0 top-[42%] w-[200px] xl:w-[230px]"
+        >
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#d8d9d2]">
+            <Image
+              src="/img/hero-night.webp"
+              alt="Stone veranda warmly lit at night at Orchard Oasis"
+              fill
+              quality={86}
+              sizes="(min-width: 1280px) 230px, 200px"
+              className={`object-cover rounded-none ${EDITORIAL_FILTER}`}
+            />
+          </div>
+        </Reveal>
+
+        {/* Left-Aligned Text Hierarchy */}
+        <div className="relative z-10 text-left">
+          {/* Eyebrow + 2-Line Headline sharing the same left edge */}
+          <Reveal className="ml-[15%] w-auto max-w-xl">
+            <p className="text-[10.5px] xl:text-[11px] font-medium tracking-[0.16em] uppercase text-[#3B3934]">
+              — LIFE AT THE ORCHARD
+            </p>
+            <h2 className="mt-8 xl:mt-10 font-editorial font-normal text-[34px] xl:text-[42px] leading-[1.2] tracking-[-0.015em] text-[#2B2824]">
+              <span className="block md:whitespace-nowrap">Unhurried days,</span>
+              <span className="block md:whitespace-nowrap">
+                shaped by the orchard.
+              </span>
+            </h2>
+          </Reveal>
+
+          {/* Body Copy: Narrow column shifted right (~32% from left edge) */}
+          <Reveal
+            delay={120}
+            className="ml-[32%] mt-12 xl:mt-16 w-[280px] xl:w-[320px] space-y-6 text-[12px] xl:text-[13px] leading-relaxed text-[#4A443E]"
+          >
+            <p>
+              A stay here is simple, quiet, and deeply tied to the hillside
+              around it.
+            </p>
+            <p>
+              Mornings begin slowly with orchard walks along stone terraces,
+              cool pine air, and drifting mist across the Kumaon valley.
+            </p>
+            <p>
+              Afternoons belong to unhurried reading and warm home-cooked meals
+              carried straight from the kitchen to the sunlit veranda.
+            </p>
+            <p>
+              As dusk settles over Mukteshwar, the house grows quiet beneath
+              wide mountain skies—inviting you to linger a little longer.
+            </p>
+          </Reveal>
+
+          {/* Photo 3: Bottom-Right peek sitting flush along the section bottom edge */}
+          <Reveal
+            delay={180}
+            className="ml-[58%] mt-20 xl:mt-24 -mb-20 md:-mb-28 w-[220px] xl:w-[260px]"
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none bg-[#d8d9d2]">
+              <Image
+                src="/img/porch.webp"
+                alt="Quiet sunlit veranda surrounded by potted plants and garden lawn"
+                fill
+                quality={86}
+                sizes="(min-width: 1280px) 260px, 220px"
+                className={`object-cover rounded-none ${EDITORIAL_FILTER}`}
               />
-              <p className="text-sm font-medium text-wire-ink">{item.label}</p>
             </div>
-          ))}
+          </Reveal>
         </div>
+      </div>
+
+      {/* Mobile & Tablet Clean Left-Aligned Stack (< lg) */}
+      <div className="lg:hidden space-y-10 text-left">
+        {/* 1. Eyebrow + Headline */}
+        <Reveal className="px-5 sm:px-8 space-y-5">
+          <p className="text-[10.5px] font-medium tracking-[0.16em] uppercase text-[#3B3934]">
+            — LIFE AT THE ORCHARD
+          </p>
+          <h2 className="font-editorial font-normal text-[32px] sm:text-[38px] leading-[1.2] tracking-[-0.015em] text-[#2B2824]">
+            <span className="block md:whitespace-nowrap">Unhurried days,</span>
+            <span className="block md:whitespace-nowrap">
+              shaped by the orchard.
+            </span>
+          </h2>
+        </Reveal>
+
+        {/* 2. Top-Right Photo (right-offset 85% width) */}
+        <Reveal delay={80} className="w-[85%] ml-auto">
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#d8d9d2]">
+            <Image
+              src="/img/hero-day.webp"
+              alt="Stone cottage nestled among terraced orchards and pine hillsides in Mukteshwar"
+              fill
+              quality={86}
+              sizes="85vw"
+              className={`object-cover rounded-none ${EDITORIAL_FILTER}`}
+            />
+          </div>
+        </Reveal>
+
+        {/* 3. Micro-paragraphs */}
+        <Reveal
+          delay={120}
+          className="px-5 sm:px-8 max-w-[320px] sm:max-w-[380px] space-y-5 text-[13px] leading-relaxed text-[#4A443E]"
+        >
+          <p>
+            A stay here is simple, quiet, and deeply tied to the hillside around
+            it.
+          </p>
+          <p>
+            Mornings begin slowly with orchard walks along stone terraces, cool
+            pine air, and drifting mist across the Kumaon valley.
+          </p>
+          <p>
+            Afternoons belong to unhurried reading and warm home-cooked meals
+            carried straight from the kitchen to the sunlit veranda.
+          </p>
+          <p>
+            As dusk settles over Mukteshwar, the house grows quiet beneath wide
+            mountain skies—inviting you to linger a little longer.
+          </p>
+        </Reveal>
+
+        {/* 4. Mid-Left Photo (flush left, ~70% width) */}
+        <Reveal delay={160} className="w-[70%] mr-auto">
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#d8d9d2]">
+            <Image
+              src="/img/hero-night.webp"
+              alt="Stone veranda warmly lit at night at Orchard Oasis"
+              fill
+              quality={86}
+              sizes="70vw"
+              className={`object-cover rounded-none ${EDITORIAL_FILTER}`}
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
-

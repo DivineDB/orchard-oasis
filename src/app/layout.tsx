@@ -1,9 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Newsreader } from "next/font/google";
+import { Caveat, Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileWhatsAppButton } from "@/components/layout/MobileWhatsAppButton";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+});
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -36,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${caveat.variable}`}>
       <body className="min-h-dvh flex flex-col bg-wire-bg text-wire-ink font-sans antialiased">
         {/* Sticky Top Navigation */}
         <SiteHeader />

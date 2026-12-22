@@ -1,28 +1,38 @@
 import Image from "next/image";
+import {
+  FallingOrchardLeaves,
+  OrchardScrollReveal,
+} from "@/components/home/OrchardScrollReveal";
 
 /**
- * HOME SECTION 2: Intro / The Vibe
- * Minimalist editorial print layout: portrait photo on the left with FIG. 01
- * marker, bottom-aligned justified copy with short hairline rule on the right.
+ * HOME SECTION 2: Orchard Story / The Vibe
+ * Minimalist editorial print layout on warm cream (#FAF7F2): portrait dusk
+ * photo on the left (z-10) with subtle rotated FIG. 01 marker, un-hyphenated
+ * story copy column (z-20), sumi-e orchard tree anchored flush to the bottom
+ * edge (z-0), and a dedicated falling-leaves overlay passing in front of
+ * everything (z-30).
  */
 export function IntroVibeSection() {
   return (
     <section
       id="the-vibe"
       aria-label="The Vibe at Orchard Oasis"
-      className="bg-[#ece6d8] border-b border-wire-border py-16 sm:py-20 lg:py-28"
+      className="relative overflow-hidden bg-[#FAF7F2] border-b border-wire-border pt-16 pb-20 sm:pt-20 sm:pb-24 lg:py-28"
     >
-      <div className="wire-container">
-        <div className="mx-auto max-w-[920px] grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-end">
-          {/* Left: Tall Portrait Photo + tiny rotated FIG. 01 marker */}
-          <div className="md:col-span-6 flex items-start gap-2.5">
+      {/* Background layer: sumi-e botanical orchard tree */}
+      <OrchardScrollReveal />
+
+      <div className="relative wire-container">
+        <div className="mx-auto max-w-[960px] grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-10 lg:gap-12 items-end">
+          {/* 1. Left: Tall Portrait Photo + subtle rotated FIG. 01 marker (z-10) */}
+          <div className="relative z-10 md:col-span-6 flex items-start gap-2.5">
             <div className="relative flex-1 aspect-[2/3] bg-wire-slot overflow-hidden">
               <Image
                 src="/img/lane.webp"
                 alt="Evening garden lamps glowing along the stone veranda and orchard path at Orchard Oasis, Mukteshwar"
                 fill
                 quality={90}
-                sizes="(max-width: 768px) 100vw, 420px"
+                sizes="(max-width: 768px) 100vw, 430px"
                 className="object-cover"
               />
             </div>
@@ -38,13 +48,13 @@ export function IntroVibeSection() {
             </span>
           </div>
 
-          {/* Right: Bottom-aligned justified editorial text */}
-          <div className="md:col-span-6 md:pb-1 lg:pl-4 max-w-[38ch]">
+          {/* 2. Right: Bottom-aligned editorial story copy (z-20) */}
+          <div className="relative z-20 md:col-span-6 md:pb-1 lg:pl-2 max-w-[360px]">
             <div
               aria-hidden="true"
-              className="w-16 h-[1px] bg-wire-ink/75 mb-5"
+              className="w-14 h-[1px] bg-[#3E3832]/50 mb-6"
             />
-            <div className="space-y-3 text-[13.5px] sm:text-[14px] font-medium leading-[1.52] text-[#1f1e1b] text-justify hyphens-auto">
+            <div className="space-y-4 text-[14px] sm:text-[14.5px] font-normal leading-relaxed text-[#252320] text-left hyphens-none">
               <p>
                 Orchard Oasis is a quiet stone homestay tucked on a forested
                 ridge in Mukteshwar, shaped around the slow rhythm of the
@@ -67,6 +77,9 @@ export function IntroVibeSection() {
           </div>
         </div>
       </div>
+
+      {/* Foreground layer: drifting sage & dry leaves passing in front of photo & copy */}
+      <FallingOrchardLeaves />
     </section>
   );
 }

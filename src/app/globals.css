@@ -8,7 +8,7 @@
   --color-wire-ink: #1c1b19;
   --color-wire-muted: #5c5a54;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-editorial: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-hand: var(--font-caveat), cursive;
 }
@@ -22,6 +22,12 @@
 
 .paper-texture-slate {
   background-color: #a9b7c4;
+  background-image: url("/img/natural-paper.png");
+  background-repeat: repeat;
+}
+
+.paper-texture-sage {
+  background-color: #e0e3db;
   background-image: url("/img/natural-paper.png");
   background-repeat: repeat;
 }
@@ -48,18 +54,145 @@
   }
 }
 
-/* Minimal transparent global scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(28, 27, 25, 0.22) transparent;
+/* Subtle orchard tree wind sway, fruit pendulum bob & falling leaves */
+@keyframes orchardTreeSway {
+  0%,
+  100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+@keyframes orchardFruitBob {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes orchardLeafFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0px, -24px, 0) rotate(-24deg);
+  }
+  12% {
+    opacity: var(--leaf-opacity, 0.72);
+  }
+  38% {
+    opacity: var(--leaf-opacity, 0.68);
+    transform: translate3d(calc(var(--drift-x, -280px) * 0.34), 195px, 0)
+      rotate(56deg);
+  }
+  65% {
+    opacity: calc(var(--leaf-opacity, 0.66) * 0.8);
+    transform: translate3d(calc(var(--drift-x, -280px) * 0.68), 375px, 0)
+      rotate(112deg);
+  }
+  88% {
+    opacity: calc(var(--leaf-opacity, 0.65) * 0.42);
+    transform: translate3d(calc(var(--drift-x, -280px) * 0.9), 515px, 0)
+      rotate(164deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, -280px), 600px, 0) rotate(196deg);
+  }
+}
+
+.orchard-tree-sway {
+  transform-origin: bottom center;
+  animation: orchardTreeSway 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Faint calm wind sways for the continuous two-section Orchard Story */
+@keyframes orchardLeftTreeSway {
+  0%,
+  100% {
+    transform: rotate(-0.45deg);
+  }
+  50% {
+    transform: rotate(0.45deg);
+  }
+}
+
+@keyframes orchardBranchRightSway {
+  0%,
+  100% {
+    transform: rotate(0.55deg);
+  }
+  50% {
+    transform: rotate(-0.55deg);
+  }
+}
+
+.orchard-left-sway {
+  transform-origin: bottom left;
+  animation: orchardLeftTreeSway 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+.orchard-branch-sway {
+  transform-origin: right center;
+  animation: orchardBranchRightSway 11s ease-in-out -3s infinite;
+  will-change: transform;
+}
+
+.orchard-fruit-bob {
+  transform-origin: 50% 8%;
+  animation: orchardFruitBob var(--bob-dur, 4.8s) ease-in-out
+    var(--bob-delay, 0s) infinite;
+}
+
+.orchard-falling-leaf {
+  animation: orchardLeafFall var(--fall-dur, 11.5s) linear
+    var(--fall-delay, 0s) infinite;
+  filter: drop-shadow(0 3px 4px rgba(45, 38, 30, 0.12));
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orchard-tree-sway,
+  .orchard-left-sway,
+  .orchard-branch-sway,
+  .orchard-fruit-bob {
+    animation: none;
+  }
+  .orchard-falling-leaf {
+    display: none;
+  }
+}
+
+/* Minimal transparent global scrollbar (no white track box) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(28, 27, 25, 0.22) transparent;
+  }
 }
 
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-corner {
+  background: transparent;
+  border: none;
+  display: none;
 }
 
 ::-webkit-scrollbar-track {
+  display: block;
   background: transparent;
 }
 
@@ -70,10 +203,6 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(28, 27, 25, 0.4);
-}
-
-::-webkit-scrollbar-corner {
-  background: transparent;
 }
 
 @layer base {
