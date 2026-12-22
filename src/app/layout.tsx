@@ -1,24 +1,27 @@
-import type { Metadata } from "next";
-import { Almarai, Instrument_Serif } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Newsreader } from "next/font/google";
 import "./globals.css";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { MobileWhatsAppButton } from "@/components/layout/MobileWhatsAppButton";
 
-const almarai = Almarai({
-  variable: "--font-almarai",
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500"],
   style: ["normal", "italic"],
+  variable: "--font-newsreader",
 });
 
 export const metadata: Metadata = {
-  title: "Orchard Oasis | Mountain Retreat",
+  title: "Orchard Oasis Mukteshwar — Wireframe",
   description:
-    "Orchard Oasis - Cottage & Orchard Retreat. A mountain home surrounded by apple, apricot, peach and walnut orchards with valley sunsets and warm hospitality.",
+    "Low-fidelity wireframe skeleton for Orchard Oasis Mukteshwar homestay showcase and inquiry site.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -27,12 +30,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${almarai.variable} ${instrumentSerif.variable} scroll-smooth antialiased`}
-    >
-      <body className="min-h-screen bg-cocoa font-sans text-primary overflow-x-hidden">
-        {children}
+    <html lang="en" className={newsreader.variable}>
+      <body className="min-h-dvh flex flex-col bg-wire-bg text-wire-ink font-sans antialiased">
+        {/* Sticky Top Navigation */}
+        <SiteHeader />
+
+        {/* Main Page Content */}
+        <main className="flex-1">{children}</main>
+
+        {/* 3-Column Site Footer */}
+        <SiteFooter />
+
+        {/* Floating WhatsApp Button (Mobile Only) */}
+        <MobileWhatsAppButton />
       </body>
     </html>
   );

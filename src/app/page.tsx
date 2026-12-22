@@ -1,31 +1,21 @@
-import {
-  ArrivalSection,
-  CtaBanner,
-  Footer,
-} from "@/components/ArrivalAndFooter";
-import { ExperiencesSection } from "@/components/ExperiencesSection";
-import { GallerySection } from "@/components/GallerySection";
-import { GuestNotesSection } from "@/components/GuestNotesSection";
-import { Hero } from "@/components/Hero";
-import { RoomsSection } from "@/components/RoomsSection";
-import { StayEstimator } from "@/components/StayEstimator";
-import { StorySection } from "@/components/StorySection";
-import { WorkRetreatSection } from "@/components/WorkRetreatSection";
+import { HeroSection } from "@/components/home/HeroSection";
+import { IntroVibeSection } from "@/components/home/IntroVibeSection";
+import { StayPreviewSection } from "@/components/home/StayPreviewSection";
+import { ExperiencesStripSection } from "@/components/home/ExperiencesStripSection";
+import { GuestReviewsSection } from "@/components/home/GuestReviewsSection";
+import { LocationTeaserSection } from "@/components/home/LocationTeaserSection";
+import { FinalInquiryBanner } from "@/components/home/FinalInquiryBanner";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <main className="bg-cocoa">
-      <Hero />
-      <StorySection />
-      <RoomsSection />
-      <ExperiencesSection />
-      <WorkRetreatSection />
-      <GallerySection />
-      <StayEstimator />
-      <GuestNotesSection />
-      <ArrivalSection />
-      <CtaBanner />
-      <Footer />
-    </main>
+    <>
+      <HeroSection />
+      <IntroVibeSection />
+      <StayPreviewSection />
+      <ExperiencesStripSection />
+      <GuestReviewsSection />
+      <LocationTeaserSection />
+      <FinalInquiryBanner />
+    </>
   );
 }

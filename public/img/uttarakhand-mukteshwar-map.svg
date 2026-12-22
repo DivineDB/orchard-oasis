@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" fill="none" role="img" aria-label="Map of Uttarakhand highlighting Dehradun and Mukteshwar in Nainital district">
+  <!-- Uttarakhand State Map (Left / Upper) -->
+  <g stroke="#6b665f" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Base state fill (semi-transparent so sky shows softly behind on overlap) -->
+    <path
+      d="M72 58 L84 44 L98 34 L118 24 L138 22 L152 32 L166 26 L184 36 L196 32 L214 44 L232 48 L248 60 L264 66 L278 78 L286 94 L278 110 L272 126 L278 142 L268 158 L256 172 L252 190 L242 206 L224 212 L206 222 L186 218 L168 206 L148 204 L128 192 L114 176 L96 168 L82 152 L66 138 L52 126 L44 108 L54 92 L48 76 L62 66 Z"
+      fill="#faf8f5"
+      fill-opacity="0.72"
+    />
+
+    <!-- District boundaries (13 districts of Uttarakhand) -->
+    <!-- Uttarkashi / Dehradun / Tehri / Haridwar -->
+    <path d="M48 76 L72 86 L88 76 L108 82 L124 66 L138 22" stroke-opacity="0.55" />
+    <path d="M54 92 L76 104 L94 118 L82 152" stroke-opacity="0.55" />
+    <path d="M72 86 L86 102 L108 106 L128 96 L108 82" stroke-opacity="0.55" />
+    <path d="M66 138 L94 128 L112 138 L114 176" stroke-opacity="0.55" />
+    <!-- Tehri / Rudraprayag / Chamoli -->
+    <path d="M124 66 L146 78 L162 64 L184 36" stroke-opacity="0.55" />
+    <path d="M108 106 L132 118 L152 104 L146 78" stroke-opacity="0.55" />
+    <path d="M162 64 L178 88 L206 94 L214 44" stroke-opacity="0.55" />
+    <!-- Pauri Garhwal -->
+    <path d="M112 138 L142 138 L162 122 L152 104" stroke-opacity="0.55" />
+    <path d="M142 138 L156 164 L174 158 L162 122" stroke-opacity="0.55" />
+    <!-- Bageshwar / Pithoragarh / Almora -->
+    <path d="M178 88 L188 118 L216 118 L228 98 L206 94" stroke-opacity="0.55" />
+    <path d="M228 98 L254 106 L278 78" stroke-opacity="0.55" />
+    <path d="M162 122 L192 134 L218 142 L216 118" stroke-opacity="0.55" />
+    <!-- Almora / Champawat / Udham Singh Nagar -->
+    <path d="M218 142 L248 148 L268 158" stroke-opacity="0.55" />
+    <path d="M218 142 L228 168 L256 172" stroke-opacity="0.55" />
+    <path d="M156 164 L168 184 L196 188 L224 212" stroke-opacity="0.55" />
+
+    <!-- Dehradun Highlight (Northwest) -->
+    <path
+      d="M54 92 L72 86 L86 102 L76 104 L62 102 Z"
+      fill="#7d7770"
+      stroke="#3d3a36"
+      stroke-width="1"
+    />
+
+    <!-- Nainital District Highlight (South-Central Kumaon) -->
+    <path
+      d="M156 164 L174 158 L202 152 L222 162 L218 182 L196 188 L168 184 Z"
+      fill="#7d7770"
+      stroke="#2b2926"
+      stroke-width="1.15"
+    />
+  </g>
+
+  <!-- State Map Labels -->
+  <text x="88" y="106" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#4a4742">Dehradun</text>
+  <text x="196" y="202" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#1c1b19">Mukteshwar</text>
+  <text x="196" y="213" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8.5" fill="#5c5a54">Nainital, UK</text>
+
+  <!-- Zoomed-in Nainital / Mukteshwar Region Silhouette (Right / Lower) -->
+  <g transform="translate(278, 134)">
+    <path
+      d="M18 42 L34 22 L56 16 L76 6 L98 14 L116 8 L138 22 L152 44 L144 68 L132 82 L114 96 L92 102 L68 94 L48 84 L28 74 L12 58 Z"
+      fill="#8f8880"
+    />
+    <!-- Internal sub-region lines -->
+    <path d="M56 16 L68 54 L48 84" stroke="#faf8f5" stroke-width="0.9" stroke-opacity="0.75" />
+    <path d="M98 14 L92 52 L132 82" stroke="#faf8f5" stroke-width="0.9" stroke-opacity="0.75" />
+    <path d="M12 58 L68 54 L152 44" stroke="#faf8f5" stroke-width="0.9" stroke-opacity="0.75" />
+
+    <!-- Local landmarks -->
+    <text x="44" y="47" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7.5" fill="#faf8f5" fill-opacity="0.9">Nainital</text>
+    <text x="68" y="72" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7.5" fill="#faf8f5" fill-opacity="0.9">Bhimtal</text>
+    <circle cx="110" cy="36" r="2.8" fill="#faf8f5" stroke="#2b2926" stroke-width="1" />
+    <text x="112" y="29" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#faf8f5">Mukteshwar</text>
+  </g>
+</svg>
