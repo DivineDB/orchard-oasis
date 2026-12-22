@@ -1,33 +1,72 @@
-import { WireframeMediaSlot } from "@/components/ui/WireframeMediaSlot";
+import Image from "next/image";
 
 /**
  * HOME SECTION 2: Intro / The Vibe
- * 2-column split: 2–3 sentence text block + 1 image placeholder.
+ * Minimalist editorial print layout: portrait photo on the left with FIG. 01
+ * marker, bottom-aligned justified copy with short hairline rule on the right.
  */
 export function IntroVibeSection() {
   return (
-    <section className="border-b border-wire-border py-12 md:py-16">
-      <div className="wire-container grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <div className="space-y-4">
-          <p className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
-            [Section Label: The Vibe]
-          </p>
-          <h2 className="text-xl sm:text-2xl font-semibold text-wire-ink">
-            [Short intro heading]
-          </h2>
-          <p className="text-base text-wire-muted leading-relaxed">
-            [2–3 sentence text block placeholder describing the pace of the
-            homestay, the orchard surroundings, and what guests can expect
-            during their stay.]
-          </p>
-        </div>
+    <section
+      id="the-vibe"
+      aria-label="The Vibe at Orchard Oasis"
+      className="bg-[#ece6d8] border-b border-wire-border py-16 sm:py-20 lg:py-28"
+    >
+      <div className="wire-container">
+        <div className="mx-auto max-w-[920px] grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-end">
+          {/* Left: Tall Portrait Photo + tiny rotated FIG. 01 marker */}
+          <div className="md:col-span-6 flex items-start gap-2.5">
+            <div className="relative flex-1 aspect-[2/3] bg-wire-slot overflow-hidden">
+              <Image
+                src="/img/lane.webp"
+                alt="Evening garden lamps glowing along the stone veranda and orchard path at Orchard Oasis, Mukteshwar"
+                fill
+                quality={90}
+                sizes="(max-width: 768px) 100vw, 420px"
+                className="object-cover"
+              />
+            </div>
+            <span
+              aria-hidden="true"
+              className="hidden sm:inline-block font-mono text-[9px] tracking-[0.2em] uppercase text-wire-muted select-none pt-1"
+              style={{
+                writingMode: "vertical-rl",
+                transform: "rotate(180deg)",
+              }}
+            >
+              Fig. 01
+            </span>
+          </div>
 
-        <WireframeMediaSlot
-          label="[Intro / Property Photo — 4:3]"
-          className="aspect-[4/3]"
-        />
+          {/* Right: Bottom-aligned justified editorial text */}
+          <div className="md:col-span-6 md:pb-1 lg:pl-4 max-w-[38ch]">
+            <div
+              aria-hidden="true"
+              className="w-16 h-[1px] bg-wire-ink/75 mb-5"
+            />
+            <div className="space-y-3 text-[13.5px] sm:text-[14px] font-medium leading-[1.52] text-[#1f1e1b] text-justify hyphens-auto">
+              <p>
+                Orchard Oasis is a quiet stone homestay tucked on a forested
+                ridge in Mukteshwar, shaped around the slow rhythm of the
+                Kumaon hills.
+              </p>
+              <p>
+                Days begin early here—mist drifting across the valley, kettle
+                tea on the veranda, and sunlight filtering through apple, plum,
+                and peach trees just outside the door. Nothing asks you to
+                hurry; the house is built for unhurried reading, long hillside
+                walks, and afternoons spent listening to the wind in the pines.
+              </p>
+              <p>
+                By dusk, garden lamps flicker along the stone walls and dinner
+                arrives warm from the kitchen. Whether you stay for a weekend
+                or a week, it feels less like a hotel and more like a calm
+                mountain home you were already invited into.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
-

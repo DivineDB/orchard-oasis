@@ -1,67 +1,142 @@
-const NEARBY_SPOTS = [
+import Image from "next/image";
+
+interface NearbySpot {
+  id: string;
+  title: string;
+  locationLine1: string;
+  locationLine2: string;
+  distance: string;
+  driveTime: string;
+  bestTime: string;
+  image: string;
+  imageAlt: string;
+  description: string;
+}
+
+const NEARBY_SPOTS: readonly NearbySpot[] = [
   {
-    id: "spot-1",
-    name: "[Nearby Spot 1 — e.g., Chauli Ki Jali]",
-    note: "[Short 1-line note on what it is.]",
-    driveTime: "[Drive time: e.g., 15 mins]",
+    id: "chauli-ki-jali",
+    title: "Chauli Ki Jali",
+    locationLine1: "Mukteshwar Ridge,",
+    locationLine2: "Uttarakhand",
+    distance: "6 km",
+    driveTime: "15 mins",
+    bestTime: "Sep – Nov, sunset",
+    image: "/img/chauli-ki-jali-v2.jpg",
+    imageAlt:
+      "Jagged rocky cliff formations at Chauli Ki Jali in Mukteshwar overlooking the misty Kumaon valley",
+    description:
+      "A sheer rocky cliff just behind Mukteshwar Dham, marked by natural lattice-like perforations. High above the Kumaon valley, it opens onto sweeping views of the snow-clad peaks and quiet sunset light.",
   },
   {
-    id: "spot-2",
-    name: "[Nearby Spot 2 — e.g., Mukteshwar Temple]",
-    note: "[Short 1-line note on what it is.]",
-    driveTime: "[Drive time: e.g., 15 mins]",
+    id: "mukteshwar-temple",
+    title: "Mukteshwar Dham",
+    locationLine1: "Shiva Ridge,",
+    locationLine2: "Nainital District",
+    distance: "6 km",
+    driveTime: "15 mins",
+    bestTime: "Mar – Jun, morning",
+    image: "/img/mukteshwar-temple-v2.jpg",
+    imageAlt:
+      "The stone-walled Mukteshwar Dham Shiva temple with its red canopy roof framed by pine trees against a clear sky",
+    description:
+      "The 350-year-old hilltop Shiva shrine that gives the town its name. Reached by stone steps through deodar trees, the courtyard carries brass bells and open views across the forested valleys.",
   },
   {
-    id: "spot-3",
-    name: "[Nearby Spot 3 — e.g., Bhalu Gaad Waterfall]",
-    note: "[Short 1-line note on what it is.]",
-    driveTime: "[Drive time: e.g., 25 mins]",
+    id: "bhalu-gaad",
+    title: "Bhalu Gaad Falls",
+    locationLine1: "Dhari Forest Trail,",
+    locationLine2: "Kumaon Hills",
+    distance: "12 km",
+    driveTime: "25 mins",
+    bestTime: "Oct – Jun, daytime",
+    image: "/img/bhalu-gaad-waterfall-v2.jpg",
+    imageAlt:
+      "The horseshoe rocky cliff and cascading stream of Bhalu Gaad Waterfall dropping into a clear pool",
+    description:
+      "A perennial 60-foot waterfall tucked inside an oak and rhododendron gorge. After a short walk along quiet woodland paths, it tumbles into a clear pebble pool lined with mossy stone.",
   },
   {
-    id: "spot-4",
-    name: "[Nearby Spot 4 — e.g., Local Village Walk / Cafe]",
-    note: "[Short 1-line note on what it is.]",
-    driveTime: "[Drive time: e.g., 10 mins]",
+    id: "sitla-village",
+    title: "Sitla & Chandi Mati",
+    locationLine1: "Sargakhet Belt,",
+    locationLine2: "Kumaon Valley",
+    distance: "8 km",
+    driveTime: "15 mins",
+    bestTime: "Mar – Nov, morning",
+    image: "/img/cafe-chandi-mati-v2.jpg",
+    imageAlt:
+      "The sunlit front veranda of Café Chandi Mati with mud-plaster Kumaoni walls, stone pillars, and outdoor tables",
+    description:
+      "Narrow village paths wind past pine woods, old bungalows, and terraced apple orchards, ending with slow-cooked Kumaoni plates and ginger tea at Café Chandi Mati.",
   },
 ] as const;
 
 /**
  * EXPLORE SECTION 2: Nearby Spots
- * Clean list/grid with spot name, short line, and drive-time slot.
+ * 4 separate full-width editorial split cards (~1.5 cards per viewport height).
  */
 export function NearbySpotsSection() {
   return (
-    <section className="py-12 md:py-16">
-      <div className="wire-container space-y-8">
+    <section
+      id="nearby-spots"
+      aria-label="Nearby Spots Around Mukteshwar"
+      className="py-12 md:py-16 bg-wire-bg"
+    >
+      <div className="wire-container space-y-8 md:space-y-10">
         <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
-            [Section Label: Around Mukteshwar]
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[#8c8a84]">
+            Around Mukteshwar
           </p>
-          <h2 className="text-xl sm:text-2xl font-semibold text-wire-ink">
-            [Nearby Spots]
+          <h2 className="font-editorial font-normal text-3xl sm:text-4xl tracking-[-0.02em] text-wire-ink">
+            Nearby Spots
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div className="flex flex-col gap-6 md:gap-8">
           {NEARBY_SPOTS.map((spot) => (
-            <div
+            <article
               key={spot.id}
-              className="border border-wire-border bg-wire-surface p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="grid grid-cols-1 lg:grid-cols-12 bg-wire-surface border border-wire-border/80 overflow-hidden lg:h-[62vh] lg:min-h-[480px] lg:max-h-[620px]"
             >
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold text-wire-ink">
-                  {spot.name}
-                </h3>
-                <p className="text-sm text-wire-muted">{spot.note}</p>
+              {/* Left (Longer Photo Column) */}
+              <div className="relative lg:col-span-7 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full bg-wire-slot overflow-hidden">
+                <Image
+                  src={spot.image}
+                  alt={spot.imageAlt}
+                  fill
+                  quality={90}
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover"
+                />
               </div>
-              <span className="text-xs font-mono text-wire-muted border border-wire-border px-2.5 py-1 self-start sm:self-center shrink-0">
-                {spot.driveTime}
-              </span>
-            </div>
+
+              {/* Right (Minimal Editorial Text Panel) */}
+              <div className="lg:col-span-5 flex flex-col justify-between bg-wire-surface px-8 sm:px-11 lg:px-12 xl:px-14 py-9 sm:py-11 lg:py-14 gap-12">
+                <h3 className="font-editorial font-normal text-3xl sm:text-4xl xl:text-[2.9rem] leading-[1.08] tracking-[-0.02em] text-wire-ink">
+                  <span className="block">{spot.title}</span>
+                  <span className="block text-[#8c8a84]">
+                    {spot.locationLine1}
+                  </span>
+                  <span className="block text-[#8c8a84]">
+                    {spot.locationLine2}
+                  </span>
+                </h3>
+
+                <div className="space-y-4 max-w-[38ch]">
+                  <p className="text-[11px] font-mono tracking-[0.08em] text-[#8c8a84]">
+                    {spot.distance} &middot; {spot.driveTime} &middot; Best:{" "}
+                    {spot.bestTime}
+                  </p>
+                  <p className="font-editorial text-[15px] leading-[1.68] text-[#3a3834]">
+                    {spot.description}
+                  </p>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
   );
 }
-
