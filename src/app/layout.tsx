@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Inter, Newsreader } from "next/font/google";
+import { Caveat, Cormorant_Garamond, Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -24,6 +24,12 @@ const caveat = Caveat({
   variable: "--font-caveat",
 });
 
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-cormorant",
+});
+
 export const metadata: Metadata = {
   title: "Orchard Oasis Mukteshwar — Wireframe",
   description:
@@ -42,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${caveat.variable} ${cormorant.variable}`}>
       <body className="min-h-dvh flex flex-col bg-wire-bg text-wire-ink font-sans antialiased">
         {/* Sticky Top Navigation */}
         <SiteHeader />
@@ -50,7 +56,7 @@ export default function RootLayout({
         {/* Main Page Content */}
         <main className="flex-1">{children}</main>
 
-        {/* 3-Column Site Footer */}
+        {/* Editorial Site Footer */}
         <SiteFooter />
 
         {/* Floating WhatsApp Button (Mobile Only) */}

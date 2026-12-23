@@ -64,8 +64,8 @@ export function GettingHereSection() {
 
           <div className="md:col-span-7 relative aspect-[16/10] bg-wire-slot/40 overflow-hidden">
             <Image
-              src="/img/hero-day.webp"
-              alt="Orchard Oasis stone house perched on the terraced hillside of Mukteshwar"
+              src="/img/drive-photos/Misc/Screenshot (135).png"
+              alt="Orchard Oasis Mukteshwar route and location map"
               fill
               quality={90}
               sizes="(max-width: 768px) 100vw, 560px"

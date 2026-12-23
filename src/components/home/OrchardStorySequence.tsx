@@ -130,6 +130,16 @@ export function OrchardStorySequence() {
           transition: { duration: 1.2, delay, ease: LUXURY_EASE },
         };
 
+  const mobileRevealProps = (delay: number) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 16 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.15 },
+          transition: { duration: 0.85, delay, ease: LUXURY_EASE },
+        };
+
   return (
     <section
       ref={containerRef}
@@ -587,13 +597,13 @@ export function OrchardStorySequence() {
           <div className="overflow-hidden">
             <motion.p
               className="text-[10px] tracking-[0.18em] uppercase text-[#33312D] opacity-60 mb-3"
-              {...maskedParagraphProps(0.1)}
+              {...mobileRevealProps(0.05)}
             >
               01 / The Orchard
             </motion.p>
           </div>
           <div className="overflow-hidden">
-            <motion.p {...maskedParagraphProps(0.25)}>
+            <motion.p {...mobileRevealProps(0.15)}>
               <span className="relative inline px-1.5 py-0.5 box-decoration-clone">
                 <motion.span
                   aria-hidden="true"
@@ -616,7 +626,7 @@ export function OrchardStorySequence() {
             </motion.p>
           </div>
           <div className="overflow-hidden">
-            <motion.p {...maskedParagraphProps(0.45)}>
+            <motion.p {...mobileRevealProps(0.25)}>
               Days begin early here, mist drifting across the valley, kettle tea
               on the veranda, and sunlight filtering through apple, plum, and
               peach trees just outside the door. Nothing asks you to hurry; the
@@ -625,7 +635,7 @@ export function OrchardStorySequence() {
             </motion.p>
           </div>
           <div className="overflow-hidden">
-            <motion.p {...maskedParagraphProps(0.65)}>
+            <motion.p {...mobileRevealProps(0.35)}>
               By dusk, garden lamps flicker along the stone walls and dinner
               arrives warm from the kitchen. Whether you stay for a weekend or a
               week, it feels less like a hotel and more like a calm mountain
@@ -636,7 +646,7 @@ export function OrchardStorySequence() {
 
         {/* Home-Cooked Meals mobile block */}
         <div className="mt-16 pb-12">
-          <motion.div className="max-w-[320px]" {...maskedParagraphProps(0.1)}>
+          <motion.div className="max-w-[320px]" {...mobileRevealProps(0.1)}>
             <h3 className="bg-[#CAD2BA] px-2 py-1 text-[13px] font-semibold text-[#1F1E1B] mb-2.5 w-full block">
               Home-Cooked Meals
             </h3>

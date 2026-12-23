@@ -10,6 +10,7 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-editorial: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-cormorant: var(--font-cormorant), var(--font-newsreader), Georgia, serif;
   --font-hand: var(--font-caveat), cursive;
 }
 
@@ -156,11 +157,29 @@
   will-change: transform, opacity;
 }
 
+@keyframes solarLightPulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.footer-solar-pulse {
+  animation: solarLightPulse 4.6s ease-in-out var(--solar-delay, 0s) infinite;
+  will-change: opacity, transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orchard-tree-sway,
   .orchard-left-sway,
   .orchard-branch-sway,
-  .orchard-fruit-bob {
+  .orchard-fruit-bob,
+  .footer-solar-pulse {
     animation: none;
   }
   .orchard-falling-leaf {
@@ -168,41 +187,20 @@
   }
 }
 
-/* Minimal transparent global scrollbar (no white track box) */
-@supports not selector(::-webkit-scrollbar) {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(28, 27, 25, 0.22) transparent;
-  }
+/* Hide native scrollbar gutter completely so no white box appears beside full-bleed sections */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-  background: transparent;
-}
-
-::-webkit-scrollbar-track,
-::-webkit-scrollbar-track-piece,
-::-webkit-scrollbar-button,
-::-webkit-scrollbar-corner {
-  background: transparent;
-  border: none;
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
   display: none;
-}
-
-::-webkit-scrollbar-track {
-  display: block;
   background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: rgba(28, 27, 25, 0.22);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(28, 27, 25, 0.4);
 }
 
 @layer base {

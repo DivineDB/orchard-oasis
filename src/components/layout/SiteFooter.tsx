@@ -1,84 +1,631 @@
+"use client";
+
 import Link from "next/link";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useSpring,
+  type MotionValue,
+} from "framer-motion";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type TouchEvent as ReactTouchEvent,
+} from "react";
+
+const EXPLORE_LINKS = [
+  { href: "/stay", label: "The Homestay" },
+  { href: "/about", label: "Orchard & Kitchen" },
+  { href: "/explore", label: "Experiences" },
+  { href: "/explore#nearby", label: "Local Trails" },
+  { href: "/inquire#getting-here", label: "Getting Here" },
+  { href: "/inquire", label: "Rates & Booking" },
+] as const;
 
 /**
- * Simple 3-column wireframe footer:
- * 1) Brand + short line
- * 2) Navigation links
- * 3) Contact & location
+ * Exact normalized positions measured from public/img/footer.png (3730×1088).
  */
-export function SiteFooter() {
+const SOLAR_LIGHTS = [
+  { id: "solar-1", left: "9.34%", top: "53.58%", delay: "0s" },
+  { id: "solar-2", left: "24.19%", top: "53.58%", delay: "1.1s" },
+  { id: "solar-3", left: "58.03%", top: "53.52%", delay: "2.2s" },
+  { id: "solar-4", left: "88.95%", top: "53.55%", delay: "0.7s" },
+] as const;
+
+interface LiveFlowerPatch {
+  id: string;
+  src: string;
+  left: string;
+  top: string;
+  width: string;
+  height: string;
+  swayDeg: number;
+  swayDuration: number;
+  swayDelay: number;
+}
+
+/**
+ * 13 feathered high-res watercolor patches cut DIRECTLY from public/img/footer.png
+ * and placed right over their own exact painted coordinates so the moving flowers
+ * are 100% identical to the illustration.
+ */
+const LIVE_FLOWERS: readonly LiveFlowerPatch[] = [
+  { id: "rose-left-1", src: "/img/footer-sprites/rose-left-1.png", left: "4.40%", top: "65.20%", width: "4.40%", height: "12.30%", swayDeg: 3.2, swayDuration: 5.6, swayDelay: 0.0 },
+  { id: "rose-left-2", src: "/img/footer-sprites/rose-left-2.png", left: "6.80%", top: "71.50%", width: "5.00%", height: "12.50%", swayDeg: 2.8, swayDuration: 6.1, swayDelay: 0.9 },
+  { id: "marigold-left", src: "/img/footer-sprites/marigold-left.png", left: "9.80%", top: "80.50%", width: "4.70%", height: "10.00%", swayDeg: 3.4, swayDuration: 4.9, swayDelay: 0.4 },
+  { id: "daisy-left-1", src: "/img/footer-sprites/daisy-left-1.png", left: "13.20%", top: "74.50%", width: "6.00%", height: "13.00%", swayDeg: 3.0, swayDuration: 5.2, swayDelay: 1.3 },
+  { id: "rose-blush", src: "/img/footer-sprites/rose-blush.png", left: "19.60%", top: "67.20%", width: "5.60%", height: "13.30%", swayDeg: 2.7, swayDuration: 5.9, swayDelay: 0.6 },
+  { id: "pink-cluster-l", src: "/img/footer-sprites/pink-cluster-l.png", left: "22.80%", top: "81.80%", width: "4.00%", height: "9.20%", swayDeg: 3.2, swayDuration: 4.8, swayDelay: 1.7 },
+  { id: "daisy-right-1", src: "/img/footer-sprites/daisy-right-1.png", left: "53.00%", top: "79.00%", width: "5.00%", height: "10.50%", swayDeg: 3.0, swayDuration: 5.1, swayDelay: 1.1 },
+  { id: "rose-right-1", src: "/img/footer-sprites/rose-right-1.png", left: "55.50%", top: "68.50%", width: "5.50%", height: "12.50%", swayDeg: 2.8, swayDuration: 5.8, swayDelay: 0.2 },
+  { id: "rose-right-2", src: "/img/footer-sprites/rose-right-2.png", left: "68.20%", top: "70.80%", width: "5.00%", height: "12.70%", swayDeg: 3.1, swayDuration: 5.5, swayDelay: 1.5 },
+  { id: "daisy-right-2", src: "/img/footer-sprites/daisy-right-2.png", left: "73.00%", top: "75.50%", width: "5.50%", height: "12.50%", swayDeg: 3.3, swayDuration: 5.0, swayDelay: 0.5 },
+  { id: "yellow-right", src: "/img/footer-sprites/yellow-right.png", left: "77.00%", top: "70.50%", width: "5.20%", height: "13.00%", swayDeg: 3.0, swayDuration: 5.4, swayDelay: 1.2 },
+  { id: "allium-right", src: "/img/footer-sprites/allium-right.png", left: "83.20%", top: "72.00%", width: "4.60%", height: "12.00%", swayDeg: 2.9, swayDuration: 6.0, swayDelay: 0.8 },
+  { id: "rose-right-3", src: "/img/footer-sprites/rose-right-3.png", left: "87.20%", top: "67.00%", width: "6.30%", height: "14.50%", swayDeg: 2.6, swayDuration: 6.2, swayDelay: 1.6 },
+];
+
+const FOOTER_EASE = [0.22, 1, 0.36, 1] as const;
+const SPRING_CONFIG = { stiffness: 140, damping: 14, mass: 0.6 };
+const PROXIMITY_RADIUS = 90;
+const MAX_PARTICLES = 12;
+
+const BURST_LEAF_SRCS = [
+  "/img/footer-sprites/flying-ivy.png",
+  "/img/footer-sprites/flying-olive.png",
+] as const;
+
+/**
+ * Normalized hit zones matching the actual painted vines and flowerbeds in footer.png.
+ * Clicking anywhere outside these zones (bricks, sky, gate, curb) won't spawn leaves.
+ */
+function isOnVinesOrFlowers(nx: number, ny: number): boolean {
+  // Top ivy vines
+  const onLeftVines = nx >= 0.02 && nx <= 0.32 && ny >= 0.31 && ny <= 0.52;
+  const onPillarVines = nx >= 0.43 && nx <= 0.52 && ny >= 0.34 && ny <= 0.62;
+  const onRightVines = nx >= 0.56 && nx <= 0.98 && ny >= 0.31 && ny <= 0.52;
+  // Bottom flowerbeds
+  const onLeftFlowers = nx >= 0.0 && nx <= 0.32 && ny >= 0.62 && ny <= 0.92;
+  const onRightFlowers = nx >= 0.48 && nx <= 0.99 && ny >= 0.64 && ny <= 0.92;
+  return onLeftVines || onPillarVines || onRightVines || onLeftFlowers || onRightFlowers;
+}
+
+interface BurstLeaf {
+  id: number;
+  src: string;
+  x: number;
+  y: number;
+  dx: number;
+  peakY: number;
+  endY: number;
+  rotate: number;
+  size: number;
+  duration: number;
+}
+
+interface LiveFlowerProps {
+  patch: LiveFlowerPatch;
+  pointerX: MotionValue<number>;
+  pointerY: MotionValue<number>;
+  canvasRef: React.RefObject<HTMLDivElement | null>;
+  disabled: boolean;
+}
+
+function LiveFlower({
+  patch,
+  pointerX,
+  pointerY,
+  canvasRef,
+  disabled,
+}: LiveFlowerProps) {
+  const elRef = useRef<HTMLDivElement>(null);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const rawRotate = useMotionValue(0);
+
+  const springX = useSpring(rawX, SPRING_CONFIG);
+  const springY = useSpring(rawY, SPRING_CONFIG);
+  const springRotate = useSpring(rawRotate, SPRING_CONFIG);
+
+  const updateFromPointer = useCallback(() => {
+    if (disabled || !elRef.current || !canvasRef.current) return;
+
+    const px = pointerX.get();
+    const py = pointerY.get();
+    if (px < -1000 || py < -1000) {
+      rawX.set(0);
+      rawY.set(0);
+      rawRotate.set(0);
+      return;
+    }
+
+    const canvasRect = canvasRef.current.getBoundingClientRect();
+    const elRect = elRef.current.getBoundingClientRect();
+    const cx = elRect.left - canvasRect.left + elRect.width / 2;
+    const cy = elRect.top - canvasRect.top + elRect.height / 2;
+
+    const dx = cx - px;
+    const dy = cy - py;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist < PROXIMITY_RADIUS && dist > 0.5) {
+      const strength = 1 - dist / PROXIMITY_RADIUS;
+      const nx = dx / dist;
+      const ny = dy / dist;
+
+      rawX.set(nx * strength * 7);
+      rawY.set(ny * strength * 3.5);
+      rawRotate.set(nx * strength * 10);
+    } else {
+      rawX.set(0);
+      rawY.set(0);
+      rawRotate.set(0);
+    }
+  }, [disabled, canvasRef, pointerX, pointerY, rawX, rawY, rawRotate]);
+
+  useMotionValueEvent(pointerX, "change", updateFromPointer);
+  useMotionValueEvent(pointerY, "change", updateFromPointer);
+
   return (
-    <footer className="border-t border-wire-border bg-wire-bg">
-      <div className="wire-container py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-        {/* Column 1: Brand + Short Line */}
-        <div className="space-y-2">
-          <p className="text-base font-semibold text-wire-ink">
-            Orchard Oasis Mukteshwar
-          </p>
-          <p className="text-sm text-wire-muted max-w-xs">
-            [Short 1-line description of the homestay and orchard setting.]
-          </p>
-        </div>
+    <motion.div
+      ref={elRef}
+      aria-hidden="true"
+      style={{
+        left: patch.left,
+        top: patch.top,
+        width: patch.width,
+        height: patch.height,
+        transformOrigin: "50% 88%",
+        x: disabled ? 0 : springX,
+        y: disabled ? 0 : springY,
+        rotate: disabled ? 0 : springRotate,
+      }}
+      className="pointer-events-none absolute z-[15] will-change-transform"
+    >
+      <motion.div
+        style={{ transformOrigin: "50% 88%" }}
+        className="w-full h-full"
+        animate={
+          disabled
+            ? undefined
+            : { rotate: [-patch.swayDeg, patch.swayDeg, -patch.swayDeg] }
+        }
+        transition={
+          disabled
+            ? undefined
+            : {
+                duration: patch.swayDuration,
+                delay: patch.swayDelay,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }
+        }
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={patch.src}
+          alt=""
+          className="block w-full h-full object-fill pointer-events-none select-none"
+          draggable={false}
+        />
+      </motion.div>
+    </motion.div>
+  );
+}
 
-        {/* Column 2: Navigation Links */}
-        <nav aria-label="Footer" className="space-y-2">
-          <p className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
-            Navigation
-          </p>
-          <ul className="space-y-1.5 text-sm">
-            <li>
-              <Link href="/" className="text-wire-ink hover:underline">
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link href="/stay" className="text-wire-ink hover:underline">
-                The Stay
-              </Link>
-            </li>
-            <li>
-              <Link href="/about" className="text-wire-ink hover:underline">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link href="/explore" className="text-wire-ink hover:underline">
-                Explore
-              </Link>
-            </li>
-            <li>
-              <Link href="/inquire" className="text-wire-ink hover:underline">
-                Inquire
-              </Link>
-            </li>
-          </ul>
-        </nav>
+export function SiteFooter() {
+  const footerRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const wallInView = useInView(footerRef, { once: true, amount: 0.15 });
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
-        {/* Column 3: Contact & Location */}
-        <div className="space-y-2 text-sm">
-          <p className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
-            Contact &amp; Location
-          </p>
-          <p className="text-wire-ink">
-            <a
-              href="mailto:orchardoasismkt@gmail.com"
-              className="hover:underline"
+  const [plaqueActive, setPlaqueActive] = useState(false);
+  const [hoveredSolar, setHoveredSolar] = useState<string | null>(null);
+  const [burstLeaves, setBurstLeaves] = useState<BurstLeaf[]>([]);
+  const nextLeafId = useRef(0);
+  const cleanupTimers = useRef<number[]>([]);
+
+  const pointerX = useMotionValue(-9999);
+  const pointerY = useMotionValue(-9999);
+
+  useEffect(() => {
+    const timers = cleanupTimers.current;
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      timers.length = 0;
+    };
+  }, []);
+
+  const updatePointerCoords = useCallback(
+    (clientX: number, clientY: number) => {
+      if (prefersReducedMotion || !canvasRef.current) return;
+      const rect = canvasRef.current.getBoundingClientRect();
+      pointerX.set(clientX - rect.left);
+      pointerY.set(clientY - rect.top);
+    },
+    [prefersReducedMotion, pointerX, pointerY]
+  );
+
+  const resetPointer = useCallback(() => {
+    pointerX.set(-9999);
+    pointerY.set(-9999);
+  }, [pointerX, pointerY]);
+
+  const spawnBurst = useCallback(
+    (clientX: number, clientY: number) => {
+      if (prefersReducedMotion || !canvasRef.current) return;
+      const rect = canvasRef.current.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      const nx = x / Math.max(rect.width, 1);
+      const ny = y / Math.max(rect.height, 1);
+      if (!isOnVinesOrFlowers(nx, ny)) return;
+
+      const count = 2 + Math.floor(Math.random() * 2); // minimal 2–3 delicate leaves
+      const spawned: BurstLeaf[] = Array.from({ length: count }, (_, idx) => {
+        const id = nextLeafId.current++;
+        const spread = (idx % 2 === 0 ? -1 : 1) * (18 + Math.random() * 34);
+        return {
+          id,
+          src: BURST_LEAF_SRCS[idx % BURST_LEAF_SRCS.length],
+          x: x + (Math.random() - 0.5) * 12,
+          y: y + (Math.random() - 0.5) * 8,
+          dx: spread,
+          peakY: -(20 + Math.random() * 22),
+          endY: 16 + Math.random() * 28,
+          rotate: (Math.random() - 0.5) * 170,
+          size: 13 + Math.random() * 8,
+          duration: 1.25 + Math.random() * 0.45,
+        };
+      });
+
+      setBurstLeaves((prev) => [...prev, ...spawned].slice(-MAX_PARTICLES));
+
+      const timerId = window.setTimeout(() => {
+        const ids = new Set(spawned.map((p) => p.id));
+        setBurstLeaves((prev) => prev.filter((p) => !ids.has(p.id)));
+      }, 2250);
+      cleanupTimers.current.push(timerId);
+    },
+    [prefersReducedMotion]
+  );
+
+  const handlePointerMove = useCallback(
+    (e: ReactPointerEvent<HTMLDivElement>) => {
+      updatePointerCoords(e.clientX, e.clientY);
+    },
+    [updatePointerCoords]
+  );
+
+  const handlePointerDown = useCallback(
+    (e: ReactPointerEvent<HTMLDivElement>) => {
+      updatePointerCoords(e.clientX, e.clientY);
+      const target = e.target as HTMLElement;
+      if (target.closest("a, button")) return;
+      spawnBurst(e.clientX, e.clientY);
+    },
+    [updatePointerCoords, spawnBurst]
+  );
+
+  const handleTouchMove = useCallback(
+    (e: ReactTouchEvent<HTMLDivElement>) => {
+      const touch = e.touches[0];
+      if (touch) updatePointerCoords(touch.clientX, touch.clientY);
+    },
+    [updatePointerCoords]
+  );
+
+  return (
+    <footer
+      ref={footerRef}
+      style={{ touchAction: "pan-y" }}
+      className="relative w-full bg-[#E9EBE4] pt-16 md:pt-24 pb-0 overflow-hidden border-t border-[#D5DBCB]/40 touch-pan-y"
+    >
+      {/* Subtle paper grain blend matching the site's warm cream aesthetic */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-25 mix-blend-multiply"
+        style={{
+          backgroundImage: 'url("/img/natural-paper.png")',
+          backgroundRepeat: "repeat",
+        }}
+      />
+
+      {/* UPPER HALF — Content Zone (4-column desktop, 2-column mobile) */}
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+        animate={wallInView ? { opacity: 1, y: 0 } : undefined}
+        transition={{ duration: 1.2, ease: FOOTER_EASE }}
+        className="relative z-20 mx-auto w-full max-w-[1440px] px-6 sm:px-8 lg:px-12 pb-6 md:pb-8 lg:pb-10"
+      >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-7 md:gap-x-10 lg:gap-x-14 items-start">
+          {/* Column 1 — Brand Wordmark & Booking CTA */}
+          <div className="col-span-2 md:col-span-1 md:order-1 space-y-2.5">
+            <Link
+              href="/"
+              className="block font-[family-name:var(--font-cormorant)] text-[28px] lg:text-[31px] leading-[0.86] font-medium uppercase tracking-[0.06em] text-[#2A3124] hover:opacity-80 transition-opacity md:-mt-[2px]"
             >
-              orchardoasismkt@gmail.com
-            </a>
-          </p>
-          <p className="text-wire-muted">[Phone / WhatsApp number slot]</p>
-          <p className="text-wire-muted">[Mukteshwar, Nainital, Uttarakhand]</p>
-        </div>
-      </div>
+              Orchard Oasis
+            </Link>
+            <p className="text-[13px] tracking-[0.02em] text-[#4E5547]">
+              Mukteshwar, Kumaon Hills
+            </p>
+            <div className="pt-1.5">
+              <Link
+                href="/inquire"
+                className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/60 transition-colors"
+              >
+                <span>Reserve your stay</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  &rarr;
+                </span>
+              </Link>
+            </div>
+          </div>
 
-      <div className="border-t border-wire-border">
-        <div className="wire-container py-4 text-xs text-wire-muted flex flex-col sm:flex-row justify-between gap-2">
-          <span>© 2026 Orchard Oasis Mukteshwar</span>
-          <span>[Wireframe Skeleton — Structural Template]</span>
+          {/* Column 4 — Story (sits right under brand intro on mobile, 4th column on desktop) */}
+          <div className="col-span-2 md:col-span-1 md:order-4 -mt-2 md:mt-0 pb-6 md:pb-0 border-b border-[#D5DBCB]/70 md:border-b-0">
+            <p className="font-editorial text-[14.5px] md:text-[15px] leading-[1.62] md:leading-[1.68] text-[#3E4438] max-w-[36ch]">
+              A working mountain orchard and stone home preserved across
+              generations on a forested ridge in the Kumaon hills.
+            </p>
+          </div>
+
+          {/* Column 2 — Explore links */}
+          <nav aria-label="Footer navigation" className="col-span-1 md:order-2">
+            <ul className="space-y-2 md:space-y-2.5 text-[13.5px] leading-snug text-[#2E342A]">
+              {EXPLORE_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="inline-block hover:text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/40 transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Column 3 — Contact Details */}
+          <div className="col-span-1 md:order-3 space-y-2.5 text-[13px] md:text-[13.5px] leading-relaxed text-[#2E342A]">
+            <p className="text-[#3A4035]">
+              Mukteshwar Ridge,
+              <br />
+              Uttarakhand, India
+            </p>
+            <p>
+              <a
+                href="mailto:orchardoasismkt@gmail.com"
+                className="text-[12px] sm:text-[13.5px] hover:text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/40 transition-colors break-all sm:break-normal"
+              >
+                orchardoasismkt@gmail.com
+              </a>
+            </p>
+            <p>
+              <a
+                href="tel:+919829079256"
+                className="tabular-nums hover:text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/40 transition-colors"
+              >
+                +91 98290 79256
+              </a>
+            </p>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* LOWER HALF — The Living Wall Diorama */}
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0.92, y: 20 }}
+        animate={wallInView ? { opacity: 1, y: 0 } : undefined}
+        transition={{ duration: 1.2, ease: FOOTER_EASE }}
+        className="relative z-10 w-full -mt-4 sm:-mt-8 md:-mt-12 lg:-mt-20 xl:-mt-24 overflow-hidden"
+      >
+        {/* Center the 840px wall canvas on narrow mobile viewports so the gate & 1918 plaque stay large and legible */}
+        <div className="relative w-full h-[180px] md:h-auto flex justify-center items-end overflow-hidden">
+          <div
+            ref={canvasRef}
+            onPointerMove={handlePointerMove}
+            onPointerDown={handlePointerDown}
+            onPointerLeave={resetPointer}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={resetPointer}
+            style={{ touchAction: "pan-y" }}
+            className="relative min-w-[840px] w-full md:min-w-full shrink-0 md:shrink aspect-[3730/1088] touch-pan-y select-none"
+          >
+            {/* Full-Width Watercolor Base Layer (watermark removed) */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/footer.png"
+              alt="Hand-illustrated brick garden wall with ivy, roses, wooden arched gate, solar lamps, and 1918 boundary plaque at Orchard Oasis Mukteshwar"
+              className="block w-full h-full object-contain object-bottom pointer-events-none select-none"
+              draggable={false}
+            />
+
+            {/* 13 Exact Live-Cutout Moving Flowers from footer.png */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+              {LIVE_FLOWERS.map((patch) => (
+                <LiveFlower
+                  key={patch.id}
+                  patch={patch}
+                  pointerX={pointerX}
+                  pointerY={pointerY}
+                  canvasRef={canvasRef}
+                  disabled={prefersReducedMotion}
+                />
+              ))}
+            </div>
+
+            {/* Minimal Click High-Res Leaf Effect (only on flowers & vines, capped at 12) */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-[28]">
+              <AnimatePresence>
+                {burstLeaves.map((leaf) => (
+                  <motion.img
+                    key={leaf.id}
+                    src={leaf.src}
+                    alt=""
+                    draggable={false}
+                    initial={{
+                      x: leaf.x - leaf.size / 2,
+                      y: leaf.y - leaf.size / 2,
+                      opacity: 0.86,
+                      scale: 0.72,
+                      rotate: 0,
+                    }}
+                    animate={{
+                      x: [
+                        leaf.x - leaf.size / 2,
+                        leaf.x - leaf.size / 2 + leaf.dx * 0.55,
+                        leaf.x - leaf.size / 2 + leaf.dx,
+                      ],
+                      y: [
+                        leaf.y - leaf.size / 2,
+                        leaf.y - leaf.size / 2 + leaf.peakY,
+                        leaf.y - leaf.size / 2 + leaf.endY,
+                      ],
+                      opacity: [0.86, 0.78, 0],
+                      scale: [0.75, 0.96, 0.82],
+                      rotate: leaf.rotate,
+                    }}
+                    exit={{ opacity: 0 }}
+                    transition={{
+                      duration: leaf.duration,
+                      ease: [0.22, 0.61, 0.36, 1],
+                      times: [0, 0.38, 1],
+                    }}
+                    style={{
+                      width: leaf.size,
+                      height: "auto",
+                    }}
+                    className="absolute top-0 left-0 pointer-events-none select-none will-change-transform drop-shadow-[0_2px_3px_rgba(28,34,22,0.2)]"
+                  />
+                ))}
+              </AnimatePresence>
+            </div>
+
+            {/* Solar Lights — Subtle warm-amber #FFD07A radial glow overlays */}
+            <div className="pointer-events-none absolute inset-0 z-[18]">
+              {SOLAR_LIGHTS.map((light) => {
+                const isBright = hoveredSolar === light.id;
+                return (
+                  <motion.div
+                    key={light.id}
+                    initial={{ opacity: 0 }}
+                    animate={
+                      wallInView
+                        ? { opacity: isBright ? 0.78 : 0.42 }
+                        : { opacity: 0 }
+                    }
+                    transition={{
+                      duration: isBright ? 0.28 : 1.4,
+                      delay: isBright ? 0 : 0.3,
+                      ease: FOOTER_EASE,
+                    }}
+                    style={{
+                      left: light.left,
+                      top: light.top,
+                    }}
+                    className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/4 flex items-center justify-center p-2 cursor-default"
+                    onPointerEnter={() => setHoveredSolar(light.id)}
+                    onPointerLeave={() => setHoveredSolar(null)}
+                    onPointerDown={() => setHoveredSolar(light.id)}
+                    onPointerUp={() => setHoveredSolar(null)}
+                    aria-hidden="true"
+                  >
+                    <div
+                      className={`h-8 w-8 sm:h-11 sm:w-11 lg:h-14 lg:w-14 rounded-full transition-transform duration-300 ${
+                        wallInView && !isBright && !prefersReducedMotion
+                          ? "footer-solar-pulse"
+                          : ""
+                      } ${isBright ? "scale-115" : ""}`}
+                      style={
+                        {
+                          "--solar-delay": light.delay,
+                          background:
+                            "radial-gradient(circle, rgba(255, 208, 122, 0.96) 0%, rgba(255, 208, 122, 0.48) 38%, rgba(255, 208, 122, 0) 74%)",
+                          filter: "blur(5px)",
+                        } as React.CSSProperties
+                      }
+                    />
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Interactive Hotspot: 1918 Plaque */}
+            <button
+              type="button"
+              aria-label="Est. 1918"
+              onMouseEnter={() => setPlaqueActive(true)}
+              onMouseLeave={() => setPlaqueActive(false)}
+              onFocus={() => setPlaqueActive(true)}
+              onBlur={() => setPlaqueActive(false)}
+              onClick={() => setPlaqueActive((prev) => !prev)}
+              style={{
+                left: "45.8%",
+                top: "47.2%",
+                width: "4.8%",
+                height: "9.2%",
+              }}
+              className="group absolute z-30 cursor-pointer rounded-[3px] bg-transparent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#2E5D52]/60"
+            >
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 rounded-[3px] transition-opacity duration-300 ${
+                  plaqueActive ? "opacity-100" : "opacity-0"
+                }`}
+                style={{
+                  boxShadow: "0 0 14px rgba(46, 112, 95, 0.35)",
+                  border: "1px solid rgba(255, 255, 255, 0.45)",
+                }}
+              />
+
+              {/* Crisp subtle tooltip */}
+              <span
+                role="tooltip"
+                className={`pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#D5DBCB] bg-[#F7F6F1]/95 px-2.5 py-1 text-[11px] tracking-[0.05em] text-[#2E342A] shadow-sm backdrop-blur-sm transition-all duration-300 ${
+                  plaqueActive
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-1"
+                }`}
+              >
+                Est. 1918
+              </span>
+            </button>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Bottom Legal / Credits Line beneath the wall curb — always a single line */}
+      <div className="relative z-20 mx-auto w-full max-w-[1440px] px-3 sm:px-8 lg:px-12 py-3">
+        <div className="flex flex-nowrap items-center justify-center gap-x-1.5 sm:gap-x-3 whitespace-nowrap text-center text-[9.5px] min-[390px]:text-[10px] sm:text-[11px] leading-none tracking-[0.02em] sm:tracking-[0.04em] text-[#5C6255]">
+          <span>&copy; 2026 Orchard Oasis Mukteshwar</span>
+          <span aria-hidden="true" className="opacity-40">
+            &middot;
+          </span>
+          <Link
+            href="/inquire"
+            className="hover:text-[#2E342A] hover:underline underline-offset-4 transition-colors"
+          >
+            Privacy Policy
+          </Link>
+          <span aria-hidden="true" className="opacity-40">
+            &middot;
+          </span>
+          <span>Kumaon Hills, Uttarakhand</span>
         </div>
       </div>
     </footer>
   );
 }
-
