@@ -20,14 +20,15 @@ import {
   type TouchEvent as ReactTouchEvent,
 } from "react";
 
-const EXPLORE_LINKS = [
+const EXPLORE_LINKS: readonly { href: string; label: string; external?: boolean }[] = [
   { href: "/stay", label: "The Homestay" },
   { href: "/about", label: "Orchard & Kitchen" },
+  { href: "/Our%20Kitchen%20Menu.pdf", label: "Our Food Menu", external: true },
   { href: "/explore", label: "Experiences" },
   { href: "/explore#nearby", label: "Local Trails" },
   { href: "/inquire#getting-here", label: "Getting Here" },
   { href: "/inquire", label: "Rates & Booking" },
-] as const;
+];
 
 /**
  * Exact normalized positions measured from public/img/footer.png (3730×1088).
@@ -387,12 +388,23 @@ export function SiteFooter() {
             <ul className="space-y-2 md:space-y-2.5 text-[13.5px] leading-snug text-[#2E342A]">
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="inline-block hover:text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/40 transition-colors"
-                  >
-                    {item.label}
-                  </Link>
+                  {item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block hover:text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/40 transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="inline-block hover:text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/40 transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
