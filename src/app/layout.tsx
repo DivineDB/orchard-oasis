@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileWhatsAppButton } from "@/components/layout/MobileWhatsAppButton";
+import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,17 +51,19 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${newsreader.variable} ${caveat.variable} ${cormorant.variable}`}>
       <body className="min-h-dvh flex flex-col bg-wire-bg text-wire-ink font-sans antialiased">
-        {/* Sticky Top Navigation */}
-        <SiteHeader />
+        <SmoothScrollProvider>
+          {/* Sticky Top Navigation */}
+          <SiteHeader />
 
-        {/* Main Page Content */}
-        <main className="flex-1">{children}</main>
+          {/* Main Page Content */}
+          <main className="flex-1">{children}</main>
 
-        {/* Editorial Site Footer */}
-        <SiteFooter />
+          {/* Editorial Site Footer */}
+          <SiteFooter />
 
-        {/* Floating WhatsApp Button (Mobile Only) */}
-        <MobileWhatsAppButton />
+          {/* Floating WhatsApp Button (Mobile Only) */}
+          <MobileWhatsAppButton />
+        </SmoothScrollProvider>
       </body>
     </html>
   );
