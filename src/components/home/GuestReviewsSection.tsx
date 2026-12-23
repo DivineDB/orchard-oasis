@@ -19,7 +19,7 @@ const GOOGLE_REVIEWS: GuestReview[] = [
   {
     id: "review-1",
     quote:
-      "Enjoyed staying in peaceful environment as opposed to hustle-bustle of the city. Pre Independence era property built by British, well maintained and Wi-Fi connectivity. Cooks Pawan and Rakesh provide excellent home made food.",
+      "Enjoyed staying in peaceful environment as opposed to hustle and bustle of the city. Pre Independence era property built by British, well maintained and WiFi connectivity. Cooks Pawan and Rakesh provide excellent home made food.",
     guest: "Deeplata Joshi",
     location: "5/5 on Google",
     date: "Recently",
@@ -27,7 +27,7 @@ const GOOGLE_REVIEWS: GuestReview[] = [
   {
     id: "review-2",
     quote:
-      "It was a wonderful stay with my family, the rooms were clean and well maintained, the host were very friendly and supportive. Food preparation, presentation & servings was done professionally. I would like to stay once again at this off-beat homestay location.",
+      "It was a wonderful stay with my family, the rooms were clean and well maintained, the host were very friendly and supportive. Food preparation, presentation & servings was done professionally. I would like to stay once again at this offbeat homestay location.",
     guest: "Neeraj Bhatt",
     location: "5/5 on Google",
     date: "Recently",
@@ -35,7 +35,7 @@ const GOOGLE_REVIEWS: GuestReview[] = [
   {
     id: "review-3",
     quote:
-      "The atmosphere at Orchard Oasis Homestay is extremely peaceful, clean, and relaxing. It feels like staying at a loved one's home. A special thank you to Pawan Pandey for his excellent food, a home-like taste. Many thanks to Rakesh ji.",
+      "The atmosphere at Orchard Oasis Homestay is extremely peaceful, clean, and relaxing. It feels like staying at a loved one's home. A special thank you to Pawan Pandey for his excellent food, a homelike taste. Many thanks to Rakesh ji.",
     guest: "Deepanshu Pandey",
     location: "5/5 on Google",
     date: "3 months ago",
@@ -43,7 +43,7 @@ const GOOGLE_REVIEWS: GuestReview[] = [
   {
     id: "review-4",
     quote:
-      "Nice place for bird watchers and nature lovers. Mornings are fantastic — all one can hear are voices of various birds, sometimes barking deer calls. Owner Sanjeev uncle and his family are very kind, and Rakesh bhaiya and Pawan bhaiya are very helpful.",
+      "Nice place for bird watchers and nature lovers. Mornings are fantastic, all one can hear are voices of various birds, sometimes barking deer calls. Owner Sanjeev uncle and his family are very kind, and Rakesh bhaiya and Pawan bhaiya are very helpful.",
     guest: "Gaurav Dubey",
     location: "5/5 on Google",
     date: "11 months ago",
@@ -56,6 +56,15 @@ const GOOGLE_REVIEWS: GuestReview[] = [
     date: "6 months ago",
   },
 ];
+
+// Bind short 1-2 letter words (e.g. "A", "I", "It", "a", "to", "of") to the next word
+// using a non-breaking space so they never sit orphaned at the end of a line.
+function preventOrphans(text: string): string {
+  return text.replace(
+    /(^|[\s\u201C])(A|I|a|an|at|by|in|is|it|It|of|on|or|to|my)\s+(?=\S)/g,
+    "$1$2\u00A0"
+  );
+}
 
 // Emil Kowalski's strong ease-out curve for crisp, natural settling
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -126,9 +135,9 @@ export function GuestReviewsSection() {
                       duration: shouldReduceMotion ? 0.2 : 0.42,
                       ease: EASE_OUT,
                     }}
-                    className="font-editorial text-[21px] sm:text-[26px] md:text-[30px] font-normal leading-[1.3] tracking-[-0.01em] text-[#1e2326]"
+                    className="font-editorial text-[21px] sm:text-[26px] md:text-[29px] font-normal leading-[1.42] sm:leading-[1.38] md:leading-[1.35] tracking-[-0.012em] text-[#1e2326] max-w-[32ch] [text-wrap:pretty] -indent-[0.36em] pl-[0.36em]"
                   >
-                    &ldquo;{current.quote}&rdquo;
+                    &ldquo;{preventOrphans(current.quote)}&rdquo;
                   </motion.blockquote>
                 </AnimatePresence>
               </div>
