@@ -1,3 +1,14 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import {
+  EDITORIAL_EASE,
+  HairlineRule,
+  RevealFade,
+  RevealLine,
+} from "@/components/explore/ExploreMotion";
+
 const FAQ_ITEMS = [
   {
     id: "faq-meals",
@@ -32,49 +43,77 @@ const FAQ_ITEMS = [
 ] as const;
 
 /**
- * INQUIRE SECTION 3: Minimal Editorial FAQ
+ * INQUIRE SECTION 3: Minimal Editorial FAQ with smooth animated accordion.
  */
 export function MiniFaqSection() {
+  const [openId, setOpenId] = useState<string | null>(null);
+
   return (
     <section
       aria-labelledby="faq-heading"
-      className="border-t border-wire-border/70 py-14 sm:py-16 lg:py-20"
+      className="py-12 sm:py-16 lg:py-24"
     >
       <div className="wire-container">
-        <div className="mx-auto max-w-[960px] space-y-8">
+        <div className="mx-auto max-w-[960px] space-y-10">
+          <HairlineRule />
+
           <h2
             id="faq-heading"
             className="font-editorial font-normal text-2xl sm:text-3xl tracking-[-0.015em] text-wire-ink"
           >
-            Common <em className="italic">questions</em>
+            <RevealLine delay={0.08}>
+              Common <em className="italic">questions</em>
+            </RevealLine>
           </h2>
 
           <div className="border-t border-wire-ink/20">
-            {FAQ_ITEMS.map((item) => (
-              <details
-                key={item.id}
-                className="group border-b border-wire-ink/20"
-              >
-                <summary className="list-none cursor-pointer flex items-center justify-between gap-4 py-5 text-[15px] font-editorial text-wire-ink">
-                  <span>{item.question}</span>
-                  <span
-                    aria-hidden="true"
-                    className="text-wire-muted font-mono text-sm shrink-0 group-open:hidden"
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openId === item.id;
+              return (
+                <RevealFade
+                  key={item.id}
+                  delay={0.06 + idx * 0.05}
+                  y={10}
+                  className="border-b border-wire-ink/20"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`${item.id}-panel`}
+                    onClick={() => setOpenId(isOpen ? null : item.id)}
+                    className="w-full cursor-pointer flex items-center justify-between gap-4 py-5 min-h-[56px] text-left text-[15px] sm:text-[15.5px] font-editorial text-wire-ink hover:opacity-75 transition-opacity"
                   >
-                    +
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="text-wire-muted font-mono text-sm shrink-0 hidden group-open:inline"
-                  >
-                    −
-                  </span>
-                </summary>
-                <p className="pb-5 max-w-[62ch] font-editorial text-[14px] leading-[1.65] text-[#45433e]">
-                  {item.answer}
-                </p>
-              </details>
-            ))}
+                    <span>{item.question}</span>
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                      className="text-wire-muted font-mono text-base leading-none shrink-0 inline-block origin-center"
+                    >
+                      +
+                    </motion.span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={`${item.id}-panel`}
+                        key="content"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pb-5 max-w-[62ch] font-editorial text-[14.5px] leading-[1.68] text-[#45433e]">
+                          {item.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </RevealFade>
+              );
+            })}
           </div>
         </div>
       </div>

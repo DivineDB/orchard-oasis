@@ -56,7 +56,7 @@ export default function RootLayout({
           <SiteHeader />
 
           {/* Main Page Content */}
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 overflow-x-clip">{children}</main>
 
           {/* Editorial Site Footer */}
           <SiteFooter />

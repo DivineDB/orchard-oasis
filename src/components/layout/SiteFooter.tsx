@@ -28,6 +28,7 @@ const EXPLORE_LINKS: readonly { href: string; label: string; external?: boolean 
   { href: "/explore#nearby", label: "Local Trails" },
   { href: "/inquire#getting-here", label: "Getting Here" },
   { href: "/inquire", label: "Rates & Booking" },
+  { href: "https://wa.me/917454806930", label: "WhatsApp", external: true },
 ];
 
 /**
@@ -441,10 +442,20 @@ export function SiteFooter() {
             </p>
             <p>
               <a
-                href="tel:+919829079256"
+                href="tel:+917454806930"
                 className="tabular-nums whitespace-nowrap hover:text-[#1F241B] hover:underline underline-offset-4 decoration-[#3E4834]/35 transition-colors"
               >
-                +91 98290 79256
+                +91 7454 806 930
+              </a>
+            </p>
+            <p>
+              <a
+                href="https://wa.me/917454806930"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whitespace-nowrap hover:text-[#1F241B] hover:underline underline-offset-4 decoration-[#3E4834]/35 transition-colors"
+              >
+                WhatsApp &rarr;
               </a>
             </p>
           </div>

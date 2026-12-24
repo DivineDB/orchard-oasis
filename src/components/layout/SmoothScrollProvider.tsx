@@ -3,6 +3,12 @@
 import Lenis from "lenis";
 import { useEffect, type ReactNode } from "react";
 
+declare global {
+  interface Window {
+    __lenis?: Lenis;
+  }
+}
+
 /**
  * Global smooth-scroll provider using Lenis for an editorial, damped scroll feel.
  * Automatically disabled when the user prefers reduced motion.
@@ -21,6 +27,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       wheelMultiplier: 0.95,
       touchMultiplier: 1.15,
     });
+    window.__lenis = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -31,6 +38,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      if (window.__lenis === lenis) {
+        delete window.__lenis;
+      }
       lenis.destroy();
     };
   }, []);

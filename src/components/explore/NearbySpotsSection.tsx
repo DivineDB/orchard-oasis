@@ -1,4 +1,10 @@
 import Image from "next/image";
+import {
+  EditorialImageReveal,
+  HairlineRule,
+  RevealFade,
+  RevealLine,
+} from "@/components/explore/ExploreMotion";
 
 interface NearbySpot {
   id: string;
@@ -84,13 +90,18 @@ export function NearbySpotsSection() {
       className="py-12 md:py-16 bg-wire-bg"
     >
       <div className="wire-container space-y-8 md:space-y-10">
-        <div className="space-y-1">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#8c8a84]">
-            Around Mukteshwar
-          </p>
-          <h2 className="font-editorial font-normal text-3xl sm:text-4xl tracking-[-0.02em] text-wire-ink">
-            Nearby Spots
-          </h2>
+        <div className="space-y-5">
+          <div className="space-y-1">
+            <RevealFade delay={0.04} y={10}>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#8c8a84]">
+                Around Mukteshwar
+              </p>
+            </RevealFade>
+            <h2 className="font-editorial font-normal text-3xl sm:text-4xl tracking-[-0.02em] text-wire-ink">
+              <RevealLine delay={0.1}>Nearby Spots</RevealLine>
+            </h2>
+          </div>
+          <HairlineRule delay={0.16} />
         </div>
 
         <div className="flex flex-col gap-6 md:gap-8">
@@ -100,30 +111,33 @@ export function NearbySpotsSection() {
               className="grid grid-cols-1 lg:grid-cols-12 bg-wire-surface border border-wire-border/80 overflow-hidden lg:h-[62vh] lg:min-h-[480px] lg:max-h-[620px]"
             >
               {/* Left (Longer Photo Column) */}
-              <div className="relative lg:col-span-7 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full bg-wire-slot overflow-hidden">
+              <EditorialImageReveal
+                delay={0.06}
+                className="lg:col-span-7 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full bg-wire-slot"
+              >
                 <Image
                   src={spot.image}
                   alt={spot.imageAlt}
                   fill
-                  quality={90}
+                  quality={100}
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
                 />
-              </div>
+              </EditorialImageReveal>
 
               {/* Right (Minimal Editorial Text Panel) */}
-              <div className="lg:col-span-5 flex flex-col justify-between bg-wire-surface px-8 sm:px-11 lg:px-12 xl:px-14 py-9 sm:py-11 lg:py-14 gap-12">
+              <div className="lg:col-span-5 flex flex-col justify-between bg-wire-surface px-6 sm:px-11 lg:px-12 xl:px-14 py-8 sm:py-11 lg:py-14 gap-8 sm:gap-12">
                 <h3 className="font-editorial font-normal text-3xl sm:text-4xl xl:text-[2.9rem] leading-[1.08] tracking-[-0.02em] text-wire-ink">
-                  <span className="block">{spot.title}</span>
-                  <span className="block text-[#8c8a84]">
+                  <RevealLine delay={0.12}>{spot.title}</RevealLine>
+                  <RevealLine delay={0.2} className="text-[#8c8a84]">
                     {spot.locationLine1}
-                  </span>
-                  <span className="block text-[#8c8a84]">
+                  </RevealLine>
+                  <RevealLine delay={0.26} className="text-[#8c8a84]">
                     {spot.locationLine2}
-                  </span>
+                  </RevealLine>
                 </h3>
 
-                <div className="space-y-4 max-w-[38ch]">
+                <RevealFade delay={0.32} y={12} className="space-y-4 max-w-[38ch]">
                   <p className="text-[11px] font-mono tracking-[0.08em] text-[#8c8a84]">
                     {spot.distance} &middot; {spot.driveTime} &middot; Best:{" "}
                     {spot.bestTime}
@@ -131,7 +145,7 @@ export function NearbySpotsSection() {
                   <p className="font-editorial text-[15px] leading-[1.68] text-[#3a3834]">
                     {spot.description}
                   </p>
-                </div>
+                </RevealFade>
               </div>
             </article>
           ))}
