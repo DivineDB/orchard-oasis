@@ -36,10 +36,12 @@ function formatReadable(iso: string): string {
 
 interface EditorialDatePickerProps {
   id?: string;
+  name?: string;
   label: string;
   placeholder?: string;
   value: string;
   minDate?: string;
+  align?: "left" | "right";
   onChange: (value: string) => void;
 }
 
@@ -49,10 +51,12 @@ interface EditorialDatePickerProps {
  */
 export function EditorialDatePicker({
   id,
+  name,
   label,
   placeholder = "Select date",
   value,
   minDate,
+  align = "left",
   onChange,
 }: EditorialDatePickerProps) {
   const [open, setOpen] = useState(false);
@@ -135,6 +139,7 @@ export function EditorialDatePicker({
       >
         {label}
       </label>
+      {name && <input type="hidden" name={name} value={value} />}
 
       <button
         id={id}
@@ -163,7 +168,7 @@ export function EditorialDatePicker({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
-            className="absolute left-0 sm:left-auto sm:right-auto top-[calc(100%+6px)] z-50 w-[290px] max-w-[calc(100vw-2rem)] bg-[#faf8f4] border border-wire-border shadow-[0_14px_34px_rgba(28,27,25,0.09)] p-4 space-y-3"
+            className={`absolute ${align === "right" ? "left-0 sm:left-auto sm:right-0" : "left-0"} top-[calc(100%+6px)] z-50 w-[290px] max-w-[calc(100vw-2rem)] bg-[#faf8f4] border border-wire-border shadow-[0_14px_34px_rgba(28,27,25,0.09)] p-4 space-y-3`}
           >
             {/* Header */}
             <div className="flex items-center justify-between pb-2 border-b border-wire-border/70">

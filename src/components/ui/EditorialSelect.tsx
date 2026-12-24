@@ -7,6 +7,7 @@ import { EDITORIAL_EASE } from "@/components/explore/ExploreMotion";
 
 interface EditorialSelectProps {
   id?: string;
+  name?: string;
   label: string;
   placeholder?: string;
   options: readonly string[];
@@ -20,6 +21,7 @@ interface EditorialSelectProps {
  */
 export function EditorialSelect({
   id,
+  name,
   label,
   placeholder = "Select an option",
   options,
@@ -55,6 +57,7 @@ export function EditorialSelect({
       >
         {label}
       </label>
+      {name && <input type="hidden" name={name} value={value} />}
 
       <button
         id={id}

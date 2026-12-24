@@ -18,7 +18,7 @@ export function MeetHostSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, {
     once: true,
-    margin: "0px 0px -10% 0px",
+    amount: "some",
   });
 
   return (

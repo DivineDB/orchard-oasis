@@ -20,6 +20,13 @@ const FIND_US_OPTIONS = [
   "Other",
 ] as const;
 
+function nextDayIso(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  const dt = new Date(y, m - 1, d + 1);
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+}
+
 /**
  * INQUIRE SECTION 1 (Right): Effortless Minimal Underline Editorial Inquiry Form
  * Uses custom-themed date pickers, guest stepper, and dropdown menu.
@@ -180,20 +187,23 @@ export function InquiryForm() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-6">
                 <EditorialDatePicker
                   id="inquiry-checkin"
+                  name="checkIn"
                   label="Check-in"
                   value={checkIn}
                   onChange={(val) => {
                     setCheckIn(val);
-                    if (checkOut && val && val > checkOut) {
+                    if (checkOut && val && val >= checkOut) {
                       setCheckOut("");
                     }
                   }}
                 />
                 <EditorialDatePicker
                   id="inquiry-checkout"
+                  name="checkOut"
                   label="Check-out"
+                  align="right"
                   value={checkOut}
-                  minDate={checkIn || undefined}
+                  minDate={checkIn ? nextDayIso(checkIn) : undefined}
                   onChange={setCheckOut}
                 />
               </div>
@@ -236,6 +246,7 @@ export function InquiryForm() {
 
                 <EditorialSelect
                   id="inquiry-source"
+                  name="source"
                   label="How did you find us?"
                   placeholder="Select an option"
                   options={FIND_US_OPTIONS}

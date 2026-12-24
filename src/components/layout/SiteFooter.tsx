@@ -25,7 +25,7 @@ const EXPLORE_LINKS: readonly { href: string; label: string; external?: boolean 
   { href: "/about", label: "Orchard & Kitchen" },
   { href: "/Our%20Kitchen%20Menu.pdf", label: "Our Food Menu", external: true },
   { href: "/explore", label: "Experiences" },
-  { href: "/explore#nearby", label: "Local Trails" },
+  { href: "/explore#nearby-spots", label: "Local Trails" },
   { href: "/inquire#getting-here", label: "Getting Here" },
   { href: "/inquire", label: "Rates & Booking" },
   { href: "https://wa.me/917454806930", label: "WhatsApp", external: true },
