@@ -114,7 +114,7 @@ export function MeetHostSection() {
             </RevealLine>
           </h2>
 
-          {/* 2. Organic Pebble-Shaped Center Image (sharp subject, blurred & darkened background) */}
+          {/* 2. Organic Pebble-Shaped Center Image */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 18 }}
             animate={
@@ -123,46 +123,18 @@ export function MeetHostSection() {
                 : { opacity: 0, scale: 0.94, y: 18 }
             }
             transition={{ duration: 1.15, delay: 0.22, ease: EDITORIAL_EASE }}
-            className="relative mx-auto mt-10 mb-9 sm:mt-12 sm:mb-10 w-60 h-52 sm:w-72 sm:h-56 md:w-80 md:h-64 overflow-hidden bg-[#2b2622] will-change-transform"
+            className="relative mx-auto mt-10 mb-9 sm:mt-12 sm:mb-10 w-60 h-52 sm:w-72 sm:h-56 md:w-80 md:h-64 overflow-hidden bg-[#efeae1] will-change-transform"
             style={{
               borderRadius: "52% 48% 46% 54% / 58% 55% 45% 42%",
             }}
           >
-            {/* Blurred & darkened background layer */}
-            <Image
-              src="/img/family.jpeg"
-              alt=""
-              aria-hidden="true"
-              fill
-              quality={90}
-              sizes="(max-width: 640px) 240px, (max-width: 768px) 288px, 320px"
-              className="object-cover object-[50%_36%] scale-[1.30] [filter:blur(7px)_brightness(0.68)_contrast(1.06)_saturate(0.62)_sepia(0.14)]"
-            />
-
-            {/* Crisp foreground couple masked cleanly over the blurred backdrop */}
             <Image
               src="/img/family.jpeg"
               alt="The Bhatt family at Orchard Oasis Mukteshwar"
               fill
               quality={100}
               sizes="(max-width: 640px) 240px, (max-width: 768px) 288px, 320px"
-              className="object-cover object-[50%_36%] scale-[1.24] [filter:contrast(1.03)_saturate(0.84)_sepia(0.08)_brightness(1.04)]"
-              style={{
-                WebkitMaskImage:
-                  "radial-gradient(ellipse 68% 72% at 50% 56%, black 48%, transparent 94%)",
-                maskImage:
-                  "radial-gradient(ellipse 68% 72% at 50% 56%, black 48%, transparent 94%)",
-              }}
-            />
-
-            {/* Subtle dark warm vignette for depth */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse at 50% 48%, rgba(28,24,20,0) 48%, rgba(28,24,20,0.34) 100%)",
-              }}
+              className="object-cover object-[50%_36%] scale-[1.24]"
             />
           </motion.div>
 
@@ -183,8 +155,14 @@ export function MeetHostSection() {
               kitchen, and the unhurried warmth of a true mountain home.
             </p>
           </RevealFade>
+          <RevealFade delay={0.56} y={10}>
+            <p className="mt-5 font-hand text-[22px] sm:text-[24px] text-[#5c564d] leading-none">
+              Warmly, Sanjeev and Parmila Bhatt
+            </p>
+          </RevealFade>
         </div>
       </section>
     </MotionConfig>
   );
 }
+
