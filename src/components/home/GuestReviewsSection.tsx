@@ -137,8 +137,8 @@ export function GuestReviewsSection() {
       <div className="wire-container space-y-3">
         {/* Main Editorial Split: Textured Slate-Blue Review Card + Vertical Photo */}
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] gap-5 md:gap-6 items-stretch">
-          {/* Left: Slate-Blue Paper Review Card (locked height to prevent jitter) */}
-          <article className="paper-texture-slate text-[#1e2326] p-7 sm:p-11 md:p-14 flex flex-col justify-between h-[470px] sm:h-[510px] lg:h-[560px] overflow-hidden">
+          {/* Left: Slate-Blue Paper Review Card (locked height to prevent layout shift/jitter) */}
+          <article className="paper-texture-slate text-[#1e2326] p-6 sm:p-11 md:p-14 flex flex-col justify-between h-[410px] sm:h-[450px] lg:h-[560px] overflow-hidden">
             <div className="space-y-6 sm:space-y-8 max-w-xl flex-1 min-h-0 flex flex-col">
               <h2
                 id="guest-reviews-label"
@@ -200,30 +200,35 @@ export function GuestReviewsSection() {
             </div>
           </article>
 
-          {/* Right: Synced Photo Carousel with subtle gallery frame */}
-          <div className="p-2.5 sm:p-3 bg-[#f7f4ed] border border-[#1e2326]/12 shadow-[0_1px_2px_rgba(28,27,25,0.04)] flex">
-            <div className="relative aspect-[4/5] lg:aspect-auto w-full min-h-[360px] lg:h-full overflow-hidden bg-black">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={REVIEW_PHOTOS[activeIndex % REVIEW_PHOTOS.length].src}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{
-                    duration: shouldReduceMotion ? 0.2 : 0.48,
-                    ease: EASE_OUT,
-                  }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={REVIEW_PHOTOS[activeIndex % REVIEW_PHOTOS.length].src}
-                    alt={REVIEW_PHOTOS[activeIndex % REVIEW_PHOTOS.length].alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-contain"
-                  />
-                </motion.div>
-              </AnimatePresence>
+          {/* Right: Synced Photo Carousel — all slides mounted so images preload and crossfade instantly */}
+          <div className="p-2 sm:p-3 bg-[#f7f4ed] border border-[#1e2326]/12 shadow-[0_1px_2px_rgba(28,27,25,0.04)] flex">
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto w-full min-h-[240px] lg:h-full overflow-hidden bg-[#eae5da]">
+              {REVIEW_PHOTOS.map((photo, idx) => {
+                const isActive = idx === activeIndex % REVIEW_PHOTOS.length;
+                return (
+                  <motion.div
+                    key={photo.src}
+                    aria-hidden={!isActive}
+                    initial={false}
+                    animate={{ opacity: isActive ? 1 : 0 }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0.2 : 0.48,
+                      ease: EASE_OUT,
+                    }}
+                    className={`absolute inset-0 ${isActive ? "z-10" : "z-0 pointer-events-none"}`}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      loading="eager"
+                      quality={82}
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>

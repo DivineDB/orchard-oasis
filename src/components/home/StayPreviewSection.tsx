@@ -1,79 +1,93 @@
+import Image from "next/image";
 import Link from "next/link";
-import { WireframeMediaSlot } from "@/components/ui/WireframeMediaSlot";
 
 const ROOM_PREVIEWS = [
   {
     id: "room-1",
-    name: "[Room 1 Name]",
-    guests: "[Max Guests: e.g., 2–3 Guests]",
-    highlight: "[1-line room highlight slot]",
+    index: "01",
+    name: "Orchard View Room",
+    guests: "2 to 3 Guests",
+    image: "/img/room1.webp",
+    imageAlt: "Sunlit bedroom at Orchard Oasis with warm wood furniture and valley windows",
+    highlight: "Bright corner room opening toward the orchard and hills.",
   },
   {
     id: "room-2",
-    name: "[Room 2 Name]",
-    guests: "[Max Guests: e.g., 2–4 Guests]",
-    highlight: "[1-line room highlight slot]",
+    index: "02",
+    name: "Stone House Suite",
+    guests: "2 to 4 Guests",
+    image: "/img/room2.webp",
+    imageAlt: "Spacious stone house bedroom with calm muted bedding and warm flooring",
+    highlight: "Thick heritage walls designed for quiet, restful nights.",
   },
   {
     id: "room-3",
-    name: "[Room 3 Name]",
-    guests: "[Max Guests: e.g., 4 Guests]",
-    highlight: "[1-line room highlight slot]",
+    index: "03",
+    name: "Timber Ceiling Room",
+    guests: "2 to 3 Guests",
+    image: "/img/room3.webp",
+    imageAlt: "Cozy mountain room featuring painted timber beams and stone accent wall",
+    highlight: "Classic hillside character with layered warmth for winter stays.",
   },
 ] as const;
 
 /**
  * HOME SECTION 3: The Stay Preview
- * 3-column card grid (1 column on mobile) with image slot, room name,
- * max guests, 1-line highlight, and link to The Stay page.
+ * Minimal editorial 3-column room preview (single column on mobile).
  */
 export function StayPreviewSection() {
   return (
-    <section className="border-b border-wire-border py-12 md:py-16">
-      <div className="wire-container space-y-8">
+    <section className="bg-wire-bg border-b border-wire-border/70 py-14 sm:py-16 md:py-24">
+      <div className="wire-container space-y-10 md:space-y-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
-              [Section Label: The Stay]
+          <div className="space-y-1.5">
+            <p className="text-[10.5px] uppercase tracking-[0.2em] text-[#8c8a84]">
+              The Stay
             </p>
-            <h2 className="text-xl sm:text-2xl font-semibold text-wire-ink">
-              [Rooms &amp; Cottage Preview]
+            <h2 className="font-cormorant font-normal text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
+              Rooms &amp; <em className="italic text-[#6d675d]">spaces</em>
             </h2>
           </div>
           <Link
             href="/stay"
-            className="inline-flex items-center min-h-[44px] text-sm font-medium text-wire-ink underline underline-offset-4"
+            className="inline-flex items-center min-h-[44px] text-[11px] uppercase tracking-[0.16em] text-wire-ink border-b border-wire-ink/60 pb-0.5 self-start sm:self-auto hover:opacity-70 transition-opacity"
           >
-            View all rooms
+            View all rooms &rarr;
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10">
           {ROOM_PREVIEWS.map((room) => (
-            <article
-              key={room.id}
-              className="border border-wire-border bg-wire-surface flex flex-col"
-            >
-              <WireframeMediaSlot
-                label="[Room Photo — 4:3]"
-                className="aspect-[4/3] border-0 border-b border-wire-border"
-              />
-              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-1.5">
-                  <h3 className="text-lg font-semibold text-wire-ink">
-                    {room.name}
-                  </h3>
-                  <p className="text-xs text-wire-muted">{room.guests}</p>
-                  <p className="text-sm text-wire-muted pt-1">
-                    {room.highlight}
-                  </p>
+            <article key={room.id} className="flex flex-col">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-wire-slot border border-wire-border/60">
+                <Image
+                  src={room.image}
+                  alt={room.imageAlt}
+                  fill
+                  quality={82}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="pt-5 space-y-2 flex-1 flex flex-col">
+                <p className="text-[10.5px] font-mono tracking-[0.08em] text-[#8c8a84]">
+                  {room.index} &middot; {room.guests}
+                </p>
+                <h3 className="font-editorial font-normal text-2xl tracking-[-0.015em] text-wire-ink">
+                  {room.name}
+                </h3>
+                <p className="font-sans text-[14px] leading-[1.68] text-[#4e4941]">
+                  {room.highlight}
+                </p>
+                <div className="pt-2 mt-auto">
+                  <Link
+                    href="/stay"
+                    className="inline-flex items-center min-h-[44px] text-[11px] uppercase tracking-[0.14em] text-wire-ink underline underline-offset-4 hover:opacity-70 transition-opacity"
+                  >
+                    See details
+                  </Link>
                 </div>
-                <Link
-                  href="/stay"
-                  className="inline-flex items-center min-h-[44px] text-sm font-medium text-wire-ink underline underline-offset-4"
-                >
-                  See room details
-                </Link>
               </div>
             </article>
           ))}
@@ -82,4 +96,3 @@ export function StayPreviewSection() {
     </section>
   );
 }
-

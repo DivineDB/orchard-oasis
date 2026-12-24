@@ -1,38 +1,51 @@
+import Image from "next/image";
 import Link from "next/link";
-import { WireframeMediaSlot } from "@/components/ui/WireframeMediaSlot";
 
 /**
  * HOME SECTION 1: Hero Section
- * Full-width image placeholder, short headline slot, 1-line subhead slot,
- * and 2 CTA buttons (Primary: "Inquire Now", Secondary: "Explore Rooms").
+ * Minimal luxury hero tailored for crisp mobile and desktop presentation.
  */
 export function HeroSection() {
   return (
-    <section className="border-b border-wire-border py-8 md:py-12">
-      <div className="wire-container space-y-6">
-        <WireframeMediaSlot
-          label="[Hero Photo — Full-width 16:9 / Banner]"
-          className="aspect-[4/3] sm:aspect-[16/9] max-h-[520px]"
-        />
+    <section className="bg-wire-bg border-b border-wire-border/70 pt-6 pb-12 sm:pt-8 sm:pb-14 md:py-12">
+      <div className="wire-container space-y-6 sm:space-y-8">
+        <div className="relative aspect-[4/3] sm:aspect-[16/9] max-h-[560px] w-full overflow-hidden bg-wire-slot border border-wire-border/60">
+          <Image
+            src="/img/hero-day.webp"
+            alt="Orchard Oasis heritage stone homestay surrounded by terraced fruit trees in Mukteshwar"
+            fill
+            priority
+            quality={85}
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
-        <div className="max-w-2xl space-y-4 pt-2">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-wire-ink">
-            [Short 1-sentence headline — Orchard Oasis Mukteshwar]
-          </h1>
-          <p className="text-base sm:text-lg text-wire-muted">
-            [1-line subhead slot: brief property overview and setting.]
-          </p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-1">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-[10.5px] uppercase tracking-[0.2em] text-[#8c8a84]">
+              Mukteshwar &middot; Kumaon Hills
+            </p>
+            <h1 className="font-cormorant font-normal text-[36px] sm:text-5xl lg:text-[3.75rem] leading-[1.06] tracking-[-0.02em] text-wire-ink">
+              A quiet stone home{" "}
+              <em className="italic text-[#6d675d]">among the orchards.</em>
+            </h1>
+            <p className="font-sans text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#4e4941] max-w-[46ch]">
+              Slow mornings, home cooked Kumaoni meals, and open mountain views
+              in Darima, Mukteshwar.
+            </p>
+          </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0 pt-1">
             <Link
               href="/inquire"
-              className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-wire-ink text-wire-surface border border-wire-ink text-sm font-medium"
+              className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-wire-ink text-wire-surface border border-wire-ink text-[11px] uppercase tracking-[0.18em] font-medium hover:opacity-85 transition-opacity"
             >
               Inquire Now
             </Link>
             <Link
               href="/stay"
-              className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-wire-surface text-wire-ink border border-wire-border text-sm font-medium hover:border-wire-ink"
+              className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-transparent text-wire-ink border border-wire-ink/45 text-[11px] uppercase tracking-[0.18em] font-medium hover:border-wire-ink transition-colors"
             >
               Explore Rooms
             </Link>
@@ -42,4 +55,3 @@ export function HeroSection() {
     </section>
   );
 }
-

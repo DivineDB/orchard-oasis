@@ -64,12 +64,9 @@ export default function ExplorePage() {
                 className="object-cover object-center"
               />
             </ParallaxImageFrame>
-            <RevealFade immediate delay={0.62} y={8}>
-              <figcaption className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] font-mono tracking-[0.06em] text-[#8c8a84]">
-                <span>
-                  The Kumaon Himalayan Range &mdash; viewed from Mukteshwar Temple
-                </span>
-                <span>Best clarity: October &ndash; February</span>
+            <RevealFade immediate delay={0.32} y={6}>
+              <figcaption className="text-[11px] font-mono tracking-[0.06em] text-[#8c8a84]">
+                The Kumaon Himalayan Range &mdash; viewed from Mukteshwar Temple
               </figcaption>
             </RevealFade>
           </figure>

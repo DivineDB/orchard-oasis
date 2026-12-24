@@ -2,18 +2,23 @@ import Link from "next/link";
 
 /**
  * HOME SECTION 7: Final Inquiry Banner
- * Full-width section with headline slot + 2 buttons ("WhatsApp" and "Send Inquiry").
+ * Calm editorial closing banner with WhatsApp and Inquiry CTAs.
  */
 export function FinalInquiryBanner() {
   return (
-    <section className="py-12 md:py-16 bg-wire-surface border-b border-wire-border">
-      <div className="wire-container flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-xl">
-          <h2 className="text-xl sm:text-2xl font-semibold text-wire-ink">
-            [Final Inquiry Banner Headline]
+    <section className="py-14 sm:py-16 md:py-20 bg-[#FAF7F2] border-b border-wire-border/70">
+      <div className="wire-container flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div className="space-y-2.5 max-w-xl">
+          <p className="text-[10.5px] uppercase tracking-[0.2em] text-[#8c8a84]">
+            Plan Your Stay
+          </p>
+          <h2 className="font-cormorant font-normal text-3xl sm:text-4xl leading-[1.1] tracking-[-0.015em] text-wire-ink">
+            Come slow down in the{" "}
+            <em className="italic text-[#6d675d]">Kumaon hills.</em>
           </h2>
-          <p className="text-sm sm:text-base text-wire-muted">
-            [Short 1-line note on checking dates and availability.]
+          <p className="font-sans text-[14.5px] leading-[1.7] text-[#4e4941]">
+            Share your preferred dates and we will reply with availability and
+            seasonal rates.
           </p>
         </div>
 
@@ -22,13 +27,13 @@ export function FinalInquiryBanner() {
             href="https://wa.me/917454806930"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-wire-surface text-wire-ink border border-wire-border text-sm font-medium hover:border-wire-ink"
+            className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-transparent text-wire-ink border border-wire-ink/45 text-[11px] uppercase tracking-[0.18em] font-medium hover:border-wire-ink transition-colors"
           >
             WhatsApp
           </a>
           <Link
             href="/inquire"
-            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-wire-ink text-wire-surface border border-wire-ink text-sm font-medium"
+            className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-wire-ink text-wire-surface border border-wire-ink text-[11px] uppercase tracking-[0.18em] font-medium hover:opacity-85 transition-opacity"
           >
             Send Inquiry
           </Link>
@@ -37,4 +42,3 @@ export function FinalInquiryBanner() {
     </section>
   );
 }
-

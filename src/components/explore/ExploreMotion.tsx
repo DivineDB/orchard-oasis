@@ -82,7 +82,7 @@ export function RevealLine({
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const inView = useInView(wrapperRef, {
     once: true,
-    margin: "0px 0px -6% 0px",
+    amount: "some",
   });
   const isVisible = immediate || inView;
 
@@ -95,7 +95,7 @@ export function RevealLine({
         className="block will-change-transform"
         initial={{ y: "100%", opacity: 0 }}
         animate={isVisible ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
-        transition={{ duration: 0.9, delay, ease: EDITORIAL_EASE }}
+        transition={{ duration: 0.55, delay: delay * 0.6, ease: EDITORIAL_EASE }}
       >
         {children}
       </motion.span>
@@ -122,7 +122,7 @@ export function RevealFade({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, {
     once: true,
-    margin: "0px 0px -4% 0px",
+    amount: "some",
   });
   const isVisible = immediate || inView;
 
@@ -132,7 +132,7 @@ export function RevealFade({
       className={className}
       initial={{ opacity: 0, y }}
       animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration: 0.85, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.5, delay: delay * 0.6, ease: EDITORIAL_EASE }}
     >
       {children}
     </motion.div>
@@ -152,7 +152,7 @@ export function HairlineRule({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, {
     once: true,
-    margin: "0px 0px -4% 0px",
+    amount: "some",
   });
 
   return (
@@ -164,7 +164,7 @@ export function HairlineRule({
       animate={
         inView ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0.4 }
       }
-      transition={{ duration: 1.0, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.6, delay: delay * 0.6, ease: EDITORIAL_EASE }}
     />
   );
 }
@@ -187,7 +187,7 @@ export function EditorialImageReveal({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, {
     once: true,
-    margin: "0px 0px -4% 0px",
+    amount: "some",
   });
   const isVisible = immediate || inView;
 
@@ -201,13 +201,13 @@ export function EditorialImageReveal({
           ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
           : { clipPath: "inset(6% 0% 0% 0%)", opacity: 0 }
       }
-      transition={{ duration: 1.1, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.68, delay: delay * 0.6, ease: EDITORIAL_EASE }}
     >
       <motion.div
         className="relative w-full h-full will-change-transform"
         initial={{ scale: 1.05 }}
         animate={isVisible ? { scale: 1 } : { scale: 1.05 }}
-        transition={{ duration: 1.35, delay, ease: EDITORIAL_EASE }}
+        transition={{ duration: 0.82, delay: delay * 0.6, ease: EDITORIAL_EASE }}
       >
         {children}
       </motion.div>
@@ -233,7 +233,7 @@ export function ParallaxImageFrame({
   const frameRef = useRef<HTMLDivElement>(null);
   const inView = useInView(frameRef, {
     once: true,
-    margin: "0px 0px -4% 0px",
+    amount: "some",
   });
   const isVisible = immediate || inView;
 
@@ -253,13 +253,13 @@ export function ParallaxImageFrame({
           ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
           : { clipPath: "inset(6% 0% 0% 0%)", opacity: 0 }
       }
-      transition={{ duration: 1.15, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.72, delay: delay * 0.6, ease: EDITORIAL_EASE }}
     >
       <motion.div
         style={{ y }}
         initial={{ scale: 1.11 }}
         animate={isVisible ? { scale: 1.08 } : { scale: 1.11 }}
-        transition={{ duration: 1.45, delay, ease: EDITORIAL_EASE }}
+        transition={{ duration: 0.9, delay: delay * 0.6, ease: EDITORIAL_EASE }}
         className="relative w-full h-full will-change-transform"
       >
         {children}

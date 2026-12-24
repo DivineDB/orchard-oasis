@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileWhatsAppButton } from "@/components/layout/MobileWhatsAppButton";
+import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 
 const inter = Inter({
@@ -63,6 +64,9 @@ export default function RootLayout({
 
           {/* Floating WhatsApp Button (Mobile Only) */}
           <MobileWhatsAppButton />
+
+          {/* Minimal Floating Scroll to Top Button */}
+          <ScrollToTopButton />
         </SmoothScrollProvider>
       </body>
     </html>
