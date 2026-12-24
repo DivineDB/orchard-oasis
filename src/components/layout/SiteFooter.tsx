@@ -347,27 +347,27 @@ export function SiteFooter() {
         transition={{ duration: 1.2, ease: FOOTER_EASE }}
         className="relative z-20 mx-auto w-full max-w-[1440px] px-6 sm:px-8 lg:px-12 pb-6 md:pb-8 lg:pb-10"
       >
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-7 md:gap-x-10 lg:gap-x-14 items-start">
-          {/* Column 1 — Brand Wordmark & Booking CTA */}
-          <div className="col-span-2 md:col-span-1 md:order-1 space-y-2.5">
+        <div className="grid grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:grid-cols-4 gap-x-4 gap-y-6 md:gap-x-10 lg:gap-x-14 items-start">
+          {/* Column 1 — Brand Wordmark */}
+          <div className="col-span-2 md:col-span-1 md:order-1 space-y-2">
             <Link
               href="/"
-              className="block font-[family-name:var(--font-cormorant)] text-[28px] lg:text-[31px] leading-[0.86] font-medium uppercase tracking-[0.06em] text-[#2A3124] hover:opacity-80 transition-opacity md:-mt-[2px]"
+              className="block font-[family-name:var(--font-cormorant)] text-[30px] md:text-[28px] lg:text-[31px] leading-[0.88] font-medium uppercase tracking-[0.07em] text-[#22281D] hover:opacity-80 transition-opacity md:-mt-[2px]"
             >
               Orchard Oasis
             </Link>
-            <p className="text-[13px] tracking-[0.02em] text-[#4E5547]">
+            <p className="text-[12.5px] md:text-[13px] tracking-[0.04em] text-[#555C4D]">
               Mukteshwar, Kumaon Hills
             </p>
-            <div className="pt-1.5">
+            <div className="hidden md:block pt-2">
               <Link
                 href="/inquire"
-                className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/60 transition-colors"
+                className="group inline-flex items-center gap-1.5 font-editorial italic text-[15px] text-[#353E2C] border-b border-[#353E2C]/35 pb-0.5 hover:border-[#353E2C] transition-colors"
               >
                 <span>Reserve your stay</span>
                 <span
                   aria-hidden="true"
-                  className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+                  className="not-italic inline-block text-[13px] transition-transform duration-300 group-hover:translate-x-1"
                 >
                   &rarr;
                 </span>
@@ -375,17 +375,31 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Column 4 — Story (sits right under brand intro on mobile, 4th column on desktop) */}
-          <div className="col-span-2 md:col-span-1 md:order-4 -mt-2 md:mt-0 pb-6 md:pb-0 border-b border-[#D5DBCB]/70 md:border-b-0">
-            <p className="font-editorial text-[14.5px] md:text-[15px] leading-[1.62] md:leading-[1.68] text-[#3E4438] max-w-[36ch]">
+          {/* Column 4 — Story (editorial intro directly under wordmark on mobile, 4th col on desktop) */}
+          <div className="col-span-2 md:col-span-1 md:order-4 -mt-1 md:mt-0 pb-6 md:pb-0 border-b border-[#3E4834]/12 md:border-b-0 space-y-4">
+            <p className="font-editorial text-[15px] md:text-[15px] leading-[1.66] md:leading-[1.68] text-[#3B4135] max-w-[36ch]">
               A working mountain orchard and stone home preserved across
               generations on a forested ridge in the Kumaon hills.
             </p>
+            <div className="md:hidden">
+              <Link
+                href="/inquire"
+                className="group inline-flex items-center gap-1.5 font-editorial italic text-[15.5px] text-[#2F3727] border-b border-[#2F3727]/40 pb-0.5 hover:border-[#2F3727] transition-colors"
+              >
+                <span>Reserve your stay</span>
+                <span
+                  aria-hidden="true"
+                  className="not-italic inline-block text-[13px] transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  &rarr;
+                </span>
+              </Link>
+            </div>
           </div>
 
           {/* Column 2 — Explore links */}
-          <nav aria-label="Footer navigation" className="col-span-1 md:order-2">
-            <ul className="space-y-2 md:space-y-2.5 text-[13.5px] leading-snug text-[#2E342A]">
+          <nav aria-label="Footer navigation" className="col-span-1 md:order-2 pt-1 md:pt-0">
+            <ul className="space-y-2.5 text-[13px] md:text-[13.5px] tracking-[0.01em] leading-snug text-[#2E342A]/90">
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.label}>
                   {item.external ? (
@@ -393,14 +407,14 @@ export function SiteFooter() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block hover:text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/40 transition-colors"
+                      className="inline-block hover:text-[#1F241B] hover:underline underline-offset-4 decoration-[#3E4834]/35 transition-colors"
                     >
                       {item.label}
                     </a>
                   ) : (
                     <Link
                       href={item.href}
-                      className="inline-block hover:text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/40 transition-colors"
+                      className="inline-block hover:text-[#1F241B] hover:underline underline-offset-4 decoration-[#3E4834]/35 transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -411,7 +425,7 @@ export function SiteFooter() {
           </nav>
 
           {/* Column 3 — Contact Details */}
-          <div className="col-span-1 md:order-3 space-y-2.5 text-[13px] md:text-[13.5px] leading-relaxed text-[#2E342A]">
+          <div className="col-span-1 md:order-3 pt-1 md:pt-0 space-y-3 text-[13px] md:text-[13.5px] tracking-[0.01em] leading-relaxed text-[#2E342A]/90">
             <p className="text-[#3A4035]">
               Mukteshwar Ridge,
               <br />
@@ -420,7 +434,7 @@ export function SiteFooter() {
             <p>
               <a
                 href="mailto:orchardoasismkt@gmail.com"
-                className="text-[12px] sm:text-[13.5px] hover:text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/40 transition-colors break-all sm:break-normal"
+                className="text-[11.5px] min-[400px]:text-[12.5px] md:text-[13.5px] whitespace-nowrap hover:text-[#1F241B] hover:underline underline-offset-4 decoration-[#3E4834]/35 transition-colors"
               >
                 orchardoasismkt@gmail.com
               </a>
@@ -428,7 +442,7 @@ export function SiteFooter() {
             <p>
               <a
                 href="tel:+919829079256"
-                className="tabular-nums hover:text-[#3E4834] hover:underline underline-offset-4 decoration-[#3E4834]/40 transition-colors"
+                className="tabular-nums whitespace-nowrap hover:text-[#1F241B] hover:underline underline-offset-4 decoration-[#3E4834]/35 transition-colors"
               >
                 +91 98290 79256
               </a>
@@ -621,7 +635,7 @@ export function SiteFooter() {
 
       {/* Bottom Legal / Credits Line beneath the wall curb — always a single line */}
       <div className="relative z-20 mx-auto w-full max-w-[1440px] px-3 sm:px-8 lg:px-12 py-3">
-        <div className="flex flex-nowrap items-center justify-center gap-x-1.5 sm:gap-x-3 whitespace-nowrap text-center text-[9.5px] min-[390px]:text-[10px] sm:text-[11px] leading-none tracking-[0.02em] sm:tracking-[0.04em] text-[#5C6255]">
+        <div className="flex flex-nowrap items-center justify-center gap-x-1.5 sm:gap-x-3 whitespace-nowrap text-center text-[8.5px] min-[390px]:text-[9.5px] sm:text-[11px] leading-none tracking-[0.02em] sm:tracking-[0.04em] text-[#5C6255]">
           <span>&copy; 2026 Orchard Oasis Mukteshwar</span>
           <span aria-hidden="true" className="opacity-40">
             &middot;

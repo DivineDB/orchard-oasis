@@ -66,6 +66,29 @@ function preventOrphans(text: string): string {
   );
 }
 
+const REVIEW_PHOTOS = [
+  {
+    src: "/img/reviews-dusk.jpg",
+    alt: "Guests enjoying the twilight valley lights from Orchard Oasis Mukteshwar",
+  },
+  {
+    src: "/img/drive-photos/Living room x dining area/WhatsApp Image 2026-12-17 at 1.57.16 PM.jpeg",
+    alt: "Warm living and dining area inside Orchard Oasis Mukteshwar",
+  },
+  {
+    src: "/img/reviews-dog-clean.jpg",
+    alt: "Friendly resident dog welcoming guests at Orchard Oasis Mukteshwar",
+  },
+  {
+    src: "/img/reviews-birdwatching.jpg",
+    alt: "Bird watching with binoculars overlooking the misty valley at Orchard Oasis Mukteshwar",
+  },
+  {
+    src: "/img/reviews-ridge.jpg",
+    alt: "Guest taking in wide mountain and cloud views from the ridge at Orchard Oasis Mukteshwar",
+  },
+] as const;
+
 // Emil Kowalski's strong ease-out curve for crisp, natural settling
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -113,7 +136,7 @@ export function GuestReviewsSection() {
     >
       <div className="wire-container space-y-3">
         {/* Main Editorial Split: Textured Slate-Blue Review Card + Vertical Photo */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-5 md:gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] gap-5 md:gap-6 items-stretch">
           {/* Left: Slate-Blue Paper Review Card (locked height to prevent jitter) */}
           <article className="paper-texture-slate text-[#1e2326] p-7 sm:p-11 md:p-14 flex flex-col justify-between h-[470px] sm:h-[510px] lg:h-[560px] overflow-hidden">
             <div className="space-y-6 sm:space-y-8 max-w-xl flex-1 min-h-0 flex flex-col">
@@ -177,15 +200,31 @@ export function GuestReviewsSection() {
             </div>
           </article>
 
-          {/* Right: Sharp-Edged Vertical Property Photograph */}
-          <div className="relative aspect-[3/4] lg:aspect-auto w-full min-h-[360px] lg:h-[560px] overflow-hidden rounded-none bg-[#232620]">
-            <Image
-              src="/img/porch.webp"
-              alt="Quiet verandah and seating at Orchard Oasis Mukteshwar"
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover rounded-none"
-            />
+          {/* Right: Synced Photo Carousel with subtle gallery frame */}
+          <div className="p-2.5 sm:p-3 bg-[#f7f4ed] border border-[#1e2326]/12 shadow-[0_1px_2px_rgba(28,27,25,0.04)] flex">
+            <div className="relative aspect-[4/5] lg:aspect-auto w-full min-h-[360px] lg:h-full overflow-hidden bg-black">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={REVIEW_PHOTOS[activeIndex % REVIEW_PHOTOS.length].src}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0.2 : 0.48,
+                    ease: EASE_OUT,
+                  }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={REVIEW_PHOTOS[activeIndex % REVIEW_PHOTOS.length].src}
+                    alt={REVIEW_PHOTOS[activeIndex % REVIEW_PHOTOS.length].alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
 

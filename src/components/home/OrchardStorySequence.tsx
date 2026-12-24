@@ -134,10 +134,10 @@ export function OrchardStorySequence() {
     shouldReduceMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 16 },
-          whileInView: { opacity: 1, y: 0 },
+          initial: { opacity: 0, y: 18, filter: "blur(3px)" },
+          whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
           viewport: { once: true, amount: 0.15 },
-          transition: { duration: 0.85, delay, ease: LUXURY_EASE },
+          transition: { duration: 1.05, delay, ease: LUXURY_EASE },
         };
 
   return (
@@ -589,44 +589,52 @@ export function OrchardStorySequence() {
       </div>
 
       {/* =================================================================== */}
-      {/* MOBILE (< md): Clean, Airy, Tree-Free Editorial Stack               */}
+      {/* MOBILE (< md): Clean, Airy, Luxury Editorial Stack                  */}
       {/* =================================================================== */}
-      <div className="md:hidden px-6 py-20 text-left hyphens-none">
+      <div className="md:hidden px-6 pt-16 pb-14 text-left hyphens-none">
+        {/* Whisper-thin hairline rule drawing in before the story begins */}
+        <motion.div
+          aria-hidden="true"
+          className="h-[1px] w-12 bg-[#3E4834]/35 origin-left mb-6 will-change-transform"
+          initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.9, ease: LUXURY_EASE }}
+        />
+
         {/* Orchard Story mobile copy */}
-        <div className="max-w-[360px] text-[14px] font-normal text-[#33312D] leading-[1.65] space-y-4">
-          <div className="overflow-hidden">
-            <motion.p
-              className="text-[10px] tracking-[0.18em] uppercase text-[#33312D] opacity-60 mb-3"
-              {...mobileRevealProps(0.05)}
-            >
-              01 / The Orchard
-            </motion.p>
-          </div>
-          <div className="overflow-hidden">
-            <motion.p {...mobileRevealProps(0.15)}>
-              <span className="relative inline px-1.5 py-0.5 box-decoration-clone">
-                <motion.span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[#CAD2BA] origin-left -z-10 will-change-transform"
-                  initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{
-                    duration: shouldReduceMotion ? 0 : 0.9,
-                    delay: shouldReduceMotion ? 0 : 0.35,
-                    ease: LUXURY_EASE,
-                  }}
-                />
-                <strong className="font-bold text-[#1F1E1B]">
-                  Orchard Oasis
-                </strong>
-              </span>{" "}
+        <div className="max-w-[38ch] font-editorial text-[16.5px] font-normal text-[#282622] leading-[1.68] space-y-5">
+          <div>
+            <motion.p {...mobileRevealProps(0.08)}>
+              <motion.strong
+                className="font-medium text-[#1A1916] px-1 py-[1px] -ml-1 rounded-[1px] box-decoration-clone"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to right, rgba(202, 210, 186, 0.92), rgba(202, 210, 186, 0.92))",
+                  backgroundRepeat: "no-repeat",
+                  backgroundPosition: "0% 60%",
+                }}
+                initial={
+                  shouldReduceMotion
+                    ? { backgroundSize: "100% 88%" }
+                    : { backgroundSize: "0% 88%" }
+                }
+                whileInView={{ backgroundSize: "100% 88%" }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 1.0,
+                  delay: shouldReduceMotion ? 0 : 0.38,
+                  ease: LUXURY_EASE,
+                }}
+              >
+                Orchard Oasis
+              </motion.strong>{" "}
               is a quiet stone homestay tucked on a forested ridge in
               Mukteshwar, shaped around the slow rhythm of the Kumaon hills.
             </motion.p>
           </div>
-          <div className="overflow-hidden">
-            <motion.p {...mobileRevealProps(0.25)}>
+          <div>
+            <motion.p {...mobileRevealProps(0.2)}>
               Days begin early here, mist drifting across the valley, kettle tea
               on the veranda, and sunlight filtering through apple, plum, and
               peach trees just outside the door. Nothing asks you to hurry; the
@@ -634,8 +642,8 @@ export function OrchardStorySequence() {
               afternoons spent listening to the wind in the pines.
             </motion.p>
           </div>
-          <div className="overflow-hidden">
-            <motion.p {...mobileRevealProps(0.35)}>
+          <div>
+            <motion.p {...mobileRevealProps(0.32)}>
               By dusk, garden lamps flicker along the stone walls and dinner
               arrives warm from the kitchen. Whether you stay for a weekend or a
               week, it feels less like a hotel and more like a calm mountain
@@ -644,14 +652,36 @@ export function OrchardStorySequence() {
           </div>
         </div>
 
+        {/* Drawing hairline divider between Orchard Story & Home-Cooked Meals */}
+        <motion.div
+          aria-hidden="true"
+          className="mt-12 mb-10 h-[1px] w-full bg-[#3E4834]/15 origin-left will-change-transform"
+          initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 1.0, ease: LUXURY_EASE }}
+        />
+
         {/* Home-Cooked Meals mobile block */}
-        <div className="mt-16 pb-12">
-          <motion.div className="max-w-[320px]" {...mobileRevealProps(0.1)}>
-            <h3 className="bg-[#CAD2BA] px-2 py-1 text-[13px] font-semibold text-[#1F1E1B] mb-2.5 w-full block">
+        <div>
+          <motion.div className="max-w-[38ch]" {...mobileRevealProps(0.1)}>
+            <h3 className="relative isolate block w-full px-2.5 py-1.5 font-editorial text-[21px] font-medium tracking-[-0.01em] text-[#1F1E1B] mb-3 overflow-hidden">
+              <motion.span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[#CAD2BA] origin-left -z-10 will-change-transform"
+                initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.85,
+                  delay: shouldReduceMotion ? 0 : 0.22,
+                  ease: LUXURY_EASE,
+                }}
+              />
               Home-Cooked Meals
             </h3>
-            <p className="text-[14px] font-normal text-[#33312D] leading-[1.65]">
-              Meals are cooked fresh in the house kitchen—simple Kumaoni dishes,
+            <p className="font-editorial text-[16px] font-normal text-[#33312D] leading-[1.68]">
+              Meals are cooked fresh in the house kitchen, simple Kumaoni dishes,
               warm rotis straight off the tawa, seasonal vegetables, and
               homemade jams from the orchard. Breakfast arrives on the veranda
               with hot kettle tea, and dinner is ready before the hills go
@@ -661,7 +691,7 @@ export function OrchardStorySequence() {
 
           {/* Centered plate with two resting apples fading/scaling in once */}
           <motion.div
-            className="relative w-[240px] aspect-[840/558] mx-auto mt-10 flex items-center justify-center"
+            className="relative w-[260px] aspect-[840/558] mx-auto mt-8 pb-2 flex items-center justify-center"
             initial={
               shouldReduceMotion
                 ? { opacity: 1, scale: 1 }
