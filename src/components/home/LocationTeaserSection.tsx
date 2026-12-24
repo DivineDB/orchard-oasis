@@ -17,10 +17,10 @@ export function LocationTeaserSection() {
         {/* Minimal "Reaching us" heading + top-right coordinates aligned over the image */}
         <div className="grid grid-cols-1 lg:grid-cols-[72fr_28fr] gap-8 lg:gap-10">
           <div className="lg:pl-10 flex items-baseline justify-between gap-4">
-            <h2 className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-wire-ink">
-              Reaching <em className="italic text-[#6d675d]">us</em>
+            <h2 className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
+              Reaching <em className="italic font-normal text-[#6d675d]">us</em>
             </h2>
-            <p className="text-[10.5px] font-mono tracking-wider text-wire-muted">
+            <p className="text-[10.5px] font-sans tabular-nums tracking-[0.08em] text-wire-muted">
               29.47° N, 79.65° E
             </p>
           </div>
@@ -63,7 +63,7 @@ export function LocationTeaserSection() {
             {/* Editorial Copy Stack */}
             <div className="order-2 lg:order-2 space-y-6">
               <div className="space-y-2.5">
-                <h3 className="font-editorial font-normal text-[22px] sm:text-2xl text-wire-ink leading-[1.24] tracking-[-0.015em]">
+                <h3 className="font-cormorant font-medium text-[26px] sm:text-3xl text-wire-ink leading-[1.16] tracking-[-0.015em]">
                   Mukteshwar,
                   <br />
                   a quiet orchard stay

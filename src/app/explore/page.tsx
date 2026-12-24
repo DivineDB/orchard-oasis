@@ -24,11 +24,11 @@ export default function ExplorePage() {
                   Mukteshwar &middot; 2,285 m
                 </p>
               </RevealFade>
-              <h1 className="font-editorial font-normal text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] tracking-[-0.025em] text-wire-ink">
+              <h1 className="font-cormorant font-medium text-4xl sm:text-5xl lg:text-[4rem] leading-[1.04] tracking-[-0.02em] text-wire-ink">
                 <RevealLine immediate delay={0.12}>
                   Explore Mukteshwar
                 </RevealLine>
-                <RevealLine immediate delay={0.22} className="text-[#8c8a84]">
+                <RevealLine immediate delay={0.22} className="italic font-normal text-[#6d675d]">
                   quiet mornings at Orchard Oasis, open trails beyond.
                 </RevealLine>
               </h1>
@@ -65,7 +65,7 @@ export default function ExplorePage() {
               />
             </ParallaxImageFrame>
             <RevealFade immediate delay={0.32} y={6}>
-              <figcaption className="text-[11px] font-mono tracking-[0.06em] text-[#8c8a84]">
+              <figcaption className="text-[11px] font-sans tracking-[0.08em] uppercase text-[#8c8a84]">
                 The Kumaon Himalayan Range &mdash; viewed from Mukteshwar Temple
               </figcaption>
             </RevealFade>
@@ -105,9 +105,9 @@ export default function ExplorePage() {
                   Plan Your Days
                 </p>
               </RevealFade>
-              <h2 className="font-editorial font-normal text-3xl sm:text-4xl lg:text-[2.9rem] leading-[1.1] tracking-[-0.02em] text-wire-ink">
+              <h2 className="font-cormorant font-medium text-3xl sm:text-4xl lg:text-[3.1rem] leading-[1.06] tracking-[-0.02em] text-wire-ink">
                 <RevealLine delay={0.12}>Leave the itinerary loose.</RevealLine>
-                <RevealLine delay={0.22} className="text-[#8c8a84]">
+                <RevealLine delay={0.22} className="italic font-normal text-[#6d675d]">
                   We&rsquo;ll point you toward the best light.
                 </RevealLine>
               </h2>

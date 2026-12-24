@@ -25,9 +25,9 @@ export function GettingHereSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="md:col-span-5 space-y-5">
-              <h2 className="font-editorial font-normal text-2xl sm:text-3xl tracking-[-0.015em] text-wire-ink">
+              <h2 className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
                 <RevealLine delay={0.08}>
-                  Getting <em className="italic">here</em>
+                  Getting <em className="italic font-normal text-[#6d675d]">here</em>
                 </RevealLine>
               </h2>
 

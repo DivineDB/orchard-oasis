@@ -97,7 +97,7 @@ export function NearbySpotsSection() {
                 Around Mukteshwar
               </p>
             </RevealFade>
-            <h2 className="font-editorial font-normal text-3xl sm:text-4xl tracking-[-0.02em] text-wire-ink">
+            <h2 className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
               <RevealLine delay={0.1}>Nearby Spots</RevealLine>
             </h2>
           </div>
@@ -127,22 +127,22 @@ export function NearbySpotsSection() {
 
               {/* Right (Minimal Editorial Text Panel) */}
               <div className="lg:col-span-5 flex flex-col justify-between bg-wire-surface px-6 sm:px-11 lg:px-12 xl:px-14 py-8 sm:py-11 lg:py-14 gap-8 sm:gap-12">
-                <h3 className="font-editorial font-normal text-3xl sm:text-4xl xl:text-[2.9rem] leading-[1.08] tracking-[-0.02em] text-wire-ink">
+                <h3 className="font-cormorant font-medium text-3xl sm:text-4xl xl:text-[3.1rem] leading-[1.06] tracking-[-0.02em] text-wire-ink">
                   <RevealLine delay={0.12}>{spot.title}</RevealLine>
-                  <RevealLine delay={0.2} className="text-[#8c8a84]">
+                  <RevealLine delay={0.2} className="italic font-normal text-[#6d675d]">
                     {spot.locationLine1}
                   </RevealLine>
-                  <RevealLine delay={0.26} className="text-[#8c8a84]">
+                  <RevealLine delay={0.26} className="italic font-normal text-[#6d675d]">
                     {spot.locationLine2}
                   </RevealLine>
                 </h3>
 
                 <RevealFade delay={0.32} y={12} className="space-y-4 max-w-[38ch]">
-                  <p className="text-[11px] font-mono tracking-[0.08em] text-[#8c8a84]">
+                  <p className="text-[10.5px] font-sans tabular-nums uppercase tracking-[0.12em] text-[#8c8a84]">
                     {spot.distance} &middot; {spot.driveTime} &middot; Best:{" "}
                     {spot.bestTime}
                   </p>
-                  <p className="font-editorial text-[15px] leading-[1.68] text-[#3a3834]">
+                  <p className="font-sans text-[14.5px] leading-[1.72] text-[#3a3834]">
                     {spot.description}
                   </p>
                 </RevealFade>

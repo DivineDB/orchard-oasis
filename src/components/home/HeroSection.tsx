@@ -26,9 +26,9 @@ export function HeroSection() {
             <p className="text-[10.5px] uppercase tracking-[0.2em] text-[#8c8a84]">
               Mukteshwar &middot; Kumaon Hills
             </p>
-            <h1 className="font-cormorant font-normal text-[36px] sm:text-5xl lg:text-[3.75rem] leading-[1.06] tracking-[-0.02em] text-wire-ink">
+            <h1 className="font-cormorant font-medium text-[38px] sm:text-5xl lg:text-[3.9rem] leading-[1.04] tracking-[-0.02em] text-wire-ink">
               A quiet stone home{" "}
-              <em className="italic text-[#6d675d]">among the orchards.</em>
+              <em className="italic font-normal text-[#6d675d]">among the orchards.</em>
             </h1>
             <p className="font-sans text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#4e4941] max-w-[46ch]">
               Slow mornings, home cooked Kumaoni meals, and open mountain views

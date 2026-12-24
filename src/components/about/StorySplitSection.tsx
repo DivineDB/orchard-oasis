@@ -26,12 +26,12 @@ export function StorySplitSection() {
 
           <h1
             id="our-story-heading"
-            className="font-cormorant font-normal text-4xl sm:text-5xl lg:text-[4rem] leading-[1.04] tracking-[-0.02em] text-[#2B2824]"
+            className="font-cormorant font-medium text-4xl sm:text-5xl lg:text-[4.1rem] leading-[1.03] tracking-[-0.02em] text-[#2B2824]"
           >
             <RevealLine immediate delay={0.12}>
               A stone home
             </RevealLine>
-            <RevealLine immediate delay={0.22} className="italic text-[#6d675d]">
+            <RevealLine immediate delay={0.22} className="italic font-normal text-[#6d675d]">
               kept across generations.
             </RevealLine>
           </h1>

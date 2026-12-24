@@ -72,7 +72,7 @@ export function OnPropertyHighlightsSection() {
                   On the Property
                 </p>
               </RevealFade>
-              <h2 className="font-editorial font-normal text-3xl sm:text-4xl tracking-[-0.02em] text-wire-ink">
+              <h2 className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
                 <RevealLine delay={0.1}>Life at Orchard Oasis</RevealLine>
               </h2>
             </div>
@@ -108,13 +108,13 @@ export function OnPropertyHighlightsSection() {
                 y={14}
                 className="pt-5 space-y-2.5 flex-1 flex flex-col"
               >
-                <p className="text-[11px] font-mono tracking-[0.08em] text-[#8c8a84]">
+                <p className="text-[10.5px] font-sans tabular-nums uppercase tracking-[0.12em] text-[#8c8a84]">
                   {item.index} &middot; {item.timing}
                 </p>
-                <h3 className="font-editorial font-normal text-2xl tracking-[-0.015em] text-wire-ink">
+                <h3 className="font-cormorant font-medium text-[28px] leading-tight tracking-[-0.015em] text-wire-ink">
                   {item.title}
                 </h3>
-                <p className="font-editorial text-[15px] leading-[1.65] text-[#4a4843]">
+                <p className="font-sans text-[14.5px] leading-[1.7] text-[#4a4843]">
                   {item.description}
                 </p>
               </RevealFade>

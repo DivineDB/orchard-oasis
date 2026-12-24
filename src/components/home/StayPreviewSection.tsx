@@ -44,8 +44,8 @@ export function StayPreviewSection() {
             <p className="text-[10.5px] uppercase tracking-[0.2em] text-[#8c8a84]">
               The Stay
             </p>
-            <h2 className="font-cormorant font-normal text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
-              Rooms &amp; <em className="italic text-[#6d675d]">spaces</em>
+            <h2 className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
+              Rooms &amp; <em className="italic font-normal text-[#6d675d]">spaces</em>
             </h2>
           </div>
           <Link
@@ -71,10 +71,10 @@ export function StayPreviewSection() {
               </div>
 
               <div className="pt-5 space-y-2 flex-1 flex flex-col">
-                <p className="text-[10.5px] font-mono tracking-[0.08em] text-[#8c8a84]">
+                <p className="text-[10.5px] font-sans tabular-nums tracking-[0.1em] uppercase text-[#8c8a84]">
                   {room.index} &middot; {room.guests}
                 </p>
-                <h3 className="font-editorial font-normal text-2xl tracking-[-0.015em] text-wire-ink">
+                <h3 className="font-cormorant font-medium text-[26px] leading-tight tracking-[-0.015em] text-wire-ink">
                   {room.name}
                 </h3>
                 <p className="font-sans text-[14px] leading-[1.68] text-[#4e4941]">

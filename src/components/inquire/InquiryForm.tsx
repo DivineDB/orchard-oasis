@@ -83,10 +83,10 @@ export function InquiryForm() {
         </RevealFade>
         <h2
           id="inquiry-form-heading"
-          className="font-editorial font-normal text-[30px] sm:text-[34px] leading-[1.15] tracking-[-0.015em] text-wire-ink"
+          className="font-cormorant font-medium text-[34px] sm:text-[40px] leading-[1.08] tracking-[-0.015em] text-wire-ink"
         >
           <RevealLine immediate delay={0.24}>
-            Get <em className="italic">in</em> touch
+            Get <em className="italic font-normal text-[#6d675d]">in</em> touch
           </RevealLine>
         </h2>
       </div>

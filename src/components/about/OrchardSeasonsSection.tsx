@@ -51,10 +51,10 @@ export function OrchardSeasonsSection() {
             </RevealFade>
             <h2
               id="seasons-heading"
-              className="font-cormorant font-normal text-3xl sm:text-4xl lg:text-[3rem] leading-[1.06] tracking-[-0.015em] text-[#2B2824]"
+              className="font-cormorant font-medium text-3xl sm:text-4xl lg:text-[3.1rem] leading-[1.05] tracking-[-0.015em] text-[#2B2824]"
             >
               <RevealLine delay={0.1}>Through the year</RevealLine>
-              <RevealLine delay={0.18} className="italic text-[#6d675d]">
+              <RevealLine delay={0.18} className="italic font-normal text-[#6d675d]">
                 in Mukteshwar
               </RevealLine>
             </h2>
@@ -70,10 +70,10 @@ export function OrchardSeasonsSection() {
               y={14}
               className="space-y-3 border-t border-wire-border/70 pt-5"
             >
-              <p className="text-[10.5px] font-mono tracking-[0.1em] text-[#8c8a84]">
+              <p className="text-[10.5px] font-sans tabular-nums uppercase tracking-[0.12em] text-[#8c8a84]">
                 {season.index} &middot; {season.months}
               </p>
-              <h3 className="font-cormorant font-normal text-[28px] leading-none text-[#2B2824]">
+              <h3 className="font-cormorant font-medium text-[28px] leading-none text-[#2B2824]">
                 {season.name}
               </h3>
               <p className="font-sans text-[14px] leading-[1.72] text-[#4e4941]">

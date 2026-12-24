@@ -46,10 +46,10 @@ export function PhotoStripSection() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2
               id="photo-strip-heading"
-              className="font-cormorant font-normal text-3xl sm:text-4xl tracking-[-0.015em] text-[#2B2824]"
+              className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-[#2B2824]"
             >
               <RevealLine delay={0.08}>
-                Around <em className="italic text-[#6d675d]">Orchard Oasis</em>
+                Around <em className="italic font-normal text-[#6d675d]">Orchard Oasis</em>
               </RevealLine>
             </h2>
 
@@ -86,7 +86,7 @@ export function PhotoStripSection() {
                 />
               </EditorialImageReveal>
               <RevealFade delay={0.12 + idx * 0.1} y={8}>
-                <figcaption className="text-[10.5px] font-mono tracking-[0.08em] uppercase text-[#8c8a84]">
+                <figcaption className="text-[10.5px] font-sans tracking-[0.12em] uppercase text-[#8c8a84]">
                   {photo.caption}
                 </figcaption>
               </RevealFade>

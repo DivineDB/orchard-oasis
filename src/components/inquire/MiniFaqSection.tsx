@@ -59,10 +59,10 @@ export function MiniFaqSection() {
 
           <h2
             id="faq-heading"
-            className="font-editorial font-normal text-2xl sm:text-3xl tracking-[-0.015em] text-wire-ink"
+            className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink"
           >
             <RevealLine delay={0.08}>
-              Common <em className="italic">questions</em>
+              Common <em className="italic font-normal text-[#6d675d]">questions</em>
             </RevealLine>
           </h2>
 

@@ -12,9 +12,9 @@ export function FinalInquiryBanner() {
           <p className="text-[10.5px] uppercase tracking-[0.2em] text-[#8c8a84]">
             Plan Your Stay
           </p>
-          <h2 className="font-cormorant font-normal text-3xl sm:text-4xl leading-[1.1] tracking-[-0.015em] text-wire-ink">
+          <h2 className="font-cormorant font-medium text-3xl sm:text-4xl leading-[1.08] tracking-[-0.015em] text-wire-ink">
             Come slow down in the{" "}
-            <em className="italic text-[#6d675d]">Kumaon hills.</em>
+            <em className="italic font-normal text-[#6d675d]">Kumaon hills.</em>
           </h2>
           <p className="font-sans text-[14.5px] leading-[1.7] text-[#4e4941]">
             Share your preferred dates and we will reply with availability and
