@@ -23,7 +23,7 @@ export default function InquirePage() {
             alt="Mist drifting across the Kumaon valley beside Orchard Oasis in Mukteshwar"
             fill
             priority
-            quality={100}
+            quality={85}
             sizes="100vw"
             className="object-cover object-center"
           />

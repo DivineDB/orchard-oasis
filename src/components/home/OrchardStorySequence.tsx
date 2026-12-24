@@ -591,11 +591,11 @@ export function OrchardStorySequence() {
       {/* =================================================================== */}
       {/* MOBILE (< md): Clean, Airy, Luxury Editorial Stack                  */}
       {/* =================================================================== */}
-      <div className="md:hidden px-6 pt-16 pb-14 text-left hyphens-none">
+      <div className="md:hidden px-6 pt-16 pb-16 text-left hyphens-none">
         {/* Whisper-thin hairline rule drawing in before the story begins */}
         <motion.div
           aria-hidden="true"
-          className="h-[1px] w-12 bg-[#3E4834]/35 origin-left mb-6 will-change-transform"
+          className="h-[1px] w-12 bg-[#3E4834]/35 origin-left mb-7 will-change-transform"
           initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: 0.5 }}
@@ -603,7 +603,7 @@ export function OrchardStorySequence() {
         />
 
         {/* Orchard Story mobile copy */}
-        <div className="max-w-[38ch] font-editorial text-[16.5px] font-normal text-[#282622] leading-[1.68] space-y-5">
+        <div className="max-w-[40ch] font-editorial text-[16.5px] font-normal text-[#282622] leading-[1.78] space-y-6">
           <div>
             <motion.p {...mobileRevealProps(0.08)}>
               <motion.strong

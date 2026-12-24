@@ -119,7 +119,7 @@ export function NearbySpotsSection() {
                   src={spot.image}
                   alt={spot.imageAlt}
                   fill
-                  quality={100}
+                  quality={85}
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
                 />

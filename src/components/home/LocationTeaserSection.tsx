@@ -12,15 +12,15 @@ const GOOGLE_MAPS_URL =
  */
 export function LocationTeaserSection() {
   return (
-    <section className="bg-[#FAF7F2] border-b border-wire-border pt-14 pb-14 md:pt-20 md:pb-24 overflow-x-clip">
-      <div className="w-full px-4 sm:px-6 lg:pl-0 lg:pr-10 space-y-3">
+    <section className="bg-[#FAF7F2] border-b border-wire-border pt-16 pb-16 md:pt-20 md:pb-24 overflow-x-clip">
+      <div className="w-full px-6 sm:px-8 lg:pl-0 lg:pr-10 space-y-5">
         {/* Minimal "Reaching us" heading + top-right coordinates aligned over the image */}
         <div className="grid grid-cols-1 lg:grid-cols-[72fr_28fr] gap-8 lg:gap-10">
           <div className="lg:pl-10 flex items-baseline justify-between gap-4">
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-wire-ink">
-              Reaching us
+            <h2 className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-wire-ink">
+              Reaching <em className="italic text-[#6d675d]">us</em>
             </h2>
-            <p className="text-[10px] font-mono tracking-wider text-wire-muted">
+            <p className="text-[10.5px] font-mono tracking-wider text-wire-muted">
               29.47° N, 79.65° E
             </p>
           </div>
@@ -28,13 +28,14 @@ export function LocationTeaserSection() {
         </div>
 
         {/* Asymmetric Editorial Spread */}
-        <div className="grid grid-cols-1 lg:grid-cols-[72fr_28fr] gap-8 lg:gap-10 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-[72fr_28fr] gap-10 lg:gap-10 items-end">
           {/* 1. Left Column (~72%): Full-bleed Left Photo */}
           <div className="order-1 relative aspect-[16/10] w-full rounded-none overflow-hidden">
             <Image
               src="/img/hero-day.webp"
               alt="Orchard Oasis Mukteshwar daytime view"
               fill
+              quality={85}
               sizes="(max-width: 1024px) 100vw, 72vw"
               className="object-cover rounded-none"
             />
@@ -61,15 +62,15 @@ export function LocationTeaserSection() {
 
             {/* Editorial Copy Stack */}
             <div className="order-2 lg:order-2 space-y-6">
-              <div className="space-y-2">
-                <h3 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-wire-ink leading-[1.15]">
-                  MUKTESHWAR,
+              <div className="space-y-2.5">
+                <h3 className="font-editorial font-normal text-[22px] sm:text-2xl text-wire-ink leading-[1.24] tracking-[-0.015em]">
+                  Mukteshwar,
                   <br />
-                  A QUIET ORCHARD
+                  a quiet orchard stay
                   <br />
-                  STAY IN THE HILLS
+                  in the hills.
                 </h3>
-                <p className="text-sm sm:text-[15px] font-light text-wire-ink/80 leading-snug">
+                <p className="text-[14.5px] sm:text-[15px] font-normal text-[#4e4941] leading-[1.68]">
                   144, Bhatt Estate, Darima
                   <br />
                   1.5 km to Chauli Ki Jali
@@ -78,15 +79,15 @@ export function LocationTeaserSection() {
                 </p>
               </div>
 
-              <div className="space-y-3 text-[11px] sm:text-xs text-wire-ink/75 leading-[1.65]">
+              <div className="space-y-3.5 text-[14px] sm:text-[14px] text-[#4e4941] leading-[1.74]">
                 <p>
                   Set on a quiet orchard slope in the Kumaon hills, the homestay
-                  is an easy 1.5 km ridge walk from Chauli Ki Jali and
-                  Mukteshwar Mahadev Temple.
+                  is an easy 1.5 km walk from Chauli Ki Jali and Mukteshwar
+                  Mahadev Temple.
                 </p>
                 <p>
-                  Reachable via a 2-hour drive from Kathgodam Railway Station,
-                  2.5 hours from Pantnagar Airport, or 7–8 hours by road from
+                  Reachable via a 2 hour drive from Kathgodam Railway Station,
+                  2.5 hours from Pantnagar Airport, or 7 to 8 hours by road from
                   Delhi NCR through Bhimtal and Bhowali.
                 </p>
               </div>
@@ -99,7 +100,7 @@ export function LocationTeaserSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center min-h-[44px] text-xs font-medium text-wire-ink underline underline-offset-4"
                 >
-                  Open in Google Maps →
+                  Open in Google Maps &rarr;
                 </a>
               </div>
             </div>
@@ -112,7 +113,7 @@ export function LocationTeaserSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center min-h-[44px] text-sm font-medium text-wire-ink underline underline-offset-4"
               >
-                Open in Google Maps →
+                Open in Google Maps &rarr;
               </a>
             </div>
           </div>

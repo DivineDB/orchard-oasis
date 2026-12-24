@@ -165,38 +165,38 @@ export function ExperiencesStripSection() {
       </div>
 
       {/* Mobile & Tablet Clean Left-Aligned Stack (< lg) */}
-      <div className="lg:hidden space-y-10 text-left">
+      <div className="lg:hidden space-y-12 text-left">
         {/* 1. Eyebrow + Headline */}
-        <Reveal className="px-5 sm:px-8 space-y-5">
-          <p className="text-[10.5px] font-medium tracking-[0.16em] uppercase text-[#3B3934]">
-            — LIFE AT THE ORCHARD
+        <Reveal className="px-6 sm:px-8 space-y-4">
+          <p className="text-[10.5px] font-medium tracking-[0.18em] uppercase text-[#6d6962]">
+            Life at the Orchard
           </p>
-          <h2 className="font-editorial font-normal text-[32px] sm:text-[38px] leading-[1.2] tracking-[-0.015em] text-[#2B2824]">
-            <span className="block md:whitespace-nowrap">Unhurried days,</span>
-            <span className="block md:whitespace-nowrap">
+          <h2 className="font-editorial font-normal text-[32px] sm:text-[38px] leading-[1.15] tracking-[-0.02em] text-[#2B2824]">
+            <span className="block">Unhurried days,</span>
+            <span className="block text-[#6d675d] italic">
               shaped by the orchard.
             </span>
           </h2>
         </Reveal>
 
-        {/* 2. Top-Right Photo (right-offset 85% width) */}
-        <Reveal delay={80} className="w-[85%] ml-auto">
+        {/* 2. Top-Right Photo (right-offset 88% width) */}
+        <Reveal delay={80} className="w-[88%] ml-auto">
           <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#d8d9d2]">
             <Image
               src="/img/hero-day.webp"
               alt="Stone cottage nestled among terraced orchards and pine hillsides in Mukteshwar"
               fill
-              quality={86}
-              sizes="85vw"
+              quality={85}
+              sizes="88vw"
               className={`object-cover rounded-none ${EDITORIAL_FILTER}`}
             />
           </div>
         </Reveal>
 
-        {/* 3. Micro-paragraphs */}
+        {/* 3. Comfortable editorial paragraphs */}
         <Reveal
           delay={120}
-          className="px-5 sm:px-8 max-w-[320px] sm:max-w-[380px] space-y-5 text-[13px] leading-relaxed text-[#4A443E]"
+          className="px-6 sm:px-8 max-w-[40ch] sm:max-w-[44ch] space-y-5 font-editorial text-[16px] leading-[1.78] text-[#3d3933]"
         >
           <p>
             A stay here is simple, quiet, and deeply tied to the hillside around
@@ -212,19 +212,19 @@ export function ExperiencesStripSection() {
           </p>
           <p>
             As dusk settles over Mukteshwar, the house grows quiet beneath wide
-            mountain skies—inviting you to linger a little longer.
+            mountain skies, inviting you to linger a little longer.
           </p>
         </Reveal>
 
-        {/* 4. Mid-Left Photo (flush left, ~70% width) */}
-        <Reveal delay={160} className="w-[70%] mr-auto">
+        {/* 4. Mid-Left Photo (flush left, ~76% width) */}
+        <Reveal delay={160} className="w-[76%] mr-auto">
           <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#d8d9d2]">
             <Image
               src="/img/hero-night.webp"
               alt="Stone veranda warmly lit at night at Orchard Oasis"
               fill
-              quality={86}
-              sizes="70vw"
+              quality={85}
+              sizes="76vw"
               className={`object-cover rounded-none ${EDITORIAL_FILTER}`}
             />
           </div>

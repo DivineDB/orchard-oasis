@@ -83,7 +83,7 @@ export function GettingHereSection() {
                 src="/img/drive-photos/Misc/Screenshot (135).png"
                 alt="Orchard Oasis Mukteshwar route and location map"
                 fill
-                quality={100}
+                quality={85}
                 sizes="(max-width: 768px) 100vw, 560px"
                 className="object-cover"
               />

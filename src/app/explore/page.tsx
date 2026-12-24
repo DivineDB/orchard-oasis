@@ -59,7 +59,7 @@ export default function ExplorePage() {
                 alt="Snow-clad Himalayan peaks framed by pine branches under a clear pale blue sky in Mukteshwar"
                 fill
                 priority
-                quality={100}
+                quality={85}
                 sizes="(max-width: 1440px) 100vw, 1360px"
                 className="object-cover object-center"
               />
@@ -95,8 +95,8 @@ export default function ExplorePage() {
                   src="/img/explore-sunset.jpg"
                   alt="Warm sunset dropping behind layered indigo mountain peaks in Mukteshwar"
                   fill
-                  quality={100}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  quality={85}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-center"
                 />
               </ParallaxImageFrame>

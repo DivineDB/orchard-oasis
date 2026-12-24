@@ -80,13 +80,13 @@ function ArrowDownCurve({ className = "" }: { className?: string }) {
 
 /**
  * Editorial Photo Collage with handwritten annotations and hand-drawn curved arrows.
- * Placed directly beneath "Meet the family" on #FAF7F2.
+ * Uses only unique life-at-Orchard-Oasis photographs (zero bedroom shots, zero duplicates).
  */
 export function OrchardCollageSection() {
   return (
     <section
       aria-label="Life around Orchard Oasis collage"
-      className="w-full bg-[#FAF7F2] pt-6 pb-20 md:pt-10 md:pb-28 border-b border-wire-border overflow-x-clip"
+      className="w-full bg-[#FAF7F2] pt-6 pb-20 md:pt-10 md:pb-28 border-b border-wire-border/70 overflow-x-clip"
     >
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Desktop Editorial Asymmetric Collage (lg+) */}
@@ -103,45 +103,59 @@ export function OrchardCollageSection() {
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-none">
               <Image
                 src="/img/hero-day.webp"
-                alt="Pre-independence stone cottage at Orchard Oasis"
+                alt="Heritage stone cottage at Orchard Oasis overlooking terraced hills"
                 fill
+                quality={82}
                 sizes="24vw"
                 className="object-cover [filter:contrast(0.96)_sepia(6%)]"
               />
             </div>
 
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none">
-              <Image
-                src="/img/room3.webp"
-                alt="Warm timber room interior"
-                fill
-                sizes="24vw"
-                className="object-cover [filter:contrast(0.96)_sepia(6%)]"
-              />
+            <div className="space-y-2">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none">
+                <Image
+                  src="/img/collage-apples.jpg"
+                  alt="Red apples ripening on the branch in the Orchard Oasis garden"
+                  fill
+                  quality={82}
+                  sizes="24vw"
+                  className="object-cover [filter:contrast(0.96)_sepia(6%)]"
+                />
+              </div>
+              <span className="block font-hand text-[20px] leading-none text-[#4A443E] pl-1 -rotate-1">
+                orchard apples
+              </span>
             </div>
           </div>
 
           {/* Column 2: Center wide landscape + 2 staggered photos beneath */}
           <div className="col-span-5 flex flex-col gap-5">
             {/* Top Wide Landscape */}
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-none">
-              <Image
-                src="/img/valley.webp"
-                alt="Kumaon valley view from the orchard"
-                fill
-                sizes="40vw"
-                className="object-cover [filter:contrast(0.96)_sepia(6%)]"
-              />
+            <div className="space-y-2">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-none">
+                <Image
+                  src="/img/valley.webp"
+                  alt="Misty Kumaon valley view seen from Orchard Oasis"
+                  fill
+                  quality={82}
+                  sizes="40vw"
+                  className="object-cover [filter:contrast(0.96)_sepia(6%)]"
+                />
+              </div>
+              <span className="block font-hand text-[20px] leading-none text-[#4A443E] text-right pr-2 rotate-1">
+                misty valley morning
+              </span>
             </div>
 
-            {/* Lower Split: Porch + Tall Room */}
+            {/* Lower Split: Porch + Book */}
             <div className="grid grid-cols-12 gap-5 items-start">
               <div className="col-span-5 flex flex-col gap-3">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-none">
                   <Image
                     src="/img/porch.webp"
-                    alt="Quiet verandah for morning tea"
+                    alt="Quiet pillared verandah for morning tea at Orchard Oasis"
                     fill
+                    quality={82}
                     sizes="18vw"
                     className="object-cover [filter:contrast(0.96)_sepia(6%)]"
                   />
@@ -159,17 +173,18 @@ export function OrchardCollageSection() {
               <div className="col-span-7 flex flex-col gap-2">
                 <div className="flex items-end justify-end gap-2 pr-2 text-[#4A443E]">
                   <span className="font-hand text-[21px] leading-[1.05] text-right -rotate-2">
-                    sunlit rooms &amp;
+                    quiet reading
                     <br />
-                    orchard air
+                    on the porch
                   </span>
                   <ArrowDownRight className="w-8 h-6 -mb-1 shrink-0" />
                 </div>
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none">
                   <Image
-                    src="/img/room1.webp"
-                    alt="Sunlit bedroom with valley views"
+                    src="/img/collage-book.jpg"
+                    alt="Open book resting in warm morning light overlooking the hills"
                     fill
+                    quality={82}
                     sizes="22vw"
                     className="object-cover [filter:contrast(0.96)_sepia(6%)]"
                   />
@@ -178,13 +193,13 @@ export function OrchardCollageSection() {
             </div>
           </div>
 
-          {/* Column 3: Right stack with inset monochrome photo */}
+          {/* Column 3: Right stack with inset monochrome snow photo */}
           <div className="col-span-4 flex flex-col gap-5">
             <div className="flex items-end justify-end gap-2 pr-4 -mb-1 text-[#4A443E]">
               <span className="font-hand text-[21px] leading-[1.05] text-right -rotate-2">
-                quiet mornings,
+                quiet dusk
                 <br />
-                fresh mountain air
+                over the hills
               </span>
               <ArrowDownCurve className="w-6 h-8 -mb-2 shrink-0" />
             </div>
@@ -192,23 +207,30 @@ export function OrchardCollageSection() {
             <div className="grid grid-cols-12 gap-5 items-end">
               <div className="col-span-8 relative aspect-[4/5] w-full overflow-hidden rounded-none">
                 <Image
-                  src="/img/room2.webp"
-                  alt="Cozy rustic bedroom corner"
+                  src="/img/collage-dusk.jpg"
+                  alt="Warm orange and indigo dusk sky behind a garden lamp in Mukteshwar"
                   fill
+                  quality={82}
                   sizes="22vw"
                   className="object-cover [filter:contrast(0.96)_sepia(6%)]"
                 />
               </div>
 
               {/* Monochrome small inset photo */}
-              <div className="col-span-4 relative aspect-square w-full overflow-hidden rounded-none">
-                <Image
-                  src="/img/snow.webp"
-                  alt="Winter light in Mukteshwar"
-                  fill
-                  sizes="12vw"
-                  className="object-cover grayscale contrast-95"
-                />
+              <div className="col-span-4 space-y-2">
+                <div className="relative aspect-square w-full overflow-hidden rounded-none">
+                  <Image
+                    src="/img/snow.webp"
+                    alt="Orchard Oasis stone house covered in winter snow"
+                    fill
+                    quality={82}
+                    sizes="12vw"
+                    className="object-cover grayscale contrast-95"
+                  />
+                </div>
+                <span className="block font-hand text-[19px] leading-none text-[#4A443E] text-right">
+                  winter snow
+                </span>
               </div>
             </div>
 
@@ -217,30 +239,32 @@ export function OrchardCollageSection() {
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none">
                   <Image
                     src="/img/lane.webp"
-                    alt="Stone walkway through the orchard"
+                    alt="Lantern lit stone garden walkway at blue hour"
                     fill
+                    quality={82}
                     sizes="12vw"
                     className="object-cover [filter:contrast(0.96)_sepia(6%)]"
                   />
                 </div>
                 <span className="font-hand text-[20px] leading-none text-[#4A443E] rotate-1">
-                  orchard walk
+                  lantern walk
                 </span>
               </div>
 
               <div className="col-span-8 flex flex-col gap-2">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none">
                   <Image
-                    src="/img/room4.webp"
-                    alt="Evening warmth inside the cottage"
+                    src="/img/collage-fireplace.jpg"
+                    alt="Stone walled living room and wooden fireplace mantel inside Orchard Oasis"
                     fill
+                    quality={82}
                     sizes="22vw"
                     className="object-cover [filter:contrast(0.96)_sepia(6%)]"
                   />
                 </div>
                 <div className="flex items-start justify-between px-1 text-[#4A443E]">
                   <span className="font-hand text-[20px] leading-none -rotate-1">
-                    slow evenings
+                    fireside evenings
                   </span>
                   <ArrowUpRight className="w-6 h-6 -mt-3 -scale-x-100 shrink-0" />
                 </div>
@@ -251,26 +275,33 @@ export function OrchardCollageSection() {
 
         {/* Mobile / Tablet Clean 2-Column Collage (< lg) */}
         <div className="lg:hidden space-y-5">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-none">
-            <Image
-              src="/img/valley.webp"
-              alt="Kumaon valley view from the orchard"
-              fill
-              sizes="100vw"
-              className="object-cover [filter:contrast(0.96)_sepia(6%)]"
-            />
+          <div className="space-y-1.5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-none">
+              <Image
+                src="/img/valley.webp"
+                alt="Misty Kumaon valley view seen from Orchard Oasis"
+                fill
+                quality={82}
+                sizes="100vw"
+                className="object-cover [filter:contrast(0.96)_sepia(6%)]"
+              />
+            </div>
+            <span className="block font-hand text-[19px] leading-none text-[#4A443E] text-right">
+              misty valley morning
+            </span>
           </div>
 
           <div className="grid grid-cols-2 gap-4 items-start">
             <div className="space-y-2">
               <span className="block font-hand text-[19px] leading-none text-[#4A443E] -rotate-1">
-                stone cottage ↓
+                stone cottage
               </span>
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-none">
                 <Image
                   src="/img/hero-day.webp"
-                  alt="Pre-independence stone cottage at Orchard Oasis"
+                  alt="Heritage stone cottage at Orchard Oasis"
                   fill
+                  quality={82}
                   sizes="50vw"
                   className="object-cover [filter:contrast(0.96)_sepia(6%)]"
                 />
@@ -283,63 +314,78 @@ export function OrchardCollageSection() {
                   src="/img/porch.webp"
                   alt="Quiet verandah for morning tea"
                   fill
+                  quality={82}
                   sizes="50vw"
                   className="object-cover [filter:contrast(0.96)_sepia(6%)]"
                 />
               </div>
               <span className="block font-hand text-[19px] leading-none text-[#4A443E] text-right rotate-1">
-                ↑ morning tea verandah
+                morning tea verandah
               </span>
             </div>
 
             <div className="space-y-2">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none">
                 <Image
-                  src="/img/room1.webp"
-                  alt="Sunlit bedroom with valley views"
+                  src="/img/collage-book.jpg"
+                  alt="Open book resting in warm morning light"
                   fill
+                  quality={82}
                   sizes="50vw"
                   className="object-cover [filter:contrast(0.96)_sepia(6%)]"
                 />
               </div>
               <span className="block font-hand text-[18px] leading-none text-[#4A443E]">
-                sunlit rooms &amp; orchard air
+                quiet reading
               </span>
             </div>
 
             <div className="space-y-2">
               <span className="block font-hand text-[18px] leading-none text-[#4A443E] text-right">
-                quiet winters ↓
+                winter snow
               </span>
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none">
                 <Image
                   src="/img/snow.webp"
-                  alt="Winter light in Mukteshwar"
+                  alt="Winter snow at Orchard Oasis"
                   fill
+                  quality={82}
                   sizes="50vw"
                   className="object-cover grayscale contrast-95"
                 />
               </div>
             </div>
 
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none">
-              <Image
-                src="/img/room2.webp"
-                alt="Cozy rustic bedroom corner"
-                fill
-                sizes="50vw"
-                className="object-cover [filter:contrast(0.96)_sepia(6%)]"
-              />
+            <div className="space-y-2">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none">
+                <Image
+                  src="/img/collage-apples.jpg"
+                  alt="Red apples ripening on the branch"
+                  fill
+                  quality={82}
+                  sizes="50vw"
+                  className="object-cover [filter:contrast(0.96)_sepia(6%)]"
+                />
+              </div>
+              <span className="block font-hand text-[18px] leading-none text-[#4A443E]">
+                orchard apples
+              </span>
             </div>
 
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none">
-              <Image
-                src="/img/room4.webp"
-                alt="Evening warmth inside the cottage"
-                fill
-                sizes="50vw"
-                className="object-cover [filter:contrast(0.96)_sepia(6%)]"
-              />
+            <div className="space-y-2">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none">
+                <Image
+                  src="/img/collage-fireplace.jpg"
+                  alt="Warm stone living room and fireplace"
+                  fill
+                  quality={82}
+                  sizes="50vw"
+                  className="object-cover [filter:contrast(0.96)_sepia(6%)]"
+                />
+              </div>
+              <span className="block font-hand text-[18px] leading-none text-[#4A443E] text-right">
+                fireside evenings
+              </span>
             </div>
           </div>
         </div>
@@ -347,4 +393,3 @@ export function OrchardCollageSection() {
     </section>
   );
 }
-

@@ -1,61 +1,88 @@
+import {
+  HairlineRule,
+  RevealFade,
+  RevealLine,
+} from "@/components/explore/ExploreMotion";
+
 const SEASONS = [
   {
+    index: "01",
     name: "Spring",
-    months: "[Mar – Apr]",
-    note: "[Short seasonal note: blossoms, mild weather, orchard activity.]",
+    months: "Mar to Apr",
+    note: "Soft peach and plum blossoms open across the terraces as mild mountain mornings return.",
   },
   {
+    index: "02",
     name: "Summer",
-    months: "[May – Jun]",
-    note: "[Short seasonal note: fruit harvest, clear mornings, escape from heat.]",
+    months: "May to Jun",
+    note: "Fruit ripens on the branches under clear skies, offering a cool escape from the plains below.",
   },
   {
+    index: "03",
     name: "Autumn",
-    months: "[Sep – Nov]",
-    note: "[Short seasonal note: crisp air, clear Himalayan views, golden foliage.]",
+    months: "Sep to Nov",
+    note: "Crisp air settles over Mukteshwar with sharp Himalayan views and warm golden afternoons.",
   },
   {
+    index: "04",
     name: "Winter",
-    months: "[Dec – Feb]",
-    note: "[Short seasonal note: frost/snowfall, bonfires, warm meals & heaters.]",
+    months: "Dec to Feb",
+    note: "Quiet frosty mornings, occasional snowfall, warm Kumaoni meals, and glowing evenings indoors.",
   },
 ] as const;
 
 /**
  * ABOUT SECTION 3: The Orchard & Seasons
- * Simple 4-slot horizontal row (Spring, Summer, Autumn, Winter) for short seasonal notes.
+ * Minimal hairline-separated 4-column seasonal overview with smooth scroll reveals.
  */
 export function OrchardSeasonsSection() {
   return (
-    <section className="border-b border-wire-border py-12 md:py-16">
-      <div className="wire-container space-y-8">
-        <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
-            [Section Label: The Orchard &amp; Seasons]
-          </p>
-          <h2 className="text-xl sm:text-2xl font-semibold text-wire-ink">
-            [Through the Year in Mukteshwar]
-          </h2>
+    <section
+      aria-labelledby="seasons-heading"
+      className="bg-[#FAF7F2] border-b border-wire-border/70 py-16 md:py-24"
+    >
+      <div className="wire-container space-y-10 md:space-y-14">
+        <div className="space-y-5">
+          <div className="space-y-2">
+            <RevealFade delay={0.04} y={10}>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#8c8a84]">
+                The Orchard &amp; Seasons
+              </p>
+            </RevealFade>
+            <h2
+              id="seasons-heading"
+              className="font-cormorant font-normal text-3xl sm:text-4xl lg:text-[3rem] leading-[1.06] tracking-[-0.015em] text-[#2B2824]"
+            >
+              <RevealLine delay={0.1}>Through the year</RevealLine>
+              <RevealLine delay={0.18} className="italic text-[#6d675d]">
+                in Mukteshwar
+              </RevealLine>
+            </h2>
+          </div>
+          <HairlineRule delay={0.16} />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {SEASONS.map((season) => (
-            <div
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+          {SEASONS.map((season, idx) => (
+            <RevealFade
               key={season.name}
-              className="border border-wire-border bg-wire-surface p-5 space-y-2"
+              delay={0.08 + idx * 0.1}
+              y={14}
+              className="space-y-3 border-t border-wire-border/70 pt-5"
             >
-              <div className="flex items-baseline justify-between gap-2">
-                <h3 className="text-base font-semibold text-wire-ink">
-                  {season.name}
-                </h3>
-                <span className="text-xs text-wire-muted">{season.months}</span>
-              </div>
-              <p className="text-sm text-wire-muted">{season.note}</p>
-            </div>
+              <p className="text-[10.5px] font-mono tracking-[0.1em] text-[#8c8a84]">
+                {season.index} &middot; {season.months}
+              </p>
+              <h3 className="font-cormorant font-normal text-[28px] leading-none text-[#2B2824]">
+                {season.name}
+              </h3>
+              <p className="font-sans text-[14px] leading-[1.72] text-[#4e4941]">
+                {season.note}
+              </p>
+            </RevealFade>
           ))}
         </div>
       </div>
     </section>
   );
 }
-

@@ -132,7 +132,7 @@ export function MeetHostSection() {
               src="/img/family.jpeg"
               alt="The Bhatt family at Orchard Oasis Mukteshwar"
               fill
-              quality={100}
+              quality={85}
               sizes="(max-width: 640px) 240px, (max-width: 768px) 288px, 320px"
               className="object-cover object-[50%_36%] scale-[1.24]"
             />

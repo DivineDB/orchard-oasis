@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    qualities: [75, 86, 88, 90, 95, 100],
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 82, 85, 88, 90],
   },
   turbopack: {
     rules: {

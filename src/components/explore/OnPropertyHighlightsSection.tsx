@@ -97,8 +97,8 @@ export function OnPropertyHighlightsSection() {
                   src={item.image}
                   alt={item.imageAlt}
                   fill
-                  quality={100}
-                  sizes="(max-width: 768px) 100vw, 45vw"
+                  quality={85}
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover"
                 />
               </EditorialImageReveal>
