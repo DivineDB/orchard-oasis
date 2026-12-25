@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -11,6 +12,12 @@ import {
   RevealFade,
   RevealLine,
 } from "@/components/explore/ExploreMotion";
+
+export const metadata: Metadata = {
+  title: "Explore Mukteshwar | Orchard Oasis",
+  description:
+    "Orchard trails, stargazing, bonfires, Chauli Ki Jali, Mukteshwar Dham, Bhalu Gaad Falls, and quiet village cafés near Orchard Oasis.",
+};
 
 export default function ExplorePage() {
   return (

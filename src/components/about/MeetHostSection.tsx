@@ -27,7 +27,7 @@ export function MeetHostSection() {
         ref={sectionRef}
         id="meet-the-family"
         aria-labelledby="meet-family-heading"
-        className="relative w-full bg-[#FAF7F2] pt-14 pb-12 sm:pt-24 sm:pb-16 md:pt-32 md:pb-20 px-6 overflow-x-clip"
+        className="scroll-mt-20 relative w-full bg-[#FAF7F2] pt-14 pb-12 sm:pt-24 sm:pb-16 md:pt-32 md:pb-20 px-6 overflow-x-clip"
       >
         {/* Subtle left botanical accent (desktop) */}
         <motion.div

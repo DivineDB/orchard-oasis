@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import {
   EDITORIAL_EASE,
@@ -11,6 +12,23 @@ import { EditorialDatePicker } from "@/components/ui/EditorialDatePicker";
 import { EditorialSelect } from "@/components/ui/EditorialSelect";
 
 const WHATSAPP_NUMBER = "917454806930";
+
+const ROOM_OPTIONS = [
+  "Orchard View Room (Room 01)",
+  "Valley Quiet Room (Room 02)",
+  "Stone House Room (Room 03)",
+  "Hearth Family Suite (Room 04)",
+  "The Mud House (Private Cottage)",
+  "Full House / Not sure yet",
+] as const;
+
+const ROOM_PARAM_MAP: Record<string, string> = {
+  "room-1": "Orchard View Room (Room 01)",
+  "room-2": "Valley Quiet Room (Room 02)",
+  "room-3": "Stone House Room (Room 03)",
+  "room-4": "Hearth Family Suite (Room 04)",
+  "mud-house": "The Mud House (Private Cottage)",
+};
 
 const FIND_US_OPTIONS = [
   "Google Search",
@@ -32,9 +50,14 @@ function nextDayIso(iso: string): string {
  * Uses custom-themed date pickers, guest stepper, and dropdown menu.
  */
 export function InquiryForm() {
+  const searchParams = useSearchParams();
+  const initialRoomParam = searchParams.get("room") ?? "";
+  const initialRoom = ROOM_PARAM_MAP[initialRoomParam] ?? "";
+
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [room, setRoom] = useState(initialRoom);
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(2);
@@ -50,6 +73,7 @@ export function InquiryForm() {
     setSubmitted(false);
     setName("");
     setEmail("");
+    setRoom("");
     setCheckIn("");
     setCheckOut("");
     setGuests(2);
@@ -58,7 +82,9 @@ export function InquiryForm() {
   }
 
   const whatsAppText = [
-    "Hi Orchard Oasis, I'd like to inquire about a stay.",
+    room
+      ? `Hi Orchard Oasis, I'd like to inquire about staying in ${room}.`
+      : "Hi Orchard Oasis, I'd like to inquire about a stay.",
     name ? `Name: ${name}` : "",
     checkIn ? `Check-in: ${checkIn}` : "",
     checkOut ? `Check-out: ${checkOut}` : "",
@@ -254,6 +280,18 @@ export function InquiryForm() {
                   onChange={setSource}
                 />
               </div>
+            </RevealFade>
+
+            <RevealFade immediate delay={0.44} y={12} className="relative z-20">
+              <EditorialSelect
+                id="inquiry-room"
+                name="room"
+                label="Preferred Room / Space"
+                placeholder="Choose a room (optional)"
+                options={ROOM_OPTIONS}
+                value={room}
+                onChange={setRoom}
+              />
             </RevealFade>
 
             <RevealFade immediate delay={0.47} y={12} className="relative z-10">

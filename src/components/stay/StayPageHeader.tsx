@@ -44,12 +44,12 @@ export function StayPageHeader() {
                 silence.
               </p>
             </RevealFade>
-            <RevealFade immediate delay={0.32} y={10}>
+            <RevealFade immediate delay={0.32} y={10} className="w-fit">
               <a
                 href="/Our%20Kitchen%20Menu.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 border-b border-wire-ink/40 pb-0.5 text-[11px] font-sans uppercase tracking-[0.16em] text-wire-ink hover:border-wire-ink transition-colors"
+                className="group inline-flex w-fit items-center gap-1.5 min-h-[44px] sm:min-h-0 border-b border-wire-ink/40 pb-0.5 text-[11px] font-sans uppercase tracking-[0.16em] text-wire-ink hover:border-wire-ink transition-colors"
               >
                 <span>Home-Cooked Meals Menu</span>
                 <ArrowUpRight

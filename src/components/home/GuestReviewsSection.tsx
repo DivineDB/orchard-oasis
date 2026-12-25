@@ -210,12 +210,20 @@ export function GuestReviewsSection() {
                     key={photo.src}
                     aria-hidden={!isActive}
                     initial={false}
-                    animate={{ opacity: isActive ? 1 : 0 }}
+                    animate={
+                      shouldReduceMotion
+                        ? { opacity: isActive ? 1 : 0 }
+                        : {
+                            opacity: isActive ? 1 : 0,
+                            scale: isActive ? 1 : 1.045,
+                            filter: isActive ? "blur(0px)" : "blur(2px)",
+                          }
+                    }
                     transition={{
-                      duration: shouldReduceMotion ? 0.2 : 0.48,
+                      duration: shouldReduceMotion ? 0.2 : 0.62,
                       ease: EASE_OUT,
                     }}
-                    className={`absolute inset-0 ${isActive ? "z-10" : "z-0 pointer-events-none"}`}
+                    className={`absolute inset-0 will-change-transform ${isActive ? "z-10" : "z-0 pointer-events-none"}`}
                   >
                     <Image
                       src={photo.src}

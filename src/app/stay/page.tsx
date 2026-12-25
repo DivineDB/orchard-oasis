@@ -176,7 +176,7 @@ export default function StayPage() {
       <StayPageHeader />
 
       {/* Main Heritage House Rooms */}
-      <section id="main-house" aria-label="Main House Rooms">
+      <section id="main-house" className="scroll-mt-20" aria-label="Main House Rooms">
         {MAIN_HOUSE_ROOMS.map((room, idx) => (
           <RoomDetailBlock key={room.id} room={room} reversed={idx % 2 === 1} />
         ))}

@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { Suspense } from "react";
 import { DirectContactPanel } from "@/components/inquire/DirectContactPanel";
 import { InquiryForm } from "@/components/inquire/InquiryForm";
 import { GettingHereSection } from "@/components/inquire/GettingHereSection";
@@ -7,6 +9,12 @@ import {
   ExplorePageShell,
   ParallaxImageFrame,
 } from "@/components/explore/ExploreMotion";
+
+export const metadata: Metadata = {
+  title: "Inquire & Getting Here | Orchard Oasis Mukteshwar",
+  description:
+    "Check availability, message us on WhatsApp, view directions, and read common questions for your stay at Orchard Oasis Mukteshwar.",
+};
 
 export default function InquirePage() {
   return (
@@ -41,7 +49,9 @@ export default function InquirePage() {
               </div>
 
               <div className="md:col-span-7">
-                <InquiryForm />
+                <Suspense fallback={null}>
+                  <InquiryForm />
+                </Suspense>
               </div>
             </div>
           </div>

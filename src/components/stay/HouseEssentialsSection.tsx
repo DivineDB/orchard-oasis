@@ -57,7 +57,7 @@ export function HouseEssentialsSection() {
     <section
       id="essentials"
       aria-labelledby="essentials-heading"
-      className="bg-wire-surface border-t border-wire-border/70 py-14 md:py-24"
+      className="scroll-mt-20 bg-wire-surface border-t border-wire-border/70 py-14 md:py-24"
     >
       <div className="wire-container space-y-9 md:space-y-14">
         <div className="space-y-3 max-w-2xl">

@@ -1,9 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Maximize2 } from "lucide-react";
+import { motion } from "framer-motion";
+import { Maximize2 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import {
   EDITORIAL_EASE,
@@ -11,6 +10,7 @@ import {
   RevealFade,
   RevealLine,
 } from "@/components/explore/ExploreMotion";
+import { RoomWhatsAppWidget } from "@/components/stay/RoomWhatsAppWidget";
 import { StayLightbox, type StayPhoto } from "@/components/stay/StayMotion";
 
 export interface RoomSpec {
@@ -68,39 +68,53 @@ export function RoomDetailBlock({
               aria-label={`View ${room.title} photo ${activeIndex + 1} fullscreen`}
               className="relative block h-full w-full cursor-zoom-in text-left"
             >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activePhoto.src}
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-                  className="relative h-full w-full"
-                >
-                  <Image
-                    src={activePhoto.src}
-                    alt={activePhoto.alt}
-                    fill
-                    quality={85}
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  />
-                </motion.div>
-              </AnimatePresence>
+              {/* All room photos stay mounted for instant zero-lag crossfading */}
+              {room.photos.map((photo, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <motion.div
+                    key={photo.src}
+                    aria-hidden={!isActive}
+                    initial={false}
+                    animate={{
+                      opacity: isActive ? 1 : 0,
+                      scale: isActive ? 1 : 1.025,
+                    }}
+                    transition={{ duration: 0.48, ease: EDITORIAL_EASE }}
+                    className={`absolute inset-0 will-change-transform ${
+                      isActive ? "z-10" : "z-0 pointer-events-none"
+                    }`}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      loading="eager"
+                      priority={room.index === "01" && idx === 0}
+                      quality={82}
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                    />
+                  </motion.div>
+                );
+              })}
 
-              {/* Subtle counter & expand cue */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-[#141311]/60 via-[#141311]/18 to-transparent p-3 sm:p-4 text-[#faf8f5]">
+              {/* Quiet caption scrim + refined architectural gallery counter */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-3 bg-gradient-to-t from-[#141311]/55 via-[#141311]/12 to-transparent px-3.5 sm:px-4 pb-3 sm:pb-3.5 pt-10 text-[#faf8f5]">
                 <span className="font-editorial text-[12.5px] sm:text-[13.5px] leading-snug line-clamp-2">
                   {activePhoto.caption}
                 </span>
-                <span className="inline-flex items-center gap-1.5 shrink-0 text-[10px] font-mono uppercase tracking-[0.14em] bg-[#141311]/55 backdrop-blur-sm border border-[#faf8f5]/20 px-2.5 py-1 rounded-full">
+                <span className="inline-flex items-center gap-2 shrink-0 bg-[#faf8f5]/88 backdrop-blur-md text-[#1c1b19] border border-[#1c1b19]/12 px-2.5 py-1 text-[10px] font-sans tabular-nums font-medium tracking-[0.14em]">
                   {hasMultiplePhotos && (
                     <span>
-                      {String(activeIndex + 1).padStart(2, "0")}/
+                      {String(activeIndex + 1).padStart(2, "0")} /{" "}
                       {String(room.photos.length).padStart(2, "0")}
                     </span>
                   )}
-                  <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                  <Maximize2
+                    className="h-3 w-3 stroke-[1.5] text-[#4a453e]"
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
             </button>
@@ -138,8 +152,9 @@ export function RoomDetailBlock({
                       src={photo.src}
                       alt={photo.alt}
                       fill
+                      loading="eager"
                       quality={75}
-                      sizes="180px"
+                      sizes="160px"
                       className="object-cover"
                     />
                   </button>
@@ -157,9 +172,17 @@ export function RoomDetailBlock({
         >
           <div className="space-y-2.5">
             <RevealFade delay={0.04} y={8}>
-              <p className="text-[10.5px] font-mono uppercase tracking-[0.18em] text-[#8c8a84]">
-                Room {room.index} &middot; {room.wing}
-              </p>
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-[10.5px] font-sans font-medium uppercase tracking-[0.2em] text-[#7e776c]">
+                  Room {room.index} &middot; {room.wing}
+                </p>
+                {hasMultiplePhotos && (
+                  <p className="text-[10.5px] font-sans font-medium tabular-nums tracking-[0.16em] text-[#7e776c] shrink-0">
+                    {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                    {String(room.photos.length).padStart(2, "0")}
+                  </p>
+                )}
+              </div>
             </RevealFade>
             <h2 className="font-cormorant font-medium text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.06] tracking-[-0.015em] text-wire-ink">
               <RevealLine delay={0.1}>{room.title}</RevealLine>
@@ -218,18 +241,12 @@ export function RoomDetailBlock({
           </RevealFade>
 
           <RevealFade delay={0.34} y={10}>
-            <div className="pt-2">
-              <Link
-                href={`/inquire?room=${encodeURIComponent(room.id)}`}
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 min-h-[48px] px-7 bg-wire-ink text-[#faf8f5] border border-wire-ink text-[10.5px] uppercase tracking-[0.2em] font-medium hover:bg-[#312d28] hover:border-[#312d28] transition-colors duration-300"
-              >
-                <span>Inquire for this room</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
+            <RoomWhatsAppWidget
+              idPrefix={room.id}
+              roomLabel={`${room.title} (Room ${room.index})`}
+              detailsLine={`Occupancy: ${room.occupancy} | Bed setup: ${room.bedSetup}`}
+              maxGuests={room.id === "room-4" ? 4 : 3}
+            />
           </RevealFade>
         </div>
       </div>

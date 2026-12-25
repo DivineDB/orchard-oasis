@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useState } from "react";
 import {
-  EditorialImageReveal,
   HairlineRule,
   RevealFade,
   RevealLine,
@@ -30,7 +29,7 @@ export function GettingHereSection() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
-    <section id="getting-here" className="py-12 sm:py-16 lg:py-20">
+    <section id="getting-here" className="scroll-mt-20 py-12 sm:py-16 lg:py-20">
       <div className="wire-container">
         <div className="mx-auto max-w-[960px] space-y-12 sm:space-y-14">
           <HairlineRule />
@@ -88,26 +87,28 @@ export function GettingHereSection() {
               </RevealFade>
             </div>
 
-            <EditorialImageReveal
-              delay={0.16}
-              className="group md:col-span-7 aspect-[16/10] bg-wire-slot/40 border border-wire-border/60"
-            >
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(0)}
-                aria-label="Zoom route and location map"
-                className="relative block h-full w-full cursor-zoom-in"
-              >
-                <Image
-                  src={ROUTE_MAP_PHOTOS[0].src}
-                  alt={ROUTE_MAP_PHOTOS[0].alt}
-                  fill
-                  quality={85}
-                  sizes="(max-width: 768px) 100vw, 560px"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                />
-              </button>
-            </EditorialImageReveal>
+            <div className="md:col-span-7 space-y-2.5">
+              <div className="group relative aspect-[16/10] w-full bg-white border border-wire-border/60 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(0)}
+                  aria-label="Zoom route and location map"
+                  className="relative block h-full w-full cursor-zoom-in"
+                >
+                  <Image
+                    src={ROUTE_MAP_PHOTOS[0].src}
+                    alt={ROUTE_MAP_PHOTOS[0].alt}
+                    fill
+                    quality={85}
+                    sizes="(max-width: 768px) 100vw, 560px"
+                    className="object-contain p-1 transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                  />
+                </button>
+              </div>
+              <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#8c8a84]">
+                Tap map to zoom fullscreen
+              </p>
+            </div>
           </div>
         </div>
       </div>

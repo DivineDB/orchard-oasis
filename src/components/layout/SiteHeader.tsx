@@ -57,21 +57,20 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        {/* Mobile Menu Toggle */}
+        {/* Mobile Menu Toggle (icon only) */}
         <button
           type="button"
-          className="md:hidden inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-3 border border-wire-border bg-wire-surface text-sm text-wire-ink"
+          className="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mr-2 text-wire-ink hover:opacity-70 transition-opacity cursor-pointer"
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-primary-nav"
           aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMobileMenuOpen((prev) => !prev)}
         >
           {mobileMenuOpen ? (
-            <X className="w-4 h-4" aria-hidden="true" />
+            <X className="w-5 h-5 stroke-[1.6]" aria-hidden="true" />
           ) : (
-            <Menu className="w-4 h-4" aria-hidden="true" />
+            <Menu className="w-5 h-5 stroke-[1.6]" aria-hidden="true" />
           )}
-          <span>{mobileMenuOpen ? "Close" : "Menu"}</span>
         </button>
       </div>
 

@@ -61,7 +61,7 @@ export function OnPropertyHighlightsSection() {
     <section
       id="on-property"
       aria-label="On-Property Highlights"
-      className="py-12 sm:py-16 md:py-24 bg-wire-bg border-b border-wire-border/70"
+      className="scroll-mt-20 py-12 sm:py-16 md:py-24 bg-wire-bg border-b border-wire-border/70"
     >
       <div className="wire-container space-y-10 md:space-y-14">
         <div className="space-y-6">

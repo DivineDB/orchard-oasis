@@ -1,13 +1,7 @@
 "use client";
 
-import {
-  ArrowRight,
-  Bath,
-  Trees,
-  UtensilsCrossed,
-} from "lucide-react";
+import { Bath, Trees, UtensilsCrossed } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import {
   EditorialImageReveal,
@@ -16,6 +10,7 @@ import {
   RevealFade,
   RevealLine,
 } from "@/components/explore/ExploreMotion";
+import { RoomWhatsAppWidget } from "@/components/stay/RoomWhatsAppWidget";
 import { StayLightbox, type StayPhoto } from "@/components/stay/StayMotion";
 
 const MUD_HOUSE_PHOTOS: StayPhoto[] = [
@@ -82,7 +77,7 @@ export function MudHouseSection() {
     <section
       id="mud-house"
       aria-labelledby="mud-house-heading"
-      className="paper-texture-cream border-y border-wire-border/80 py-14 sm:py-20 lg:py-28"
+      className="scroll-mt-20 paper-texture-cream border-y border-wire-border/80 py-14 sm:py-20 lg:py-28"
     >
       <div className="wire-container space-y-10 sm:space-y-12 md:space-y-16">
         {/* Editorial Intro Split */}
@@ -289,10 +284,10 @@ export function MudHouseSection() {
           </figure>
         </div>
 
-        {/* Bottom Summary & CTA Bar */}
+        {/* Bottom Summary & Inline WhatsApp Booking Widget */}
         <RevealFade delay={0.12} y={14}>
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-t border-wire-ink/20 pt-8">
-            <div className="flex flex-wrap items-center gap-x-10 gap-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end border-t border-wire-ink/20 pt-8">
+            <div className="lg:col-span-5 flex flex-wrap items-center gap-x-10 gap-y-4">
               <div>
                 <p className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#6d675d]">
                   Ideal For
@@ -311,16 +306,15 @@ export function MudHouseSection() {
               </div>
             </div>
 
-            <Link
-              href="/inquire?room=mud-house"
-              className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 min-h-[48px] px-7 bg-wire-ink text-[#faf8f5] border border-wire-ink text-[10.5px] uppercase tracking-[0.2em] font-medium hover:bg-[#312d28] hover:border-[#312d28] transition-colors duration-300 shrink-0"
-            >
-              <span>Inquire for The Mud House</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
+            <div className="lg:col-span-7">
+              <RoomWhatsAppWidget
+                idPrefix="mud-house"
+                roomLabel="The Mud House (standalone private cottage with separate kitchen & washroom)"
+                maxGuests={2}
+                ctaLabel="Inquire for The Mud House"
+                className="pt-0"
               />
-            </Link>
+            </div>
           </div>
         </RevealFade>
       </div>

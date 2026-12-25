@@ -1,6 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
 declare global {
@@ -11,9 +12,12 @@ declare global {
 
 /**
  * Global smooth-scroll provider using Lenis for an editorial, damped scroll feel.
- * Automatically disabled when the user prefers reduced motion.
+ * Automatically resets scroll to the top on route changes (unless a URL hash is present)
+ * and disables smooth scrolling when the user prefers reduced motion.
  */
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -44,6 +48,12 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       lenis.destroy();
     };
   }, []);
+
+  useEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    window.__lenis?.scrollTo(0, { immediate: true });
+  }, [pathname]);
 
   return <>{children}</>;
 }

@@ -50,7 +50,7 @@ export function StorySplitSection() {
             <RevealFade immediate delay={0.38} y={14}>
               <p>
                 We restored the house with care rather than haste, preserving
-                its lived in character while making space for travelers seeking
+                its lived-in character while making space for travelers seeking
                 rest, fresh Kumaoni food, and unhurried time in the hills.
               </p>
             </RevealFade>

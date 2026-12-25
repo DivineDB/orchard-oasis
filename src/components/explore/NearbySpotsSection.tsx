@@ -87,7 +87,7 @@ export function NearbySpotsSection() {
     <section
       id="nearby-spots"
       aria-label="Nearby Spots Around Mukteshwar"
-      className="py-12 md:py-16 bg-wire-bg"
+      className="scroll-mt-20 py-12 md:py-16 bg-wire-bg"
     >
       <div className="wire-container space-y-8 md:space-y-10">
         <div className="space-y-5">
