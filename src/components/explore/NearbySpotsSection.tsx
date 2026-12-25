@@ -126,7 +126,7 @@ export function NearbySpotsSection() {
               </EditorialImageReveal>
 
               {/* Right (Minimal Editorial Text Panel) */}
-              <div className="lg:col-span-5 flex flex-col justify-between bg-wire-surface px-6 sm:px-11 lg:px-12 xl:px-14 py-8 sm:py-11 lg:py-14 gap-8 sm:gap-12">
+              <div className="lg:col-span-5 flex flex-col justify-between bg-wire-surface px-5 sm:px-11 lg:px-12 xl:px-14 py-7 sm:py-11 lg:py-14 gap-5 sm:gap-12">
                 <h3 className="font-cormorant font-medium text-3xl sm:text-4xl xl:text-[3.1rem] leading-[1.06] tracking-[-0.02em] text-wire-ink">
                   <RevealLine delay={0.12}>{spot.title}</RevealLine>
                   <RevealLine delay={0.2} className="italic font-normal text-[#6d675d]">

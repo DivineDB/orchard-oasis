@@ -27,7 +27,7 @@ export function MeetHostSection() {
         ref={sectionRef}
         id="meet-the-family"
         aria-labelledby="meet-family-heading"
-        className="relative w-full bg-[#FAF7F2] pt-20 pb-14 sm:pt-24 sm:pb-16 md:pt-32 md:pb-20 px-6 overflow-x-clip"
+        className="relative w-full bg-[#FAF7F2] pt-14 pb-12 sm:pt-24 sm:pb-16 md:pt-32 md:pb-20 px-6 overflow-x-clip"
       >
         {/* Subtle left botanical accent (desktop) */}
         <motion.div
@@ -106,7 +106,7 @@ export function MeetHostSection() {
           </RevealFade>
           <h2
             id="meet-family-heading"
-            className="font-cormorant font-medium text-[38px] sm:text-[48px] md:text-[56px] leading-[1.02] tracking-[-0.015em]"
+            className="font-cormorant font-medium text-[34px] sm:text-[48px] md:text-[56px] leading-[1.02] tracking-[-0.015em]"
           >
             <RevealLine delay={0.1}>Meet the</RevealLine>
             <RevealLine delay={0.2} className="italic font-normal text-[#6d675d]">

@@ -26,10 +26,11 @@ export function SiteHeader() {
         {/* Brand / Logo */}
         <Link
           href="/"
-          className="text-base sm:text-lg font-semibold tracking-tight text-wire-ink whitespace-nowrap py-2"
+          className="text-[15px] min-[400px]:text-base sm:text-lg font-semibold tracking-tight text-wire-ink whitespace-nowrap py-2"
           onClick={() => setMobileMenuOpen(false)}
         >
-          Orchard Oasis Mukteshwar
+          Orchard Oasis
+          <span className="hidden min-[400px]:inline"> Mukteshwar</span>
         </Link>
 
         {/* Desktop Navigation */}

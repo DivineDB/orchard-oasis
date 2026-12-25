@@ -51,7 +51,7 @@ export function MiniFaqSection() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="py-12 sm:py-16 lg:py-24"
+      className="pt-10 pb-16 sm:py-16 lg:py-24"
     >
       <div className="wire-container">
         <div className="mx-auto max-w-[960px] space-y-10">

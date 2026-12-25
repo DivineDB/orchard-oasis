@@ -1,23 +1,92 @@
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import {
+  ParallaxImageFrame,
+  RevealFade,
+  RevealLine,
+} from "@/components/explore/ExploreMotion";
+import { StaySectionNav } from "@/components/stay/StayMotion";
+
 /**
- * STAY SECTION 1: Page Header
- * Title + brief property capacity/overview note.
+ * STAY SECTION 1: Editorial Page Header
+ * Introduces the 4 heritage house rooms and the secluded mud house.
  */
 export function StayPageHeader() {
   return (
-    <section className="border-b border-wire-border py-10 md:py-14">
-      <div className="wire-container space-y-3 max-w-3xl">
-        <p className="text-xs uppercase tracking-wider text-wire-muted font-semibold">
-          [Page: The Stay]
-        </p>
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-wire-ink">
-          [The Stay — Rooms &amp; Spaces]
-        </h1>
-        <p className="text-base text-wire-muted">
-          [Brief property capacity and overview note, e.g., total rooms, max
-          group size, and layout summary.]
-        </p>
+    <section className="bg-wire-bg pt-10 sm:pt-14 md:pt-20 pb-12 sm:pb-16 md:pb-20 border-b border-wire-border/70">
+      <div className="wire-container space-y-8 sm:space-y-10 md:space-y-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
+          <div className="space-y-3.5 sm:space-y-4 max-w-3xl">
+            <RevealFade immediate delay={0.04} y={10}>
+              <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#8c8a84]">
+                The Stay &middot; 4 Heritage Rooms &amp; 1 Mud House
+              </p>
+            </RevealFade>
+            <h1 className="font-cormorant font-medium text-[2.35rem] sm:text-5xl lg:text-[4rem] leading-[1.05] tracking-[-0.02em] text-wire-ink">
+              <RevealLine immediate delay={0.12}>
+                Rooms &amp; quiet spaces
+              </RevealLine>
+              <RevealLine
+                immediate
+                delay={0.22}
+                className="italic font-normal text-[#6d675d]"
+              >
+                crafted for unhurried mountain nights.
+              </RevealLine>
+            </h1>
+          </div>
+
+          <div className="flex flex-col items-start lg:items-end gap-5 max-w-sm">
+            <RevealFade immediate delay={0.28} y={14}>
+              <p className="font-editorial text-[15px] leading-[1.68] text-[#4a4843] lg:text-right">
+                Stay inside our stone-and-timber Kumaoni house, or step further
+                down the ridge into a private earthen mud house built for true
+                silence.
+              </p>
+            </RevealFade>
+            <RevealFade immediate delay={0.32} y={10}>
+              <a
+                href="/Our%20Kitchen%20Menu.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 border-b border-wire-ink/40 pb-0.5 text-[11px] font-sans uppercase tracking-[0.16em] text-wire-ink hover:border-wire-ink transition-colors"
+              >
+                <span>Home-Cooked Meals Menu</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </RevealFade>
+            <RevealFade immediate delay={0.38} y={10}>
+              <StaySectionNav />
+            </RevealFade>
+          </div>
+        </div>
+
+        <figure className="space-y-3">
+          <ParallaxImageFrame
+            immediate
+            delay={0.26}
+            className="w-full aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9] max-h-[540px] bg-wire-slot border border-wire-border/60"
+          >
+            <Image
+              src="/img/porch.webp"
+              alt="Heritage stone and timber exterior of Orchard Oasis surrounded by green lawns and mountain mist"
+              fill
+              priority
+              quality={85}
+              sizes="(max-width: 1440px) 100vw, 1360px"
+              className="object-cover object-center"
+            />
+          </ParallaxImageFrame>
+          <RevealFade immediate delay={0.32} y={6}>
+            <figcaption className="text-[11px] font-sans tracking-[0.08em] uppercase text-[#8c8a84]">
+              The Main House Veranda &mdash; 144 Bhatt Estate, Darima, Mukteshwar
+            </figcaption>
+          </RevealFade>
+        </figure>
       </div>
     </section>
   );
 }
-

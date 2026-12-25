@@ -15,9 +15,9 @@ const CANDID_PHOTOS = [
     caption: "Summer harvest",
   },
   {
-    src: "/img/about-lawn.jpg",
-    alt: "Sunlit green garden path beside the stone cottage overlooking the mountain valley",
-    caption: "The garden walk",
+    src: "/img/about-herbs.jpg",
+    alt: "Hand holding a white ceramic bowl with fresh sage, mint, and rosemary picked from the Orchard Oasis garden",
+    caption: "Garden herbs",
   },
   {
     src: "/img/about-kitchen.jpg",
@@ -39,7 +39,7 @@ export function PhotoStripSection() {
   return (
     <section
       aria-labelledby="photo-strip-heading"
-      className="bg-[#FAF7F2] py-16 md:py-24"
+      className="bg-[#FAF7F2] py-12 sm:py-16 md:py-24"
     >
       <div className="wire-container space-y-10 md:space-y-12">
         <div className="space-y-5">

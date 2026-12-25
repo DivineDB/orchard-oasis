@@ -1,24 +1,36 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import {
   EditorialImageReveal,
   HairlineRule,
   RevealFade,
   RevealLine,
 } from "@/components/explore/ExploreMotion";
+import { StayLightbox, type StayPhoto } from "@/components/stay/StayMotion";
 
 const GOOGLE_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=The+Orchard+Oasis,+144+Bhatt+Estate,+Darima,+Mukteshwar,+Uttarakhand";
 
+const ROUTE_MAP_PHOTOS: StayPhoto[] = [
+  {
+    src: "/img/drive-photos/Misc/Screenshot (135).png",
+    alt: "Orchard Oasis Mukteshwar route and location map",
+    caption:
+      "Route to The Orchard Oasis, 144 Bhatt Estate, Darima, Mukteshwar.",
+  },
+];
+
 /**
  * INQUIRE SECTION 2: Getting Here
- * Minimal hairline-separated editorial directions block.
+ * Minimal hairline-separated editorial directions block with click-to-zoom map.
  */
 export function GettingHereSection() {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
   return (
-    <section
-      id="getting-here"
-      className="py-12 sm:py-16 lg:py-20"
-    >
+    <section id="getting-here" className="py-12 sm:py-16 lg:py-20">
       <div className="wire-container">
         <div className="mx-auto max-w-[960px] space-y-12 sm:space-y-14">
           <HairlineRule />
@@ -27,7 +39,8 @@ export function GettingHereSection() {
             <div className="md:col-span-5 space-y-5">
               <h2 className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
                 <RevealLine delay={0.08}>
-                  Getting <em className="italic font-normal text-[#6d675d]">here</em>
+                  Getting{" "}
+                  <em className="italic font-normal text-[#6d675d]">here</em>
                 </RevealLine>
               </h2>
 
@@ -77,20 +90,35 @@ export function GettingHereSection() {
 
             <EditorialImageReveal
               delay={0.16}
-              className="md:col-span-7 aspect-[16/10] bg-wire-slot/40 border border-wire-border/60"
+              className="group md:col-span-7 aspect-[16/10] bg-wire-slot/40 border border-wire-border/60"
             >
-              <Image
-                src="/img/drive-photos/Misc/Screenshot (135).png"
-                alt="Orchard Oasis Mukteshwar route and location map"
-                fill
-                quality={85}
-                sizes="(max-width: 768px) 100vw, 560px"
-                className="object-cover"
-              />
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(0)}
+                aria-label="Zoom route and location map"
+                className="relative block h-full w-full cursor-zoom-in"
+              >
+                <Image
+                  src={ROUTE_MAP_PHOTOS[0].src}
+                  alt={ROUTE_MAP_PHOTOS[0].alt}
+                  fill
+                  quality={85}
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                />
+              </button>
             </EditorialImageReveal>
           </div>
         </div>
       </div>
+
+      <StayLightbox
+        photos={ROUTE_MAP_PHOTOS}
+        index={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+        title="Getting Here"
+      />
     </section>
   );
 }

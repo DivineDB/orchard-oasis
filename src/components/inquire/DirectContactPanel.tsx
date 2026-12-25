@@ -13,7 +13,7 @@ const GOOGLE_MAPS_URL =
  */
 export function DirectContactPanel() {
   return (
-    <aside className="flex flex-col justify-between space-y-10 md:space-y-16">
+    <aside className="flex flex-col justify-between space-y-8 md:space-y-16">
       <div className="space-y-5">
         <RevealFade immediate delay={0.14} y={10}>
           <p className="text-[10px] uppercase tracking-[0.18em] text-[#8c8a84]">
@@ -77,7 +77,7 @@ export function DirectContactPanel() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Orchard Oasis on Instagram"
-              className="w-10 h-10 rounded-full border border-wire-ink/50 inline-flex items-center justify-center text-wire-ink hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors"
+              className="w-11 h-11 rounded-full border border-wire-ink/50 inline-flex items-center justify-center text-wire-ink hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors"
             >
               <svg
                 aria-hidden="true"
@@ -99,7 +99,7 @@ export function DirectContactPanel() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Message Orchard Oasis on WhatsApp"
-              className="w-10 h-10 rounded-full border border-wire-ink/50 inline-flex items-center justify-center text-wire-ink hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors"
+              className="w-11 h-11 rounded-full border border-wire-ink/50 inline-flex items-center justify-center text-wire-ink hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors"
             >
               <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
             </a>
@@ -108,7 +108,7 @@ export function DirectContactPanel() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View Orchard Oasis on Google Maps"
-              className="w-10 h-10 rounded-full border border-wire-ink/50 inline-flex items-center justify-center text-wire-ink hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors"
+              className="w-11 h-11 rounded-full border border-wire-ink/50 inline-flex items-center justify-center text-wire-ink hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors"
             >
               <MapPin className="w-4 h-4" strokeWidth={1.5} />
             </a>

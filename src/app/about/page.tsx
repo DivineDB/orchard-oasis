@@ -3,6 +3,7 @@ import { MeetHostSection } from "@/components/about/MeetHostSection";
 import { OrchardCollageSection } from "@/components/home/OrchardCollageSection";
 import { OrchardSeasonsSection } from "@/components/about/OrchardSeasonsSection";
 import { PhotoStripSection } from "@/components/about/PhotoStripSection";
+import { FinalInquiryBanner } from "@/components/home/FinalInquiryBanner";
 import { ExplorePageShell } from "@/components/explore/ExploreMotion";
 
 export default function AboutPage() {
@@ -14,6 +15,10 @@ export default function AboutPage() {
         <OrchardCollageSection />
         <OrchardSeasonsSection />
         <PhotoStripSection />
+        <FinalInquiryBanner
+          backgroundImage="/img/stay/mud-clouds.webp"
+          objectPositionClass="object-[center_45%]"
+        />
       </div>
     </ExplorePageShell>
   );

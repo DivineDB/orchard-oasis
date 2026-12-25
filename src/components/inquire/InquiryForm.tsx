@@ -277,9 +277,9 @@ export function InquiryForm() {
             <RevealFade immediate delay={0.52} y={10} className="pt-2 space-y-4">
               <button
                 type="submit"
-                className="w-full min-h-[48px] rounded-full border border-wire-ink/65 bg-transparent text-wire-ink text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-wire-ink hover:text-[#f8f6f2] transition-colors duration-300 cursor-pointer"
+                className="w-full min-h-[48px] border border-wire-ink bg-wire-ink text-[#faf8f5] text-[10.5px] uppercase tracking-[0.22em] font-medium hover:bg-[#312d28] hover:border-[#312d28] transition-colors duration-300 cursor-pointer"
               >
-                Send
+                Send Inquiry
               </button>
 
               <p className="text-center font-editorial text-[13.5px] text-[#7c7972]">

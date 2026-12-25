@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { FinalInquiryBanner } from "@/components/home/FinalInquiryBanner";
 import { OnPropertyHighlightsSection } from "@/components/explore/OnPropertyHighlightsSection";
 import { NearbySpotsSection } from "@/components/explore/NearbySpotsSection";
 import {
@@ -80,13 +81,13 @@ export default function ExplorePage() {
       <NearbySpotsSection />
 
       {/* Closing Quiet Invitation */}
-      <section className="bg-wire-surface border-t border-wire-border/80 py-16 md:py-24">
+      <section className="bg-wire-surface border-t border-wire-border/80 py-12 sm:py-16 md:py-24">
         <div className="wire-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
             <div className="lg:col-span-5">
               <ParallaxImageFrame
                 delay={0.08}
-                className="aspect-[4/5] max-h-[540px] w-full bg-wire-slot border border-wire-border/60"
+                className="aspect-[4/3] sm:aspect-[4/5] max-h-[540px] w-full bg-wire-slot border border-wire-border/60"
               >
                 <Image
                   src="/img/explore-sunset.jpg"
@@ -137,6 +138,12 @@ export default function ExplorePage() {
           </div>
         </div>
       </section>
+
+      {/* Closing CTA Banner */}
+      <FinalInquiryBanner
+        backgroundImage="/img/explore-sunset.jpg"
+        objectPositionClass="object-[center_48%]"
+      />
     </ExplorePageShell>
   );
 }

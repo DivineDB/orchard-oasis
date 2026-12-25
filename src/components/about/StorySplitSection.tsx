@@ -14,7 +14,7 @@ export function StorySplitSection() {
   return (
     <section
       aria-labelledby="our-story-heading"
-      className="bg-[#FAF7F2] pt-14 md:pt-20 lg:pt-24 pb-14 md:pb-20 border-b border-wire-border/70"
+      className="bg-[#FAF7F2] pt-10 sm:pt-14 md:pt-20 lg:pt-24 pb-12 md:pb-20 border-b border-wire-border/70"
     >
       <div className="wire-container grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center">
         <div className="md:col-span-7 space-y-6 lg:space-y-8">
@@ -61,7 +61,7 @@ export function StorySplitSection() {
           <ParallaxImageFrame
             immediate
             delay={0.2}
-            className="aspect-[3/4] max-h-[580px] w-full bg-[#efeae1] border border-wire-border/60"
+            className="aspect-[4/5] sm:aspect-[3/4] max-h-[580px] w-full bg-[#efeae1] border border-wire-border/60"
           >
             <Image
               src="/img/family-plaque.jpg"

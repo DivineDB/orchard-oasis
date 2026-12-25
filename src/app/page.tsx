@@ -15,7 +15,10 @@ export default function HomePage() {
       <StayPreviewSection />
       <GuestReviewsSection />
       <LocationTeaserSection />
-      <FinalInquiryBanner />
+      <FinalInquiryBanner
+        backgroundImage="/img/explore-himalayas.jpg"
+        objectPositionClass="object-[center_42%]"
+      />
     </>
   );
 }

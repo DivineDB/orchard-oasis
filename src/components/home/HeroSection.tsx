@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -36,16 +37,20 @@ export function HeroSection() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0 pt-1">
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0 pt-1 w-full lg:w-auto">
             <Link
               href="/inquire"
-              className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-wire-ink text-wire-surface border border-wire-ink text-[11px] uppercase tracking-[0.18em] font-medium hover:opacity-85 transition-opacity"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 bg-wire-ink text-[#faf8f5] border border-wire-ink text-[10.5px] uppercase tracking-[0.2em] font-medium hover:bg-[#312d28] hover:border-[#312d28] transition-colors duration-300"
             >
-              Inquire Now
+              <span>Inquire Now</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
             <Link
               href="/stay"
-              className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-transparent text-wire-ink border border-wire-ink/45 text-[11px] uppercase tracking-[0.18em] font-medium hover:border-wire-ink transition-colors"
+              className="inline-flex items-center justify-center min-h-[48px] px-7 bg-transparent text-wire-ink border border-wire-ink/35 text-[10.5px] uppercase tracking-[0.2em] font-medium hover:border-wire-ink hover:bg-wire-ink hover:text-[#faf8f5] transition-colors duration-300"
             >
               Explore Rooms
             </Link>

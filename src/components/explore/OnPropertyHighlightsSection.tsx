@@ -46,9 +46,9 @@ const PROPERTY_HIGHLIGHTS: readonly PropertyHighlight[] = [
     title: "Evening Bonfire",
     image: "/img/explore-bonfire.jpg",
     imageAlt:
-      "Glowing wood embers and warm firelight beside rustic stone walls during an evening at Orchard Oasis",
+      "Guests gathered around a warm glowing evening bonfire under the night sky at Orchard Oasis",
     description:
-      "As mountain air turns crisp after sunset, gather around glowing coals beside the stone walls for quiet conversation, warm tea, and slow grilled dinners.",
+      "As mountain air turns crisp after sunset, gather around a crackling wood fire for quiet conversation, warmth, and long nights under the stars.",
   },
 ] as const;
 
@@ -61,7 +61,7 @@ export function OnPropertyHighlightsSection() {
     <section
       id="on-property"
       aria-label="On-Property Highlights"
-      className="py-16 md:py-24 bg-wire-bg border-b border-wire-border/70"
+      className="py-12 sm:py-16 md:py-24 bg-wire-bg border-b border-wire-border/70"
     >
       <div className="wire-container space-y-10 md:space-y-14">
         <div className="space-y-6">
@@ -86,7 +86,7 @@ export function OnPropertyHighlightsSection() {
           <HairlineRule delay={0.18} />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10 md:gap-y-12">
           {PROPERTY_HIGHLIGHTS.map((item, idx) => (
             <article key={item.id} className="flex flex-col">
               <EditorialImageReveal
