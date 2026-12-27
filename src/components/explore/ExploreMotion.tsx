@@ -81,7 +81,7 @@ export function RevealLine({
 }) {
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const inView = useInView(wrapperRef, {
-    once: true,
+    once: false,
     amount: "some",
   });
   const isVisible = immediate || inView;
@@ -121,7 +121,7 @@ export function RevealFade({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, {
-    once: true,
+    once: false,
     amount: "some",
   });
   const isVisible = immediate || inView;
@@ -151,7 +151,7 @@ export function HairlineRule({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, {
-    once: true,
+    once: false,
     amount: "some",
   });
 
@@ -186,7 +186,7 @@ export function EditorialImageReveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, {
-    once: true,
+    once: false,
     amount: "some",
   });
   const isVisible = immediate || inView;
@@ -232,7 +232,7 @@ export function ParallaxImageFrame({
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const inView = useInView(frameRef, {
-    once: true,
+    once: false,
     amount: "some",
   });
   const isVisible = immediate || inView;

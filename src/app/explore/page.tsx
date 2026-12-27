@@ -97,7 +97,7 @@ export default function ExplorePage() {
                 className="aspect-[4/3] sm:aspect-[4/5] max-h-[540px] w-full bg-wire-slot border border-wire-border/60"
               >
                 <Image
-                  src="/img/explore-sunset.jpg"
+                  src="/img/explore-sunset.webp"
                   alt="Warm sunset dropping behind layered indigo mountain peaks in Mukteshwar"
                   fill
                   quality={85}
@@ -148,8 +148,9 @@ export default function ExplorePage() {
 
       {/* Closing CTA Banner */}
       <FinalInquiryBanner
-        backgroundImage="/img/explore-sunset.jpg"
+        backgroundImage="/img/explore-sunset.webp"
         objectPositionClass="object-[center_48%]"
+        whatsAppMessage="Hi Orchard Oasis, I was exploring Mukteshwar spots on your site and would love to plan a trip."
       />
     </ExplorePageShell>
   );

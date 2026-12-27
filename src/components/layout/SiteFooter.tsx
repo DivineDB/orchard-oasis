@@ -225,7 +225,7 @@ function LiveFlower({
 export function SiteFooter() {
   const footerRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const wallInView = useInView(footerRef, { once: true, amount: 0.15 });
+  const wallInView = useInView(footerRef, { once: false, amount: "some" });
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   const [plaqueActive, setPlaqueActive] = useState(false);
@@ -484,8 +484,10 @@ export function SiteFooter() {
             {/* Full-Width Watercolor Base Layer (watermark removed) */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/img/footer.png"
+              src="/img/footer.webp"
               alt="Hand-illustrated brick garden wall with ivy, roses, wooden arched gate, solar lamps, and 1918 boundary plaque at Orchard Oasis Mukteshwar"
+              loading="lazy"
+              decoding="async"
               className="block w-full h-full object-contain object-bottom pointer-events-none select-none"
               draggable={false}
             />
@@ -645,7 +647,7 @@ export function SiteFooter() {
       </motion.div>
 
       {/* Bottom Legal / Credits Line beneath the wall curb — always a single line */}
-      <div className="relative z-20 mx-auto w-full max-w-[1440px] px-3 sm:px-8 lg:px-12 py-3">
+      <div className="relative z-20 mx-auto w-full max-w-[1440px] px-3 sm:px-8 lg:px-12 pt-3 pb-[max(4.5rem,env(safe-area-inset-bottom))] md:py-3">
         <div className="flex flex-nowrap items-center justify-center gap-x-1.5 sm:gap-x-3 whitespace-nowrap text-center text-[8.5px] min-[390px]:text-[9.5px] sm:text-[11px] leading-none tracking-[0.02em] sm:tracking-[0.04em] text-[#5C6255]">
           <span>&copy; 2026 Orchard Oasis Mukteshwar</span>
           <span aria-hidden="true" className="opacity-40">

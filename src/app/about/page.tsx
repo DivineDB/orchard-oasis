@@ -25,6 +25,7 @@ export default function AboutPage() {
         <FinalInquiryBanner
           backgroundImage="/img/stay/mud-clouds.webp"
           objectPositionClass="object-[center_45%]"
+          whatsAppMessage="Hi Orchard Oasis, I read about your home and family story and would love to plan a stay."
         />
       </div>
     </ExplorePageShell>

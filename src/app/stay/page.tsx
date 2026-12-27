@@ -7,6 +7,7 @@ import {
   RoomDetailBlock,
   type RoomSpec,
 } from "@/components/stay/RoomDetailBlock";
+import { RoomQuickJump } from "@/components/stay/StayMotion";
 import { StayPageHeader } from "@/components/stay/StayPageHeader";
 
 export const metadata: Metadata = {
@@ -175,10 +176,18 @@ export default function StayPage() {
     <ExplorePageShell>
       <StayPageHeader />
 
+      {/* Quick Room Index Jump Bar */}
+      <RoomQuickJump />
+
       {/* Main Heritage House Rooms */}
       <section id="main-house" className="scroll-mt-20" aria-label="Main House Rooms">
         {MAIN_HOUSE_ROOMS.map((room, idx) => (
-          <RoomDetailBlock key={room.id} room={room} reversed={idx % 2 === 1} />
+          <RoomDetailBlock
+            key={room.id}
+            room={room}
+            reversed={idx % 2 === 1}
+            isLast={idx === MAIN_HOUSE_ROOMS.length - 1}
+          />
         ))}
       </section>
 
@@ -192,6 +201,7 @@ export default function StayPage() {
       <FinalInquiryBanner
         backgroundImage="/img/stay/cta-sunset-clouds.webp"
         objectPositionClass="object-[center_52%]"
+        whatsAppMessage="Hi Orchard Oasis, I was browsing the rooms & Mud House and would love to check availability."
       />
     </ExplorePageShell>
   );

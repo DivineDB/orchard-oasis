@@ -44,7 +44,7 @@ export function ScrollToTopButton() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-          className="fixed right-4 md:right-6 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:bottom-6 z-40 w-10 h-10 rounded-full bg-wire-bg/92 backdrop-blur-sm border border-wire-ink/30 text-wire-ink inline-flex items-center justify-center shadow-sm hover:bg-wire-ink hover:text-wire-surface hover:border-wire-ink transition-colors cursor-pointer"
+          className="fixed right-[1.25rem] md:right-6 bottom-[calc(4.35rem+env(safe-area-inset-bottom,0px))] md:bottom-6 z-40 w-9 h-9 md:w-10 md:h-10 rounded-full bg-wire-bg/90 backdrop-blur-sm border border-wire-ink/25 text-wire-ink inline-flex items-center justify-center shadow-sm hover:bg-wire-ink hover:text-wire-surface hover:border-wire-ink active:scale-95 transition-all duration-200 cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
         </motion.button>

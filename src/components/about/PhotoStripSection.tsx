@@ -10,12 +10,12 @@ import {
 
 const CANDID_PHOTOS = [
   {
-    src: "/img/about-peaches.jpg",
+    src: "/img/about-peaches.webp",
     alt: "Fresh peaches ripening on orchard branches surrounded by green ferns",
     caption: "Summer harvest",
   },
   {
-    src: "/img/about-herbs.jpg",
+    src: "/img/about-herbs.webp",
     alt: "Hand holding a white ceramic bowl with fresh sage, mint, and rosemary picked from the Orchard Oasis garden",
     caption: "Garden herbs",
   },

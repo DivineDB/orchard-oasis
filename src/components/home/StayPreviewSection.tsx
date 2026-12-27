@@ -1,5 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  EditorialImageReveal,
+  RevealFade,
+  RevealLine,
+} from "@/components/explore/ExploreMotion";
 
 const ROOM_PREVIEWS = [
   {
@@ -33,7 +38,7 @@ const ROOM_PREVIEWS = [
 
 /**
  * HOME SECTION 3: The Stay Preview
- * Minimal editorial 3-column room preview (single column on mobile).
+ * Minimal editorial 3-column room preview with staggered scroll-in reveals.
  */
 export function StayPreviewSection() {
   return (
@@ -41,25 +46,35 @@ export function StayPreviewSection() {
       <div className="wire-container space-y-10 md:space-y-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-[10.5px] uppercase tracking-[0.2em] text-[#8c8a84]">
-              The Stay
-            </p>
+            <RevealFade delay={0.04} y={8}>
+              <p className="text-[10.5px] uppercase tracking-[0.2em] text-[#8c8a84]">
+                The Stay
+              </p>
+            </RevealFade>
             <h2 className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
-              Rooms &amp; <em className="italic font-normal text-[#6d675d]">spaces</em>
+              <RevealLine delay={0.1}>
+                Rooms &amp;{" "}
+                <em className="italic font-normal text-[#6d675d]">spaces</em>
+              </RevealLine>
             </h2>
           </div>
-          <Link
-            href="/stay"
-            className="inline-flex items-center min-h-[44px] text-[11px] uppercase tracking-[0.16em] text-wire-ink border-b border-wire-ink/60 pb-0.5 self-start sm:self-auto hover:opacity-70 transition-opacity"
-          >
-            View all rooms &rarr;
-          </Link>
+          <RevealFade delay={0.18} y={8}>
+            <Link
+              href="/stay"
+              className="inline-flex items-center min-h-[44px] text-[11px] uppercase tracking-[0.16em] text-wire-ink border-b border-wire-ink/60 pb-0.5 self-start sm:self-auto hover:opacity-70 transition-opacity"
+            >
+              View all rooms &rarr;
+            </Link>
+          </RevealFade>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10">
-          {ROOM_PREVIEWS.map((room) => (
+          {ROOM_PREVIEWS.map((room, idx) => (
             <article key={room.id} className="flex flex-col">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-wire-slot border border-wire-border/60">
+              <EditorialImageReveal
+                delay={idx * 0.1}
+                className="aspect-[4/3] w-full skeleton-parchment border border-wire-border/60"
+              >
                 <Image
                   src={room.image}
                   alt={room.imageAlt}
@@ -68,9 +83,13 @@ export function StayPreviewSection() {
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover"
                 />
-              </div>
+              </EditorialImageReveal>
 
-              <div className="pt-5 space-y-2 flex-1 flex flex-col">
+              <RevealFade
+                delay={0.1 + idx * 0.1}
+                y={12}
+                className="pt-5 space-y-2 flex-1 flex flex-col"
+              >
                 <p className="text-[10.5px] font-sans tabular-nums tracking-[0.1em] uppercase text-[#8c8a84]">
                   {room.index} &middot; {room.guests}
                 </p>
@@ -88,7 +107,7 @@ export function StayPreviewSection() {
                     See details
                   </Link>
                 </div>
-              </div>
+              </RevealFade>
             </article>
           ))}
         </div>

@@ -65,7 +65,7 @@ export function OrchardStorySequence() {
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   // Wait until ~45% of Section 1 is in view before beginning the sequence
-  const isStoryInView = useInView(storyStageRef, { once: true, amount: 0.45 });
+  const isStoryInView = useInView(storyStageRef, { once: false, amount: "some" });
   const showIntro = shouldReduceMotion || isStoryInView;
 
   const { scrollYProgress } = useScroll({
@@ -136,7 +136,7 @@ export function OrchardStorySequence() {
       : {
           initial: { opacity: 0, y: 18, filter: "blur(3px)" },
           whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
-          viewport: { once: true, amount: 0.15 },
+          viewport: { once: false, amount: "some" as const },
           transition: { duration: 1.05, delay, ease: LUXURY_EASE },
         };
 
@@ -314,7 +314,7 @@ export function OrchardStorySequence() {
                   </defs>
                 )}
                 <image
-                  href="/img/tree-left.png"
+                  href="/img/tree-left.webp"
                   width="1752"
                   height="2336"
                   preserveAspectRatio="xMidYMax meet"
@@ -390,7 +390,7 @@ export function OrchardStorySequence() {
                   </defs>
                 )}
                 <image
-                  href="/img/branch-right.png"
+                  href="/img/branch-right.webp"
                   width="2336"
                   height="1752"
                   preserveAspectRatio="xMaxYMin meet"
@@ -598,7 +598,7 @@ export function OrchardStorySequence() {
           className="h-[1px] w-12 bg-[#3E4834]/35 origin-left mb-7 will-change-transform"
           initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ once: false, amount: "some" }}
           transition={{ duration: 0.9, ease: LUXURY_EASE }}
         />
 
@@ -620,7 +620,7 @@ export function OrchardStorySequence() {
                     : { backgroundSize: "0% 88%" }
                 }
                 whileInView={{ backgroundSize: "100% 88%" }}
-                viewport={{ once: true, amount: 0.35 }}
+                viewport={{ once: false, amount: "some" }}
                 transition={{
                   duration: shouldReduceMotion ? 0 : 1.0,
                   delay: shouldReduceMotion ? 0 : 0.38,
@@ -658,7 +658,7 @@ export function OrchardStorySequence() {
           className="mt-12 mb-10 h-[1px] w-full bg-[#3E4834]/15 origin-left will-change-transform"
           initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: false, amount: "some" }}
           transition={{ duration: 1.0, ease: LUXURY_EASE }}
         />
 
@@ -671,7 +671,7 @@ export function OrchardStorySequence() {
                 className="absolute inset-0 bg-[#CAD2BA] origin-left -z-10 will-change-transform"
                 initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.35 }}
+                viewport={{ once: false, amount: "some" }}
                 transition={{
                   duration: shouldReduceMotion ? 0 : 0.85,
                   delay: shouldReduceMotion ? 0 : 0.22,
@@ -698,7 +698,7 @@ export function OrchardStorySequence() {
                 : { opacity: 0, scale: 0.94 }
             }
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.35 }}
+            viewport={{ once: false, amount: "some" }}
             transition={{ duration: 0.75, ease: LUXURY_EASE }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -715,7 +715,7 @@ export function OrchardStorySequence() {
                   : { opacity: 0, scale: 0.6 }
               }
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.35 }}
+              viewport={{ once: false, amount: "some" }}
               transition={{ duration: 0.55, delay: 0.16, ease: LUXURY_EASE }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -734,7 +734,7 @@ export function OrchardStorySequence() {
                   : { opacity: 0, scale: 0.6 }
               }
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.35 }}
+              viewport={{ once: false, amount: "some" }}
               transition={{ duration: 0.55, delay: 0.28, ease: LUXURY_EASE }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

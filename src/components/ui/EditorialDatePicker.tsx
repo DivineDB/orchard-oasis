@@ -42,6 +42,7 @@ interface EditorialDatePickerProps {
   value: string;
   minDate?: string;
   align?: "left" | "right";
+  variant?: "underline" | "cell";
   onChange: (value: string) => void;
 }
 
@@ -57,30 +58,26 @@ export function EditorialDatePicker({
   value,
   minDate,
   align = "left",
+  variant = "underline",
   onChange,
 }: EditorialDatePickerProps) {
   const [open, setOpen] = useState(false);
-  const [todayIso, setTodayIso] = useState<string>("");
-  const [viewYear, setViewYear] = useState<number>(2026);
-  const [viewMonth, setViewMonth] = useState<number>(0);
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
+  const [todayIso] = useState<string>(() => {
+    if (typeof window === "undefined") return "";
     const now = new Date();
-    setTodayIso(toIsoDate(now.getFullYear(), now.getMonth(), now.getDate()));
-    if (value) {
-      const [y, m] = value.split("-").map(Number);
-      setViewYear(y);
-      setViewMonth(m - 1);
-    } else if (minDate) {
-      const [y, m] = minDate.split("-").map(Number);
-      setViewYear(y);
-      setViewMonth(m - 1);
-    } else {
-      setViewYear(now.getFullYear());
-      setViewMonth(now.getMonth());
-    }
-  }, [value, minDate]);
+    return toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
+  });
+  const [viewYear, setViewYear] = useState<number>(() => {
+    if (value) return Number(value.split("-")[0]) || 2026;
+    if (minDate) return Number(minDate.split("-")[0]) || 2026;
+    return typeof window === "undefined" ? 2026 : new Date().getFullYear();
+  });
+  const [viewMonth, setViewMonth] = useState<number>(() => {
+    if (value) return (Number(value.split("-")[1]) || 1) - 1;
+    if (minDate) return (Number(minDate.split("-")[1]) || 1) - 1;
+    return typeof window === "undefined" ? 0 : new Date().getMonth();
+  });
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -132,10 +129,15 @@ export function EditorialDatePicker({
   }
 
   return (
-    <div ref={rootRef} className="relative">
+    <div
+      ref={rootRef}
+      className={`relative ${variant === "cell" ? "px-4 sm:px-5 py-3.5 sm:py-4" : ""}`}
+    >
       <label
         htmlFor={id}
-        className="block text-[10px] uppercase tracking-[0.18em] text-[#7c7972] mb-1.5"
+        className={`block text-[9.5px] font-sans font-medium uppercase tracking-[0.2em] text-[#787166] ${
+          variant === "cell" ? "mb-1" : "mb-1.5"
+        }`}
       >
         {label}
       </label>
@@ -147,7 +149,11 @@ export function EditorialDatePicker({
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="w-full flex items-center justify-between gap-2 bg-transparent border-0 border-b border-wire-ink/40 rounded-none px-0 py-2.5 text-left text-[15px] font-editorial focus:outline-none focus:border-wire-ink transition-colors cursor-pointer"
+        className={
+          variant === "cell"
+            ? "w-full flex items-center justify-between gap-2 bg-transparent border-0 p-0 text-left text-[15px] font-editorial focus:outline-none cursor-pointer"
+            : "w-full flex items-center justify-between gap-2 bg-transparent border-0 border-b border-wire-ink/40 rounded-none px-0 py-2.5 text-left text-[15px] font-editorial focus:outline-none focus:border-wire-ink transition-colors cursor-pointer"
+        }
       >
         <span className={value ? "text-wire-ink tabular-nums" : "text-[#a8a49c]"}>
           {value ? formatReadable(value) : placeholder}

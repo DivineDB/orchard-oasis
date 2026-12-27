@@ -13,9 +13,9 @@ import { StaySectionNav } from "@/components/stay/StayMotion";
  */
 export function StayPageHeader() {
   return (
-    <section className="bg-wire-bg pt-10 sm:pt-14 md:pt-20 pb-12 sm:pb-16 md:pb-20 border-b border-wire-border/70">
-      <div className="wire-container space-y-8 sm:space-y-10 md:space-y-14">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
+    <section className="bg-wire-bg pt-16 sm:pt-20 md:pt-28 pb-18 sm:pb-22 md:pb-28 border-b border-wire-border/70">
+      <div className="wire-container space-y-14 sm:space-y-16 md:space-y-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-12">
           <div className="space-y-3.5 sm:space-y-4 max-w-3xl">
             <RevealFade immediate delay={0.04} y={10}>
               <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#8c8a84]">

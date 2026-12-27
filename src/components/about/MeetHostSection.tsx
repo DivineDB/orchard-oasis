@@ -17,7 +17,7 @@ import {
 export function MeetHostSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, {
-    once: true,
+    once: false,
     amount: "some",
   });
 

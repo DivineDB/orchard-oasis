@@ -1,9 +1,10 @@
 "use client";
 
-import { Bath, Trees, UtensilsCrossed } from "lucide-react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
+  EDITORIAL_EASE,
   EditorialImageReveal,
   HairlineRule,
   ParallaxImageFrame,
@@ -12,6 +13,110 @@ import {
 } from "@/components/explore/ExploreMotion";
 import { RoomWhatsAppWidget } from "@/components/stay/RoomWhatsAppWidget";
 import { StayLightbox, type StayPhoto } from "@/components/stay/StayMotion";
+
+interface MudGlyphProps {
+  active: boolean;
+  delay: number;
+  reduced: boolean;
+}
+
+function MudStroke({
+  d,
+  delay,
+  active,
+  reduced,
+  width = 1.25,
+}: {
+  d: string;
+  delay: number;
+  active: boolean;
+  reduced: boolean;
+  width?: number;
+}) {
+  if (reduced) {
+    return (
+      <path
+        d={d}
+        stroke="currentColor"
+        strokeWidth={width}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    );
+  }
+  return (
+    <motion.path
+      d={d}
+      stroke="currentColor"
+      strokeWidth={width}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      initial={{ pathLength: 0, opacity: 0 }}
+      animate={
+        active ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }
+      }
+      transition={{ duration: 0.9, delay, ease: EDITORIAL_EASE }}
+    />
+  );
+}
+
+function KitchenGlyph({ active, delay, reduced }: MudGlyphProps) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      className="h-12 w-12 sm:h-13 sm:w-13 text-[#26231f]"
+      fill="none"
+      aria-hidden="true"
+    >
+      <MudStroke d="M6 27c0 8.5 7.4 13.5 18 13.5S42 35.5 42 27H6Z" delay={delay} active={active} reduced={reduced} />
+      <MudStroke d="M3 27h42" delay={delay + 0.12} active={active} reduced={reduced} />
+      <MudStroke d="M17 19c0-2.6 2-3.8 2-6.5" delay={delay + 0.25} active={active} reduced={reduced} width={1.15} />
+      <MudStroke d="M25 19c0-2.6 2-3.8 2-6.5" delay={delay + 0.34} active={active} reduced={reduced} width={1.15} />
+      {reduced ? (
+        <circle cx={33} cy={11} r={1.4} fill="currentColor" />
+      ) : (
+        <motion.circle cx={33} cy={11} r={1.4} fill="currentColor" initial={{ scale: 0, opacity: 0 }} animate={active ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }} transition={{ duration: 0.4, delay: delay + 0.5, ease: EDITORIAL_EASE }} />
+      )}
+    </svg>
+  );
+}
+
+function WashroomGlyph({ active, delay, reduced }: MudGlyphProps) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      className="h-12 w-12 sm:h-13 sm:w-13 text-[#26231f]"
+      fill="none"
+      aria-hidden="true"
+    >
+      <MudStroke d="M24 9c0 0-10.5 12-10.5 19.5a10.5 10.5 0 0 0 21 0C34.5 21 24 9 24 9Z" delay={delay} active={active} reduced={reduced} />
+      <MudStroke d="M19.5 28.5c0 2.8 1.9 4.8 4.5 5" delay={delay + 0.28} active={active} reduced={reduced} width={1.15} />
+      <MudStroke d="M11 41c4 0 6.5-1.5 13-1.5s9 1.5 13 1.5" delay={delay + 0.36} active={active} reduced={reduced} width={1.15} />
+    </svg>
+  );
+}
+
+function SeclusionPineGlyph({ active, delay, reduced }: MudGlyphProps) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      className="h-12 w-12 sm:h-13 sm:w-13 text-[#26231f]"
+      fill="none"
+      aria-hidden="true"
+    >
+      <MudStroke d="M20 7v34" delay={delay} active={active} reduced={reduced} />
+      <MudStroke d="M20 10l-6.5 8M20 10l6.5 8" delay={delay + 0.14} active={active} reduced={reduced} />
+      <MudStroke d="M20 19l-8.5 8M20 19l8.5 8" delay={delay + 0.26} active={active} reduced={reduced} />
+      <MudStroke d="M20 28l-10 8M20 28l10 8" delay={delay + 0.36} active={active} reduced={reduced} />
+      <MudStroke d="M31 36c3.2-3 6-4 11-4" delay={delay + 0.42} active={active} reduced={reduced} width={1.15} />
+      {reduced ? (
+        <circle cx={35} cy={14} r={1.5} fill="currentColor" />
+      ) : (
+        <motion.circle cx={35} cy={14} r={1.5} fill="currentColor" initial={{ scale: 0, opacity: 0 }} animate={active ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }} transition={{ duration: 0.4, delay: delay + 0.54, ease: EDITORIAL_EASE }} />
+      )}
+    </svg>
+  );
+}
 
 const MUD_HOUSE_PHOTOS: StayPhoto[] = [
   {
@@ -46,19 +151,27 @@ const MUD_HOUSE_PHOTOS: StayPhoto[] = [
   },
 ];
 
-const MUD_HIGHLIGHTS = [
+const MUD_HIGHLIGHTS: readonly {
+  numeral: string;
+  renderGlyph: (props: MudGlyphProps) => ReactNode;
+  title: string;
+  body: string;
+}[] = [
   {
-    icon: UtensilsCrossed,
+    numeral: "i.",
+    renderGlyph: (p) => <KitchenGlyph {...p} />,
     title: "Separate Private Kitchen",
     body: "Cook on your own clock with a dedicated gas stove, mini fridge, counter space, and basic essentials — completely separate from the main house.",
   },
   {
-    icon: Bath,
+    numeral: "ii.",
+    renderGlyph: (p) => <WashroomGlyph {...p} />,
     title: "Private Washroom",
     body: "A dedicated, unshared washroom exclusively for the Mud House, giving you complete autonomy from morning tea until nightfall.",
   },
   {
-    icon: Trees,
+    numeral: "iii.",
+    renderGlyph: (p) => <SeclusionPineGlyph {...p} />,
     title: "True Peace, Far From People",
     body: "Tucked away down a quiet slope with its own outdoor sit-out and cloud-valley views — made for writers, solo retreats, and couples seeking real silence.",
   },
@@ -72,16 +185,19 @@ const MUD_HIGHLIGHTS = [
  */
 export function MudHouseSection() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const pillarsRef = useRef<HTMLDivElement>(null);
+  const pillarsInView = useInView(pillarsRef, { once: false, amount: "some" });
+  const prefersReduced = useReducedMotion() ?? false;
 
   return (
     <section
       id="mud-house"
       aria-labelledby="mud-house-heading"
-      className="scroll-mt-20 paper-texture-cream border-y border-wire-border/80 py-14 sm:py-20 lg:py-28"
+      className="scroll-mt-20 paper-texture-cream border-y border-wire-border/80 py-22 sm:py-28 lg:py-36"
     >
-      <div className="wire-container space-y-10 sm:space-y-12 md:space-y-16">
+      <div className="wire-container space-y-16 sm:space-y-20 md:space-y-24">
         {/* Editorial Intro Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end">
           <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
             <RevealFade delay={0.04} y={10}>
               <p className="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#6d675d]">
@@ -119,7 +235,7 @@ export function MudHouseSection() {
         <figure className="space-y-3">
           <ParallaxImageFrame
             delay={0.12}
-            className="group relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/8.2] max-h-[560px] bg-[#dcd4c4] border border-wire-ink/15"
+            className="group relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/8.2] max-h-[560px] skeleton-parchment border border-wire-ink/15"
           >
             <button
               type="button"
@@ -145,36 +261,40 @@ export function MudHouseSection() {
         </figure>
 
         {/* 3-Column What It Provides Strip */}
-        <div className="space-y-8">
+        <div className="space-y-8" ref={pillarsRef}>
           <HairlineRule className="bg-wire-ink/20" />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-12">
-            {MUD_HIGHLIGHTS.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <RevealFade
-                  key={item.title}
-                  delay={0.08 + idx * 0.08}
-                  y={16}
-                  className="space-y-3 border-b border-wire-ink/15 pb-6 md:border-b-0 md:pb-0 last:border-b-0 last:pb-0"
-                >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-wire-ink/25 bg-[#faf8f5]/55 text-wire-ink">
-                    <Icon className="h-4 w-4 stroke-[1.6]" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-cormorant font-medium text-[26px] leading-tight tracking-[-0.015em] text-wire-ink">
-                    {item.title}
-                  </h3>
-                  <p className="font-sans text-[14px] leading-[1.7] text-[#474139]">
-                    {item.body}
-                  </p>
-                </RevealFade>
-              );
-            })}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+            {MUD_HIGHLIGHTS.map((item, idx) => (
+              <RevealFade
+                key={item.title}
+                delay={0.08 + idx * 0.08}
+                y={16}
+                className="space-y-4 border-b border-wire-ink/15 pb-7 md:border-b-0 md:pb-0 last:border-b-0 last:pb-0"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  {item.renderGlyph({
+                    active: pillarsInView,
+                    delay: 0.1 + idx * 0.12,
+                    reduced: prefersReduced,
+                  })}
+                  <span className="font-editorial italic text-[15px] text-[#6d675d]">
+                    {item.numeral}
+                  </span>
+                </div>
+                <h3 className="font-cormorant font-medium text-[26px] leading-tight tracking-[-0.015em] text-wire-ink">
+                  {item.title}
+                </h3>
+                <p className="font-sans text-[14px] leading-[1.7] text-[#474139]">
+                  {item.body}
+                </p>
+              </RevealFade>
+            ))}
           </div>
           <HairlineRule className="bg-wire-ink/20" />
         </div>
 
         {/* Curated Mud House Interior & View Gallery */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
           {/* Bedroom (wide) */}
           <figure className="md:col-span-7 space-y-2.5">
             <EditorialImageReveal
@@ -286,7 +406,7 @@ export function MudHouseSection() {
 
         {/* Bottom Summary & Inline WhatsApp Booking Widget */}
         <RevealFade delay={0.12} y={14}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end border-t border-wire-ink/20 pt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end border-t border-wire-ink/20 pt-10 sm:pt-12">
             <div className="lg:col-span-5 flex flex-wrap items-center gap-x-10 gap-y-4">
               <div>
                 <p className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#6d675d]">
@@ -311,7 +431,7 @@ export function MudHouseSection() {
                 idPrefix="mud-house"
                 roomLabel="The Mud House (standalone private cottage with separate kitchen & washroom)"
                 maxGuests={2}
-                ctaLabel="Inquire for The Mud House"
+                ctaLabel="Book The Mud House"
                 className="pt-0"
               />
             </div>

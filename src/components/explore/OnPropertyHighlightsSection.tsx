@@ -22,7 +22,7 @@ const PROPERTY_HIGHLIGHTS: readonly PropertyHighlight[] = [
     index: "01",
     timing: "Year-round",
     title: "Orchard Trails",
-    image: "/img/explore-orchard-trails.jpg",
+    image: "/img/explore-orchard-trails.webp",
     imageAlt:
       "Terraced dirt path lined with blooming pink and white fruit trees overlooking the Mukteshwar valley",
     description:
@@ -33,7 +33,7 @@ const PROPERTY_HIGHLIGHTS: readonly PropertyHighlight[] = [
     index: "02",
     timing: "Clear evenings",
     title: "Stargazing & Dusk",
-    image: "/img/explore-stargazing.jpg",
+    image: "/img/explore-stargazing.webp",
     imageAlt:
       "Deep blue night sky above the lit Kumaon hills with clear stars and the Orion constellation",
     description:
@@ -44,7 +44,7 @@ const PROPERTY_HIGHLIGHTS: readonly PropertyHighlight[] = [
     index: "03",
     timing: "Chilly nights",
     title: "Evening Bonfire",
-    image: "/img/explore-bonfire.jpg",
+    image: "/img/explore-bonfire.webp",
     imageAlt:
       "Guests gathered around a warm glowing evening bonfire under the night sky at Orchard Oasis",
     description:

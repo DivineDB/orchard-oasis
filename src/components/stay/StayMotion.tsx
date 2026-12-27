@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
-import { useEffect, type MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent, type TouchEvent } from "react";
 import { EDITORIAL_EASE } from "@/components/explore/ExploreMotion";
 
 export interface StayPhoto {
@@ -37,36 +37,89 @@ export function StaySectionNav() {
   return (
     <nav
       aria-label="Stay sections"
-      className="flex items-center gap-x-3.5 sm:gap-x-5 text-[10.5px] sm:text-[11px] font-mono uppercase tracking-[0.11em] sm:tracking-[0.12em] text-[#6d6a63] overflow-x-auto max-w-full"
+      className="flex items-center gap-x-3.5 sm:gap-x-5 text-[10.5px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.14em] text-[#6d6a63] overflow-x-auto max-w-full"
     >
-      <a
-        href="#main-house"
-        onClick={(e) => handleJump(e, "main-house")}
-        className="inline-flex items-center min-h-[44px] sm:min-h-0 whitespace-nowrap border-b border-transparent hover:border-wire-ink hover:text-wire-ink transition-colors pb-0.5 cursor-pointer"
-      >
-        Main House
-      </a>
-      <span className="text-wire-border shrink-0" aria-hidden="true">
-        /
-      </span>
-      <a
-        href="#mud-house"
-        onClick={(e) => handleJump(e, "mud-house")}
-        className="inline-flex items-center min-h-[44px] sm:min-h-0 whitespace-nowrap border-b border-transparent hover:border-wire-ink hover:text-wire-ink transition-colors pb-0.5 cursor-pointer"
-      >
-        The Mud House
-      </a>
-      <span className="text-wire-border shrink-0" aria-hidden="true">
-        /
-      </span>
-      <a
-        href="#essentials"
-        onClick={(e) => handleJump(e, "essentials")}
-        className="inline-flex items-center min-h-[44px] sm:min-h-0 whitespace-nowrap border-b border-transparent hover:border-wire-ink hover:text-wire-ink transition-colors pb-0.5 cursor-pointer"
-      >
-        Essentials
-      </a>
+      {[
+        { id: "main-house", label: "Main House" },
+        { id: "mud-house", label: "The Mud House" },
+        { id: "essentials", label: "Essentials" },
+      ].map((item, idx) => (
+        <span key={item.id} className="inline-flex items-center gap-x-3.5 sm:gap-x-5">
+          {idx > 0 && (
+            <span className="text-wire-border shrink-0" aria-hidden="true">
+              /
+            </span>
+          )}
+          <a
+            href={`#${item.id}`}
+            onClick={(e) => handleJump(e, item.id)}
+            className="group relative inline-flex items-center min-h-[44px] sm:min-h-0 whitespace-nowrap pb-0.5 hover:text-wire-ink active:scale-[0.97] transition-all duration-200 cursor-pointer"
+          >
+            <span>{item.label}</span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-2 sm:bottom-0 h-px origin-left scale-x-0 bg-wire-ink transition-transform duration-300 ease-out group-hover:scale-x-100"
+            />
+          </a>
+        </span>
+      ))}
     </nav>
+  );
+}
+
+const ROOM_JUMPS = [
+  { id: "room-1", label: "01" },
+  { id: "room-2", label: "02" },
+  { id: "room-3", label: "03" },
+  { id: "room-4", label: "04" },
+  { id: "mud-house", label: "Mud House" },
+] as const;
+
+/**
+ * Quiet minimal room index jump bar so visitors can leap straight to any room or The Mud House.
+ */
+export function RoomQuickJump() {
+  const handleJump = (e: MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    const lenis = window.__lenis;
+    if (lenis) {
+      lenis.scrollTo(target, {
+        offset: -72,
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+    } else {
+      const top = target.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div className="border-b border-wire-border/60 bg-wire-bg/95 backdrop-blur-sm">
+      <div className="wire-container flex items-center justify-between gap-4 py-3 overflow-x-auto">
+        <span className="hidden sm:inline text-[10px] font-sans uppercase tracking-[0.2em] text-[#8c8a84] shrink-0">
+          Jump to space
+        </span>
+        <nav
+          aria-label="Jump to room"
+          className="flex items-center gap-2 sm:gap-2.5"
+        >
+          {ROOM_JUMPS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => handleJump(e, item.id)}
+              className="inline-flex items-center justify-center min-h-[34px] px-3 text-[10.5px] font-sans tabular-nums uppercase tracking-[0.16em] text-[#5e584e] border border-wire-border/80 bg-[#faf8f5] hover:border-wire-ink hover:text-wire-ink active:scale-[0.96] transition-all duration-200 whitespace-nowrap cursor-pointer"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
   );
 }
 
@@ -89,6 +142,27 @@ export function StayLightbox({
   title,
 }: StayLightboxProps) {
   const isOpen = index !== null && photos[index] !== undefined;
+  const touchStartX = useRef<number | null>(null);
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null || index === null || photos.length <= 1) {
+      touchStartX.current = null;
+      return;
+    }
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 42) return;
+    if (delta < 0) {
+      onChangeIndex((index + 1) % photos.length);
+    } else {
+      onChangeIndex((index - 1 + photos.length) % photos.length);
+    }
+  };
 
   useEffect(() => {
     if (!isOpen || index === null) return;
@@ -157,10 +231,12 @@ export function StayLightbox({
             </button>
           </div>
 
-          {/* Main Image */}
+          {/* Main Image (supports horizontal touch swipe) */}
           <div
             className="relative flex-1 my-4 sm:my-6 flex items-center justify-center min-h-0"
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
             {photos.length > 1 && (
               <button

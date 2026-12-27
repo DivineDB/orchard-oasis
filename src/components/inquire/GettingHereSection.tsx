@@ -14,7 +14,7 @@ const GOOGLE_MAPS_URL =
 
 const ROUTE_MAP_PHOTOS: StayPhoto[] = [
   {
-    src: "/img/drive-photos/Misc/Screenshot (135).png",
+    src: "/img/route-map.webp",
     alt: "Orchard Oasis Mukteshwar route and location map",
     caption:
       "Route to The Orchard Oasis, 144 Bhatt Estate, Darima, Mukteshwar.",

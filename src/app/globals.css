@@ -33,6 +33,34 @@
   background-repeat: repeat;
 }
 
+/* Warm parchment shimmer skeleton loader */
+@keyframes editorialShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-parchment {
+  background: linear-gradient(
+    90deg,
+    #ece7dd 0%,
+    #f5f1ea 45%,
+    #ece7dd 100%
+  );
+  background-size: 200% 100%;
+  animation: editorialShimmer 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-parchment {
+    animation: none;
+    background: #ece7dd;
+  }
+}
+
 /* Elegant review quote transition */
 @keyframes reviewFadeUp {
   from {
