@@ -68,10 +68,10 @@ export function StaySectionNav() {
 }
 
 const ROOM_JUMPS = [
-  { id: "room-1", label: "01" },
-  { id: "room-2", label: "02" },
-  { id: "room-3", label: "03" },
-  { id: "room-4", label: "04" },
+  { id: "room-1", label: "R1" },
+  { id: "room-2", label: "R2" },
+  { id: "room-3", label: "R3" },
+  { id: "room-4", label: "R4" },
   { id: "mud-house", label: "Mud House" },
 ] as const;
 
@@ -101,7 +101,7 @@ export function RoomQuickJump() {
     <div className="border-b border-wire-border/60 bg-wire-bg/95 backdrop-blur-sm">
       <div className="wire-container flex items-center justify-between gap-4 py-3 overflow-x-auto">
         <span className="hidden sm:inline text-[10px] font-sans uppercase tracking-[0.2em] text-[#8c8a84] shrink-0">
-          Jump to space
+          Jump to room
         </span>
         <nav
           aria-label="Jump to room"

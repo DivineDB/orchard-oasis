@@ -406,8 +406,8 @@ export function MudHouseSection() {
 
         {/* Bottom Summary & Inline WhatsApp Booking Widget */}
         <RevealFade delay={0.12} y={14}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end border-t border-wire-ink/20 pt-10 sm:pt-12">
-            <div className="lg:col-span-5 flex flex-wrap items-center gap-x-10 gap-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start border-t border-wire-ink/20 pt-10 sm:pt-12">
+            <div className="lg:col-span-5 flex flex-col gap-6 lg:pt-7">
               <div>
                 <p className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#6d675d]">
                   Ideal For

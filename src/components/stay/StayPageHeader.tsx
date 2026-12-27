@@ -49,9 +49,9 @@ export function StayPageHeader() {
                 href="/Our%20Kitchen%20Menu.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex w-fit items-center gap-1.5 min-h-[44px] sm:min-h-0 border-b border-wire-ink/40 pb-0.5 text-[11px] font-sans uppercase tracking-[0.16em] text-wire-ink hover:border-wire-ink transition-colors"
+                className="group inline-flex w-fit items-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 border border-wire-ink/25 bg-[#faf8f5] text-[10.5px] font-sans font-medium uppercase tracking-[0.18em] text-wire-ink hover:border-wire-ink hover:bg-wire-ink hover:text-[#faf8f5] transition-colors duration-300"
               >
-                <span>Home-Cooked Meals Menu</span>
+                <span>Our Food Menu</span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
