@@ -100,7 +100,7 @@ export function ExperiencesStripSection() {
               src="/img/hero-night.webp"
               alt="Stone veranda warmly lit at night at Orchard Oasis"
               fill
-              quality={86}
+              quality={85}
               sizes="(min-width: 1280px) 230px, 200px"
               className={`object-cover rounded-none ${EDITORIAL_FILTER}`}
             />
@@ -155,7 +155,7 @@ export function ExperiencesStripSection() {
                 src="/img/porch.webp"
                 alt="Quiet sunlit veranda surrounded by potted plants and garden lawn"
                 fill
-                quality={86}
+                quality={85}
                 sizes="(min-width: 1280px) 260px, 220px"
                 className={`object-cover rounded-none ${EDITORIAL_FILTER}`}
               />
