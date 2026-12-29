@@ -54,20 +54,87 @@ export function MiniFaqSection() {
       className="pt-10 pb-16 sm:py-16 lg:py-24"
     >
       <div className="wire-container">
-        <div className="mx-auto max-w-[960px] space-y-10">
+        <div className="mx-auto max-w-[960px]">
           <HairlineRule />
 
-          <h2
-            id="faq-heading"
-            className="font-sans font-semibold text-2xl sm:text-3xl tracking-[-0.03em] text-wire-ink"
-          >
-            <RevealLine delay={0.08}>
-              Common{" "}
-              <em className="font-cormorant italic font-normal text-[1.22em] tracking-[-0.01em] text-[#6d675d]">
-                questions
-              </em>
-            </RevealLine>
-          </h2>
+          <div className="flex items-end justify-between gap-6 pt-10 pb-5">
+            <h2
+              id="faq-heading"
+              className="font-sans font-semibold text-2xl sm:text-3xl tracking-[-0.03em] text-wire-ink"
+            >
+              <RevealLine delay={0.08}>
+                Common{" "}
+                <em className="font-cormorant italic font-normal text-[1.22em] tracking-[-0.01em] text-[#6d675d]">
+                  questions
+                </em>
+              </RevealLine>
+            </h2>
+
+            {/* Transparent die-cut sticker with thick white outline, no shadow & laminated hover shine */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0, rotate: 0, scale: 0.96, y: 4 }}
+              whileInView={{ opacity: 1, rotate: 2, scale: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.65, delay: 0.14, ease: EDITORIAL_EASE }}
+              className="group relative shrink-0 mr-1 sm:mr-2 -mb-1 w-14 sm:w-16 md:w-[76px] select-none cursor-pointer"
+              style={{
+                filter:
+                  "drop-shadow(2.5px 0 0 #ffffff) drop-shadow(-2.5px 0 0 #ffffff) drop-shadow(0 2.5px 0 #ffffff) drop-shadow(0 -2.5px 0 #ffffff) drop-shadow(2px 2px 0 #ffffff) drop-shadow(-2px 2px 0 #ffffff) drop-shadow(2px -2px 0 #ffffff) drop-shadow(-2px -2px 0 #ffffff)",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/img/houseSticker.png"
+                alt=""
+                draggable={false}
+                className="block w-full h-auto pointer-events-none transition-transform duration-500 ease-out group-hover:-rotate-1 group-hover:scale-[1.015]"
+                style={{
+                  filter: "brightness(0.84) contrast(0.96) saturate(0.82) sepia(0.08)",
+                }}
+              />
+
+              {/* Subtle paper grain overlay masked to sticker silhouette */}
+              <div
+                className="pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-multiply"
+                style={{
+                  backgroundImage: 'url("/img/natural-paper.png")',
+                  backgroundRepeat: "repeat",
+                  WebkitMaskImage: 'url("/img/houseSticker.png")',
+                  WebkitMaskSize: "contain",
+                  WebkitMaskRepeat: "no-repeat",
+                  WebkitMaskPosition: "center",
+                  maskImage: 'url("/img/houseSticker.png")',
+                  maskSize: "contain",
+                  maskRepeat: "no-repeat",
+                  maskPosition: "center",
+                }}
+              />
+
+              {/* Laminated sticker diagonal gloss shine sweep on hover */}
+              <div
+                className="pointer-events-none absolute inset-0 overflow-hidden"
+                style={{
+                  WebkitMaskImage: 'url("/img/houseSticker.png")',
+                  WebkitMaskSize: "contain",
+                  WebkitMaskRepeat: "no-repeat",
+                  WebkitMaskPosition: "center",
+                  maskImage: 'url("/img/houseSticker.png")',
+                  maskSize: "contain",
+                  maskRepeat: "no-repeat",
+                  maskPosition: "center",
+                }}
+              >
+                <div
+                  className="absolute -inset-y-4 -left-full w-[65%] -skew-x-[22deg] opacity-0 group-hover:opacity-100 group-hover:translate-x-[340%] transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.62) 50%, rgba(255,255,255,0) 100%)",
+                  }}
+                />
+              </div>
+            </motion.div>
+          </div>
 
           <div className="border-t border-wire-ink/20">
             {FAQ_ITEMS.map((item, idx) => {
