@@ -69,7 +69,7 @@ export function ExperiencesStripSection() {
     <section
       id="life-at-the-orchard"
       aria-label="Life at the Orchard"
-      className="relative w-full bg-[#EAECE6] border-b border-wire-border pt-20 pb-20 md:pt-28 md:pb-28 overflow-x-clip"
+      className="relative w-full bg-[#E9EBE4] paper-texture-sage border-b border-wire-border pt-20 pb-20 md:pt-28 md:pb-28 overflow-x-clip"
     >
       {/* Desktop Asymmetric Editorial Canvas (lg+) */}
       <div className="hidden lg:block relative max-w-[1440px] mx-auto">

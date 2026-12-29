@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Cormorant_Garamond, Inter, Newsreader } from "next/font/google";
+import {
+  Caveat,
+  Cormorant_Garamond,
+  Inter,
+  Newsreader,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -29,7 +35,14 @@ const caveat = Caveat({
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jakarta",
 });
 
 export const metadata: Metadata = {
@@ -42,6 +55,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#E9EBE4",
 };
 
 export default function RootLayout({
@@ -50,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${caveat.variable} ${cormorant.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${newsreader.variable} ${caveat.variable} ${cormorant.variable}`}>
       <body className="min-h-dvh flex flex-col bg-wire-bg text-wire-ink font-sans antialiased">
         <SmoothScrollProvider>
           {/* Sticky Top Navigation */}

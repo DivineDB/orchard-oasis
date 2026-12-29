@@ -64,8 +64,9 @@ export function OrchardStorySequence() {
   const storyStageRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = Boolean(useReducedMotion());
 
-  // Wait until ~45% of Section 1 is in view before beginning the sequence
-  const isStoryInView = useInView(storyStageRef, { once: false, amount: "some" });
+  // Replay tree unfurl every time the user enters the Orchard Story section,
+  // while keeping trees visible across both Section 1 and Section 2.
+  const isStoryInView = useInView(containerRef, { once: false, amount: "some" });
   const showIntro = shouldReduceMotion || isStoryInView;
 
   const { scrollYProgress } = useScroll({
@@ -136,7 +137,7 @@ export function OrchardStorySequence() {
       : {
           initial: { opacity: 0, y: 18, filter: "blur(3px)" },
           whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
-          viewport: { once: false, amount: "some" as const },
+          viewport: { once: true, amount: "some" as const },
           transition: { duration: 1.05, delay, ease: LUXURY_EASE },
         };
 
@@ -448,10 +449,10 @@ export function OrchardStorySequence() {
             <div className="absolute top-[28%] left-1/2 -translate-x-1/2 w-[min(400px,30vw)] text-[13.5px] lg:text-[14px] font-normal text-[#33312D] leading-[1.6] text-left hyphens-none">
               <div className="overflow-hidden">
                 <motion.p {...maskedParagraphProps(0.1)}>
-                  <span className="relative inline px-1.5 py-0.5 box-decoration-clone">
+                  <span className="relative inline py-0.5 box-decoration-clone">
                     <motion.span
                       aria-hidden="true"
-                      className="absolute inset-0 bg-[#CAD2BA] origin-left -z-10 will-change-transform"
+                      className="absolute -inset-y-0.5 -left-1.5 -right-1.5 bg-[#CAD2BA] origin-left -z-10 will-change-transform"
                       initial={
                         shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }
                       }
@@ -591,19 +592,19 @@ export function OrchardStorySequence() {
       {/* =================================================================== */}
       {/* MOBILE (< md): Clean, Airy, Luxury Editorial Stack                  */}
       {/* =================================================================== */}
-      <div className="md:hidden px-6 pt-16 pb-16 text-left hyphens-none">
+      <div className="md:hidden px-8 pt-20 pb-20 text-left hyphens-none">
         {/* Whisper-thin hairline rule drawing in before the story begins */}
         <motion.div
           aria-hidden="true"
-          className="h-[1px] w-12 bg-[#3E4834]/35 origin-left mb-7 will-change-transform"
+          className="h-[1px] w-12 bg-[#3E4834]/35 origin-left mb-8 will-change-transform"
           initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: false, amount: "some" }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.9, ease: LUXURY_EASE }}
         />
 
         {/* Orchard Story mobile copy */}
-        <div className="max-w-[40ch] font-editorial text-[16.5px] font-normal text-[#282622] leading-[1.78] space-y-6">
+        <div className="max-w-[36ch] font-editorial text-[14.5px] font-normal text-[#282622] leading-[1.82] space-y-5">
           <div>
             <motion.p {...mobileRevealProps(0.08)}>
               <motion.strong
@@ -620,7 +621,7 @@ export function OrchardStorySequence() {
                     : { backgroundSize: "0% 88%" }
                 }
                 whileInView={{ backgroundSize: "100% 88%" }}
-                viewport={{ once: false, amount: "some" }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
                   duration: shouldReduceMotion ? 0 : 1.0,
                   delay: shouldReduceMotion ? 0 : 0.38,
@@ -658,20 +659,20 @@ export function OrchardStorySequence() {
           className="mt-12 mb-10 h-[1px] w-full bg-[#3E4834]/15 origin-left will-change-transform"
           initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: false, amount: "some" }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 1.0, ease: LUXURY_EASE }}
         />
 
         {/* Home-Cooked Meals mobile block */}
         <div>
-          <motion.div className="max-w-[38ch]" {...mobileRevealProps(0.1)}>
-            <h3 className="relative isolate block w-full px-2.5 py-1.5 font-editorial text-[21px] font-medium tracking-[-0.01em] text-[#1F1E1B] mb-3 overflow-hidden">
+          <motion.div className="max-w-[36ch]" {...mobileRevealProps(0.1)}>
+            <h3 className="relative isolate block w-full px-2.5 py-1.5 font-editorial text-[19px] font-medium tracking-[-0.01em] text-[#1F1E1B] mb-3 overflow-hidden">
               <motion.span
                 aria-hidden="true"
                 className="absolute inset-0 bg-[#CAD2BA] origin-left -z-10 will-change-transform"
                 initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: false, amount: "some" }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
                   duration: shouldReduceMotion ? 0 : 0.85,
                   delay: shouldReduceMotion ? 0 : 0.22,
@@ -680,7 +681,7 @@ export function OrchardStorySequence() {
               />
               Home-Cooked Meals
             </h3>
-            <p className="font-editorial text-[16px] font-normal text-[#33312D] leading-[1.68]">
+            <p className="font-editorial text-[14.5px] font-normal text-[#33312D] leading-[1.76]">
               Meals are cooked fresh in the house kitchen, simple Kumaoni dishes,
               warm rotis straight off the tawa, seasonal vegetables, and
               homemade jams from the orchard. Breakfast arrives on the veranda
@@ -698,7 +699,7 @@ export function OrchardStorySequence() {
                 : { opacity: 0, scale: 0.94 }
             }
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: false, amount: "some" }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.75, ease: LUXURY_EASE }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -715,7 +716,7 @@ export function OrchardStorySequence() {
                   : { opacity: 0, scale: 0.6 }
               }
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: false, amount: "some" }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.55, delay: 0.16, ease: LUXURY_EASE }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -734,7 +735,7 @@ export function OrchardStorySequence() {
                   : { opacity: 0, scale: 0.6 }
               }
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: false, amount: "some" }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.55, delay: 0.28, ease: LUXURY_EASE }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

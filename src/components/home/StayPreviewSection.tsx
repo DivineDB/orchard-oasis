@@ -70,10 +70,10 @@ export function StayPreviewSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10">
           {ROOM_PREVIEWS.map((room, idx) => (
-            <article key={room.id} className="flex flex-col">
+            <article key={room.id} className="group flex flex-col">
               <EditorialImageReveal
                 delay={idx * 0.1}
-                className="aspect-[4/3] w-full skeleton-parchment border border-wire-border/60"
+                className="aspect-[4/3] w-full rounded-none skeleton-parchment border border-wire-border/70"
               >
                 <Image
                   src={room.image}
@@ -81,7 +81,7 @@ export function StayPreviewSection() {
                   fill
                   quality={82}
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                 />
               </EditorialImageReveal>
 

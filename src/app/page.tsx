@@ -16,8 +16,9 @@ export default function HomePage() {
       <GuestReviewsSection />
       <LocationTeaserSection />
       <FinalInquiryBanner
-        backgroundImage="/img/explore-himalayas.jpg"
-        objectPositionClass="object-[center_42%]"
+        variant="wall"
+        backgroundImage="/img/inquiry-cta-wall.webp"
+        objectPositionClass="object-[72%_50%]"
         whatsAppMessage="Hi Orchard Oasis, I'd love to inquire about availability and rates for a stay in Mukteshwar."
       />
     </>

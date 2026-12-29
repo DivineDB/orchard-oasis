@@ -16,29 +16,35 @@ const NAV_LINKS = [
 ] as const;
 
 /**
- * Minimal sticky site header with desktop inline nav and smoothly animated mobile menu drawer.
+ * Sticky site header for interior pages (/stay, /about, /explore, /inquire),
+ * matching the home hero navbar's exact dimensions, placement, and typography
+ * with contrast-only active states (no underline).
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const reduced = useReducedMotion() ?? false;
 
+  // Home page uses its own merged transparent navbar inside HeroSection
+  if (pathname === "/") {
+    return null;
+  }
+
   return (
     <header className="sticky top-0 z-40 bg-wire-bg border-b border-wire-border">
-      <div className="wire-container h-16 flex items-center justify-between gap-4">
-        {/* Brand / Logo */}
+      <div className="w-full px-5 sm:px-7 md:px-9 h-16 flex items-center justify-between gap-4">
+        {/* Brand / Logo — exact match to HeroSection */}
         <Link
           href="/"
           className="text-[15px] min-[400px]:text-base sm:text-lg font-semibold tracking-tight text-wire-ink whitespace-nowrap py-2"
           onClick={() => setMobileMenuOpen(false)}
         >
           Orchard Oasis
-          <span className="hidden min-[400px]:inline"> Mukteshwar</span>
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation — contrast highlight only, no underline */}
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-4 lg:gap-5">
             {NAV_LINKS.map((item) => {
               const isCurrent = pathname === item.href;
               return (
@@ -46,10 +52,10 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isCurrent ? "page" : undefined}
-                    className={`inline-flex items-center min-h-[44px] text-sm transition-colors ${
+                    className={`inline-flex items-center text-[13.5px] sm:text-sm transition-colors whitespace-nowrap ${
                       isCurrent
-                        ? "font-semibold text-wire-ink underline underline-offset-4"
-                        : "text-wire-muted hover:text-wire-ink"
+                        ? "font-semibold text-wire-ink"
+                        : "font-medium text-wire-muted hover:text-wire-ink"
                     }`}
                   >
                     {item.label}
@@ -60,7 +66,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        {/* Mobile Menu Toggle (icon only with subtle crossfade/rotate) */}
+        {/* Mobile Menu Toggle */}
         <motion.button
           type="button"
           whileTap={reduced ? undefined : { scale: 0.92 }}
@@ -127,7 +133,7 @@ export function SiteHeader() {
             transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
             className="md:hidden overflow-hidden border-t border-wire-border bg-wire-bg"
           >
-            <ul className="wire-container py-3 flex flex-col gap-1">
+            <ul className="px-5 sm:px-7 py-3 flex flex-col gap-1">
               {NAV_LINKS.map((item, idx) => {
                 const isCurrent = pathname === item.href;
                 return (
@@ -154,9 +160,7 @@ export function SiteHeader() {
                     >
                       <span
                         className={`font-cormorant text-[22px] leading-none ${
-                          isCurrent
-                            ? "font-medium underline underline-offset-4 decoration-wire-ink/60"
-                            : "font-normal"
+                          isCurrent ? "font-semibold" : "font-normal"
                         }`}
                       >
                         {item.label}
@@ -175,3 +179,4 @@ export function SiteHeader() {
     </header>
   );
 }
+

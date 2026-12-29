@@ -1,85 +1,253 @@
-import { ArrowRight } from "lucide-react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ParallaxImageFrame,
-  RevealFade,
-  RevealLine,
-} from "@/components/explore/ExploreMotion";
+
+const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
+
+const NAV_LINKS = [
+  { href: "/stay", label: "The Stay", subtitle: "Rooms & Mud House" },
+  { href: "/about", label: "About", subtitle: "Our Story & Seasons" },
+  { href: "/explore", label: "Explore", subtitle: "Trails & Nearby" },
+  { href: "/inquire", label: "Inquire", subtitle: "Dates & Directions" },
+] as const;
 
 /**
- * HOME SECTION 1: Hero Section
- * Minimal luxury hero with crisp immediate mount choreography.
+ * HOME SECTION 1: Full-Screen Luxury Editorial Hero
+ * Framed /img/landing.png with a seamless fixed navbar whose exact layout and
+ * text placement stay identical before and after scrolling past the hero.
  */
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const shouldReduceMotion = Boolean(useReducedMotion());
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const heroHeight = sectionRef.current?.offsetHeight ?? window.innerHeight;
+      setIsScrolled(window.scrollY > Math.max(40, heroHeight - 80));
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
+
+  // Lock background scroll while full-screen mobile menu is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
+
   return (
-    <section className="bg-wire-bg border-b border-wire-border/70 pt-6 pb-12 sm:pt-8 sm:pb-14 md:py-12">
-      <div className="wire-container space-y-6 sm:space-y-8">
-        <ParallaxImageFrame
-          immediate
-          delay={0.08}
-          className="aspect-[4/3] sm:aspect-[16/9] max-h-[560px] w-full bg-wire-slot border border-wire-border/60"
+    <section
+      ref={sectionRef}
+      aria-label="Orchard Oasis Mukteshwar"
+      className="relative w-full h-[92svh] sm:h-[96svh] md:h-[100svh] min-h-[620px] bg-[#E9EBE4] overflow-hidden p-1.5 sm:p-2"
+    >
+      <h1 className="sr-only">Orchard Oasis Mukteshwar</h1>
+
+      <div className="relative w-full h-full rounded-none overflow-hidden bg-[#241A14]">
+        {/* Full-bleed background painting zoomed & top-anchored to crop bottom-right watermark */}
+        <motion.div
+          className="absolute inset-0 -top-4 -bottom-12 will-change-transform"
+          style={shouldReduceMotion ? undefined : { y: parallaxY }}
+          initial={shouldReduceMotion ? false : { scale: 1.11 }}
+          animate={shouldReduceMotion ? undefined : { scale: 1.06 }}
+          transition={{ duration: 2, ease: LUXURY_EASE }}
         >
           <Image
-            src="/img/hero-day.webp"
-            alt="Orchard Oasis heritage stone homestay surrounded by terraced fruit trees in Mukteshwar"
+            src="/img/landing.png"
+            alt="Orchard Oasis Mukteshwar framed by dark overarching orchard trees"
             fill
             priority
-            quality={85}
+            quality={90}
             sizes="100vw"
-            className="object-cover object-center"
+            className="w-full h-full object-cover object-top scale-[1.06] pointer-events-none"
           />
-        </ParallaxImageFrame>
+        </motion.div>
 
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-1">
-          <div className="max-w-2xl space-y-3">
-            <RevealFade immediate delay={0.14} y={8}>
-              <p className="text-[10.5px] uppercase tracking-[0.2em] text-[#8c8a84]">
-                Mukteshwar &middot; Kumaon Hills
-              </p>
-            </RevealFade>
-            <h1 className="font-cormorant font-medium text-[38px] sm:text-5xl lg:text-[3.9rem] leading-[1.04] tracking-[-0.02em] text-wire-ink">
-              <RevealLine immediate delay={0.2}>
-                A quiet stone home
-              </RevealLine>
-              <RevealLine
-                immediate
-                delay={0.28}
-                className="italic font-normal text-[#6d675d]"
-              >
-                among the orchards.
-              </RevealLine>
-            </h1>
-            <RevealFade immediate delay={0.34} y={10}>
-              <p className="font-sans text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#4e4941] max-w-[46ch]">
-                Slow mornings, home cooked Kumaoni meals, and open mountain
-                views in Darima, Mukteshwar.
-              </p>
-            </RevealFade>
-          </div>
+        {/* Subtle radial vignette + recessed gallery inner shadow */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(24,16,12,0.52)_100%)] shadow-[inset_0_-18px_36px_rgba(24,16,12,0.18)] pointer-events-none"
+        />
 
-          <RevealFade immediate delay={0.4} y={10}>
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0 pt-1 w-full lg:w-auto">
-              <Link
-                href="/inquire"
-                className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 bg-wire-ink text-[#faf8f5] border border-wire-ink text-[10.5px] uppercase tracking-[0.2em] font-medium hover:bg-[#312d28] hover:border-[#312d28] transition-colors duration-300"
-              >
-                <span>Inquire Now</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
-              <Link
-                href="/stay"
-                className="inline-flex items-center justify-center min-h-[48px] px-7 bg-transparent text-wire-ink border border-wire-ink/35 text-[10.5px] uppercase tracking-[0.2em] font-medium hover:border-wire-ink hover:bg-wire-ink hover:text-[#faf8f5] transition-colors duration-300"
-              >
-                Explore Rooms
-              </Link>
-            </div>
-          </RevealFade>
-        </div>
+        {/* Tactile paper grain overlay */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[url('/img/natural-paper.png')] bg-repeat opacity-20 mix-blend-overlay pointer-events-none"
+        />
+
+        {/* Bottom-left subtle location stamp */}
+        <motion.p
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 0.6 }}
+          transition={{ duration: 0.9, delay: 0.4, ease: LUXURY_EASE }}
+          className="pointer-events-none absolute bottom-6 left-6 sm:left-10 z-20 font-sans text-[10px] tracking-[0.12em] text-[#F4EFE6]/65"
+        >
+          Mukteshwar, Kumaon &middot; Est. 1918
+        </motion.p>
       </div>
+
+      {/* Fixed Navbar: tucked inside arch spandrels, identical placement before & after scroll */}
+      <motion.nav
+        aria-label="Primary"
+        initial={shouldReduceMotion ? false : { opacity: 0 }}
+        animate={shouldReduceMotion ? undefined : { opacity: 1 }}
+        transition={{ duration: 0.9, delay: 0.4, ease: LUXURY_EASE }}
+        className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+          isScrolled
+            ? "bg-wire-bg border-b border-wire-border text-wire-ink"
+            : "bg-transparent border-b border-transparent text-[#F5F1E8]"
+        }`}
+      >
+        <div className="w-full px-5 sm:px-7 md:px-9 h-16 flex items-center justify-between gap-4">
+          {/* Brand / Logo — exact same placement & weight as other pages */}
+          <Link
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`text-[15px] min-[400px]:text-base sm:text-lg font-semibold tracking-tight transition-colors whitespace-nowrap py-2 ${
+              isScrolled ? "text-wire-ink" : "text-[#F5F1E8]"
+            }`}
+          >
+            Orchard Oasis
+          </Link>
+
+          {/* Desktop Navigation — compact single line tucked in right arch, no Home */}
+          <ul className="hidden md:flex items-center gap-4 lg:gap-5">
+            {NAV_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`inline-flex items-center text-[13.5px] sm:text-sm font-medium transition-colors whitespace-nowrap ${
+                    isScrolled
+                      ? "text-wire-muted hover:text-wire-ink"
+                      : "text-[#F5F1E8]/85 hover:text-[#F5F1E8]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          {/* Mobile Menu Toggle */}
+          <motion.button
+            type="button"
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+            transition={{ duration: 0.14 }}
+            className={`md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mr-2 hover:opacity-70 transition-opacity cursor-pointer ${
+              isScrolled ? "text-wire-ink" : "text-[#F5F1E8]"
+            }`}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="hero-mobile-nav"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+          >
+            <Menu className="w-5 h-5 stroke-[1.6]" aria-hidden="true" />
+          </motion.button>
+        </div>
+      </motion.nav>
+
+      {/* Full-Screen Mobile Navigation Overlay — clean solid bg-wire-bg, never overlaps hero painting */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            id="hero-mobile-nav"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
+            transition={{ duration: 0.24, ease: LUXURY_EASE }}
+            className="md:hidden fixed inset-0 z-[60] bg-wire-bg text-wire-ink flex flex-col justify-between"
+          >
+            {/* Top header bar inside full-screen menu matching navbar placement */}
+            <div className="w-full px-5 sm:px-7 h-16 flex items-center justify-between gap-4 border-b border-wire-border/70">
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-[15px] min-[400px]:text-base font-semibold tracking-tight whitespace-nowrap py-2 text-wire-ink"
+              >
+                Orchard Oasis
+              </Link>
+
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mr-2 text-wire-ink hover:opacity-70 transition-opacity cursor-pointer"
+              >
+                <X className="w-5 h-5 stroke-[1.6]" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Clean vertically centered navigation list */}
+            <ul className="wire-container px-7 py-10 flex flex-col divide-y divide-wire-border/60 my-auto">
+              {NAV_LINKS.map((item, idx) => (
+                <motion.li
+                  key={item.href}
+                  initial={
+                    shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.32,
+                    delay: shouldReduceMotion ? 0 : 0.05 + idx * 0.05,
+                    ease: LUXURY_EASE,
+                  }}
+                >
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-baseline justify-between gap-4 py-5 text-wire-ink hover:opacity-70 transition-opacity"
+                  >
+                    <span className="font-cormorant text-[28px] font-normal leading-none tracking-[-0.01em]">
+                      {item.label}
+                    </span>
+                    <span className="text-[10.5px] font-sans uppercase tracking-[0.14em] text-[#8c8a84]">
+                      {item.subtitle}
+                    </span>
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+
+            {/* Quiet footer note */}
+            <div className="wire-container px-7 py-6 border-t border-wire-border/50">
+              <p className="font-sans text-[11px] tracking-[0.06em] text-wire-muted">
+                Mukteshwar, Kumaon Hills &middot; Est. 1918
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

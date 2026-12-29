@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -19,6 +20,9 @@ import {
   type PointerEvent as ReactPointerEvent,
   type TouchEvent as ReactTouchEvent,
 } from "react";
+
+const WHATSAPP_RESERVE_URL =
+  "https://wa.me/917454806930?text=Hi%20Orchard%20Oasis%2C%20I%27d%20love%20to%20reserve%20a%20stay%20in%20Mukteshwar.";
 
 const EXPLORE_LINKS: readonly { href: string; label: string; external?: boolean }[] = [
   { href: "/stay", label: "The Homestay" },
@@ -353,7 +357,7 @@ export function SiteFooter() {
           <div className="col-span-2 md:col-span-1 md:order-1 space-y-2">
             <Link
               href="/"
-              className="block font-[family-name:var(--font-cormorant)] text-[30px] md:text-[28px] lg:text-[31px] leading-[0.88] font-medium uppercase tracking-[0.07em] text-[#22281D] hover:opacity-80 transition-opacity md:-mt-[2px]"
+              className="block font-[family-name:var(--font-cormorant)] text-[30px] md:text-[28px] lg:text-[31px] leading-[0.9] font-medium uppercase tracking-[0.07em] text-[#22281D] hover:opacity-80 transition-opacity md:-mt-[5px]"
             >
               Orchard Oasis
             </Link>
@@ -361,8 +365,10 @@ export function SiteFooter() {
               Mukteshwar, Kumaon Hills
             </p>
             <div className="hidden md:block pt-2">
-              <Link
-                href="/inquire"
+              <a
+                href={WHATSAPP_RESERVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex items-center gap-1.5 font-editorial italic text-[15px] text-[#353E2C] border-b border-[#353E2C]/35 pb-0.5 hover:border-[#353E2C] transition-colors"
               >
                 <span>Reserve your stay</span>
@@ -372,7 +378,7 @@ export function SiteFooter() {
                 >
                   &rarr;
                 </span>
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -383,8 +389,10 @@ export function SiteFooter() {
               generations on a forested ridge in the Kumaon hills.
             </p>
             <div className="md:hidden">
-              <Link
-                href="/inquire"
+              <a
+                href={WHATSAPP_RESERVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex items-center gap-1.5 font-editorial italic text-[15.5px] text-[#2F3727] border-b border-[#2F3727]/40 pb-0.5 hover:border-[#2F3727] transition-colors"
               >
                 <span>Reserve your stay</span>
@@ -394,12 +402,12 @@ export function SiteFooter() {
                 >
                   &rarr;
                 </span>
-              </Link>
+              </a>
             </div>
           </div>
 
           {/* Column 2 — Explore links */}
-          <nav aria-label="Footer navigation" className="col-span-1 md:order-2 pt-1 md:pt-0">
+          <nav aria-label="Footer navigation" className="col-span-1 md:order-2 pt-0">
             <ul className="space-y-2.5 text-[13px] md:text-[13.5px] tracking-[0.01em] leading-snug text-[#2E342A]/90">
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.label}>
@@ -426,7 +434,7 @@ export function SiteFooter() {
           </nav>
 
           {/* Column 3 — Contact Details */}
-          <div className="col-span-1 md:order-3 pt-1 md:pt-0 space-y-3 text-[13px] md:text-[13.5px] tracking-[0.01em] leading-relaxed text-[#2E342A]/90">
+          <div className="col-span-1 md:order-3 pt-0 space-y-3 text-[13px] md:text-[13.5px] tracking-[0.01em] leading-relaxed text-[#2E342A]/90">
             <p className="text-[#3A4035]">
               Mukteshwar Ridge,
               <br />
@@ -467,7 +475,7 @@ export function SiteFooter() {
         initial={prefersReducedMotion ? false : { opacity: 0.92, y: 20 }}
         animate={wallInView ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 1.2, ease: FOOTER_EASE }}
-        className="relative z-10 w-full -mt-4 sm:-mt-8 md:-mt-12 lg:-mt-20 xl:-mt-24 overflow-hidden"
+        className="relative z-10 w-full -mt-4 sm:-mt-6 md:-mt-8 lg:-mt-16 xl:-mt-24 overflow-hidden"
       >
         {/* Center the 840px wall canvas on narrow mobile viewports so the gate & 1918 plaque stay large and legible */}
         <div className="relative w-full h-[180px] md:h-auto flex justify-center items-end overflow-hidden">
@@ -481,14 +489,15 @@ export function SiteFooter() {
             style={{ touchAction: "pan-y" }}
             className="relative min-w-[840px] w-full md:min-w-full shrink-0 md:shrink aspect-[3730/1088] touch-pan-y select-none"
           >
-            {/* Full-Width Watercolor Base Layer (watermark removed) */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            {/* Full-Width Watercolor Base Layer (watermark removed, served via Next.js Image) */}
+            <Image
               src="/img/footer.webp"
               alt="Hand-illustrated brick garden wall with ivy, roses, wooden arched gate, solar lamps, and 1918 boundary plaque at Orchard Oasis Mukteshwar"
+              fill
               loading="lazy"
-              decoding="async"
-              className="block w-full h-full object-contain object-bottom pointer-events-none select-none"
+              quality={85}
+              sizes="100vw"
+              className="object-contain object-bottom pointer-events-none select-none"
               draggable={false}
             />
 
@@ -601,6 +610,33 @@ export function SiteFooter() {
                 );
               })}
             </div>
+
+            {/* Interactive Hotspot: Wooden Arched Gate -> pre-filled WhatsApp */}
+            <a
+              href={WHATSAPP_RESERVE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Reserve your stay at Orchard Oasis on WhatsApp"
+              style={{
+                left: "30.4%",
+                top: "49.5%",
+                width: "12.5%",
+                height: "42%",
+              }}
+              className="group absolute z-30 cursor-pointer rounded-t-[999px] bg-transparent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#2E5D52]/60"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-t-[999px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{
+                  boxShadow: "0 0 22px rgba(255, 208, 122, 0.28)",
+                  border: "1px solid rgba(255, 248, 232, 0.35)",
+                }}
+              />
+              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#D5DBCB] bg-[#F7F6F1]/95 px-2.5 py-1 text-[11px] tracking-[0.04em] text-[#2E342A] shadow-sm backdrop-blur-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                Reserve on WhatsApp &rarr;
+              </span>
+            </a>
 
             {/* Interactive Hotspot: 1918 Plaque */}
             <button
