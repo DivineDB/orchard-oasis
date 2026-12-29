@@ -206,12 +206,12 @@ export function MudHouseSection() {
             </RevealFade>
             <h2
               id="mud-house-heading"
-              className="font-cormorant font-medium text-[2.45rem] sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.02em] text-wire-ink"
+              className="font-sans font-semibold text-[2.1rem] sm:text-[2.7rem] lg:text-[3.25rem] leading-[1.06] tracking-[-0.03em] text-wire-ink"
             >
               <RevealLine delay={0.1}>The Mud House</RevealLine>
               <RevealLine
                 delay={0.2}
-                className="italic font-normal text-[#625b50]"
+                className="font-cormorant italic font-normal text-[1.16em] tracking-[-0.01em] text-[#625b50]"
               >
                 true peace, far from everyone else.
               </RevealLine>

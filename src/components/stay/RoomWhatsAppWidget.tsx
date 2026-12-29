@@ -184,15 +184,15 @@ export function RoomWhatsAppWidget({
         className="group flex items-center justify-between gap-4 w-full min-h-[58px] px-6 sm:px-7 bg-[#1c1b19] text-[#faf8f4] border border-[#1c1b19] shadow-[0_14px_30px_-18px_rgba(28,27,25,0.5)] hover:bg-[#2d2925] hover:border-[#2d2925] transition-colors duration-300"
       >
         <span className="flex flex-col items-start">
-          <span className="text-[11px] font-sans uppercase tracking-[0.24em] font-medium leading-tight">
+          <span className="text-[13px] sm:text-[13.5px] font-sans uppercase tracking-[0.1em] font-semibold leading-tight text-[#faf8f4]">
             {ctaLabel}
           </span>
-          <span className="text-[11.5px] font-editorial italic text-[#d5cec2] leading-tight mt-0.5">
-            Instant availability via WhatsApp
+          <span className="text-[12.5px] font-sans font-normal text-[#ded7ca] leading-tight mt-1">
+            Check dates &amp; rates on WhatsApp
           </span>
         </span>
         <ArrowUpRight
-          className="h-4 w-4 shrink-0 text-[#e8e1d5] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="h-5 w-5 shrink-0 text-[#f5f0e6] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           aria-hidden="true"
         />
       </motion.a>

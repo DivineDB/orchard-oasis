@@ -85,8 +85,8 @@ export function HeroSection() {
             alt="Orchard Oasis Mukteshwar framed by dark overarching orchard trees"
             fill
             priority
-            quality={90}
-            sizes="100vw"
+            quality={95}
+            sizes="(max-width: 768px) 220vw, 100vw"
             className="w-full h-full object-cover object-top scale-[1.06] pointer-events-none"
           />
         </motion.div>
