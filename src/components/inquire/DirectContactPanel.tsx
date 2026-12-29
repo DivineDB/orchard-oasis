@@ -20,9 +20,12 @@ export function DirectContactPanel() {
             Direct Inquiries
           </p>
         </RevealFade>
-        <h1 className="font-cormorant font-medium text-[34px] sm:text-[40px] leading-[1.08] tracking-[-0.015em] text-wire-ink">
+        <h1 className="font-sans font-semibold text-[28px] sm:text-[34px] leading-[1.08] tracking-[-0.03em] text-wire-ink">
           <RevealLine immediate delay={0.2}>
-            Contact <em className="italic font-normal text-[#6d675d]">info</em>
+            Contact{" "}
+            <em className="font-cormorant italic font-normal text-[1.22em] tracking-[-0.01em] text-[#6d675d]">
+              info
+            </em>
           </RevealLine>
         </h1>
 

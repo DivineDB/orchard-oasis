@@ -114,9 +114,9 @@ export function ExperiencesStripSection() {
             <p className="text-[10.5px] xl:text-[11px] font-medium tracking-[0.16em] uppercase text-[#3B3934]">
               — LIFE AT THE ORCHARD
             </p>
-            <h2 className="mt-8 xl:mt-10 font-editorial font-normal text-[34px] xl:text-[42px] leading-[1.2] tracking-[-0.015em] text-[#2B2824]">
+            <h2 className="mt-8 xl:mt-10 font-sans font-semibold text-[30px] xl:text-[36px] leading-[1.12] tracking-[-0.03em] text-[#2B2824]">
               <span className="block md:whitespace-nowrap">Unhurried days,</span>
-              <span className="block md:whitespace-nowrap">
+              <span className="block md:whitespace-nowrap font-cormorant italic font-normal text-[36px] xl:text-[44px] tracking-[-0.01em] text-[#6d675d]">
                 shaped by the orchard.
               </span>
             </h2>
@@ -171,9 +171,9 @@ export function ExperiencesStripSection() {
           <p className="text-[10.5px] font-medium tracking-[0.18em] uppercase text-[#6d6962]">
             Life at the Orchard
           </p>
-          <h2 className="font-editorial font-normal text-[32px] sm:text-[38px] leading-[1.15] tracking-[-0.02em] text-[#2B2824]">
+          <h2 className="font-sans font-semibold text-[28px] sm:text-[34px] leading-[1.12] tracking-[-0.03em] text-[#2B2824]">
             <span className="block">Unhurried days,</span>
-            <span className="block text-[#6d675d] italic">
+            <span className="block font-cormorant italic font-normal text-[34px] sm:text-[42px] tracking-[-0.01em] text-[#6d675d]">
               shaped by the orchard.
             </span>
           </h2>

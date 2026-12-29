@@ -157,11 +157,13 @@ export function OrchardSeasonsSection() {
           </RevealFade>
           <h2
             id="seasons-heading"
-            className="font-cormorant font-medium text-[2.5rem] sm:text-5xl lg:text-[3.5rem] leading-[0.98] tracking-[-0.02em] text-[#1c1b19] sm:text-right"
+            className="font-sans font-semibold text-[2rem] sm:text-[2.6rem] lg:text-[3rem] leading-[1.04] tracking-[-0.03em] text-[#1c1b19] sm:text-right"
           >
             <RevealLine delay={0.1}>
               Seasons of{" "}
-              <em className="italic font-normal text-[#625b50]">the year</em>
+              <em className="font-cormorant italic font-normal text-[1.2em] tracking-[-0.01em] text-[#625b50]">
+                the year
+              </em>
             </RevealLine>
           </h2>
         </div>

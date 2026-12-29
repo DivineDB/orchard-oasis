@@ -46,10 +46,13 @@ export function PhotoStripSection() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2
               id="photo-strip-heading"
-              className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-[#2B2824]"
+              className="font-sans font-semibold text-2xl sm:text-3xl tracking-[-0.03em] text-[#2B2824]"
             >
               <RevealLine delay={0.08}>
-                Around <em className="italic font-normal text-[#6d675d]">Orchard Oasis</em>
+                Around{" "}
+                <em className="font-cormorant italic font-normal text-[1.22em] tracking-[-0.01em] text-[#6d675d]">
+                  Orchard Oasis
+                </em>
               </RevealLine>
             </h2>
 

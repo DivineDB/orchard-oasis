@@ -22,14 +22,14 @@ export function StayPageHeader() {
                 The Stay &middot; 4 Heritage Rooms &amp; 1 Mud House
               </p>
             </RevealFade>
-            <h1 className="font-cormorant font-medium text-[2.35rem] sm:text-5xl lg:text-[4rem] leading-[1.05] tracking-[-0.02em] text-wire-ink">
+            <h1 className="font-sans font-semibold text-[2rem] sm:text-[2.7rem] lg:text-[3.35rem] leading-[1.08] tracking-[-0.03em] text-wire-ink">
               <RevealLine immediate delay={0.12}>
                 Rooms &amp; quiet spaces
               </RevealLine>
               <RevealLine
                 immediate
                 delay={0.22}
-                className="italic font-normal text-[#6d675d]"
+                className="font-cormorant italic font-normal text-[1.16em] tracking-[-0.01em] text-[#6d675d]"
               >
                 crafted for unhurried mountain nights.
               </RevealLine>

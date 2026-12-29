@@ -51,10 +51,12 @@ export function StayPreviewSection() {
                 The Stay
               </p>
             </RevealFade>
-            <h2 className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
+            <h2 className="font-sans font-semibold text-2xl sm:text-3xl tracking-[-0.03em] text-wire-ink">
               <RevealLine delay={0.1}>
                 Rooms &amp;{" "}
-                <em className="italic font-normal text-[#6d675d]">spaces</em>
+                <em className="font-cormorant italic font-normal text-[1.22em] tracking-[-0.01em] text-[#6d675d]">
+                  spaces
+                </em>
               </RevealLine>
             </h2>
           </div>

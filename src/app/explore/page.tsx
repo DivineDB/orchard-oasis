@@ -32,11 +32,15 @@ export default function ExplorePage() {
                   Mukteshwar &middot; 2,285 m
                 </p>
               </RevealFade>
-              <h1 className="font-cormorant font-medium text-4xl sm:text-5xl lg:text-[4rem] leading-[1.04] tracking-[-0.02em] text-wire-ink">
+              <h1 className="font-sans font-semibold text-[2rem] sm:text-[2.7rem] lg:text-[3.35rem] leading-[1.08] tracking-[-0.03em] text-wire-ink">
                 <RevealLine immediate delay={0.12}>
                   Explore Mukteshwar
                 </RevealLine>
-                <RevealLine immediate delay={0.22} className="italic font-normal text-[#6d675d]">
+                <RevealLine
+                  immediate
+                  delay={0.22}
+                  className="font-cormorant italic font-normal text-[1.14em] tracking-[-0.01em] text-[#6d675d]"
+                >
                   quiet mornings at Orchard Oasis, open trails beyond.
                 </RevealLine>
               </h1>
@@ -113,9 +117,12 @@ export default function ExplorePage() {
                   Plan Your Days
                 </p>
               </RevealFade>
-              <h2 className="font-cormorant font-medium text-3xl sm:text-4xl lg:text-[3.1rem] leading-[1.06] tracking-[-0.02em] text-wire-ink">
+              <h2 className="font-sans font-semibold text-2xl sm:text-3xl lg:text-[2.6rem] leading-[1.08] tracking-[-0.03em] text-wire-ink">
                 <RevealLine delay={0.12}>Leave the itinerary loose.</RevealLine>
-                <RevealLine delay={0.22} className="italic font-normal text-[#6d675d]">
+                <RevealLine
+                  delay={0.22}
+                  className="font-cormorant italic font-normal text-[1.16em] tracking-[-0.01em] text-[#6d675d]"
+                >
                   We&rsquo;ll point you toward the best light.
                 </RevealLine>
               </h2>

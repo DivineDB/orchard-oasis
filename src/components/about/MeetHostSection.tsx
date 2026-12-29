@@ -106,10 +106,13 @@ export function MeetHostSection() {
           </RevealFade>
           <h2
             id="meet-family-heading"
-            className="font-cormorant font-medium text-[34px] sm:text-[48px] md:text-[56px] leading-[1.02] tracking-[-0.015em]"
+            className="font-sans font-semibold text-[28px] sm:text-[38px] md:text-[46px] leading-[1.06] tracking-[-0.03em] text-wire-ink"
           >
             <RevealLine delay={0.1}>Meet the</RevealLine>
-            <RevealLine delay={0.2} className="italic font-normal text-[#6d675d]">
+            <RevealLine
+              delay={0.2}
+              className="font-cormorant italic font-normal text-[1.18em] tracking-[-0.01em] text-[#6d675d]"
+            >
               Bhatt family
             </RevealLine>
           </h2>

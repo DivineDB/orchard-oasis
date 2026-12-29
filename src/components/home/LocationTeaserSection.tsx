@@ -17,8 +17,11 @@ export function LocationTeaserSection() {
         {/* Minimal "Reaching us" heading + top-right coordinates aligned over the image */}
         <div className="grid grid-cols-1 lg:grid-cols-[72fr_28fr] gap-8 lg:gap-10">
           <div className="lg:pl-10 flex items-baseline justify-between gap-4">
-            <h2 className="font-cormorant font-medium text-3xl sm:text-4xl tracking-[-0.015em] text-wire-ink">
-              Reaching <em className="italic font-normal text-[#6d675d]">us</em>
+            <h2 className="font-sans font-semibold text-2xl sm:text-3xl tracking-[-0.03em] text-wire-ink">
+              Reaching{" "}
+              <em className="font-cormorant italic font-normal text-[1.22em] tracking-[-0.01em] text-[#6d675d]">
+                us
+              </em>
             </h2>
             <p className="text-[10.5px] font-sans tabular-nums tracking-[0.08em] text-wire-muted">
               29.47° N, 79.65° E

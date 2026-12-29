@@ -106,16 +106,16 @@ export function FinalInquiryBanner({
             </RevealFade>
 
             <h2
-              className={`font-cormorant font-medium leading-[1.02] tracking-[-0.02em] ${
+              className={`font-sans font-semibold leading-[1.06] tracking-[-0.03em] ${
                 isWall
-                  ? "text-[2.65rem] sm:text-[3.4rem] lg:text-[4rem] text-[#fbf6ee] drop-shadow-[0_2px_18px_rgba(26,9,6,0.3)]"
-                  : "text-[2.45rem] sm:text-5xl lg:text-[3.45rem] text-[#faf8f5]"
+                  ? "text-[2.25rem] sm:text-[2.85rem] lg:text-[3.35rem] text-[#fbf6ee] drop-shadow-[0_2px_18px_rgba(26,9,6,0.3)]"
+                  : "text-[2.1rem] sm:text-[2.65rem] lg:text-[3rem] text-[#faf8f5]"
               }`}
             >
               <RevealLine delay={0.1}>Come slow down in the</RevealLine>
               <RevealLine
                 delay={0.2}
-                className={`italic font-normal ${
+                className={`font-cormorant italic font-normal text-[1.18em] tracking-[-0.01em] ${
                   isWall ? "text-[#f2dcc0]" : "text-[#e9e2d6]"
                 }`}
               >
