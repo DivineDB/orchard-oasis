@@ -6,13 +6,13 @@ const GOOGLE_MAPS_URL =
 /**
  * HOME SECTION 6: Location Teaser
  * Full-width editorial spread on #FAF7F2:
- * - Minimal "Reaching us" section heading + coordinates at the top-right of the image
+ * - Minimal "Reaching us" section heading + coordinates
  * - Left (~72%): Clear daytime landscape photo touching the left-most edge
- * - Right (~28%): Transparent floating map + taller editorial text block bottom-aligned with photo
+ * - Right (~28%): Clean topographic Mukteshwar map (no overlap) + editorial text block
  */
 export function LocationTeaserSection() {
   return (
-    <section className="bg-[#FAF7F2] border-b border-wire-border pt-16 pb-16 md:pt-20 md:pb-24 overflow-x-clip">
+    <section className="bg-[#FAF7F2] border-b border-wire-border pt-14 pb-12 md:pt-18 md:pb-16 overflow-x-clip">
       <div className="w-full px-6 sm:px-8 lg:pl-0 lg:pr-10 space-y-5">
         {/* Minimal "Reaching us" heading + top-right coordinates aligned over the image */}
         <div className="grid grid-cols-1 lg:grid-cols-[72fr_28fr] gap-8 lg:gap-10">
@@ -30,10 +30,10 @@ export function LocationTeaserSection() {
           <div className="hidden lg:block" />
         </div>
 
-        {/* Asymmetric Editorial Spread */}
-        <div className="grid grid-cols-1 lg:grid-cols-[72fr_28fr] gap-10 lg:gap-10 items-end">
-          {/* 1. Left Column (~72%): Full-bleed Left Photo */}
-          <div className="order-1 relative aspect-[16/10] w-full rounded-none overflow-hidden">
+        {/* Asymmetric Editorial Spread — photo fills exact column height with zero blank gap */}
+        <div className="grid grid-cols-1 lg:grid-cols-[72fr_28fr] gap-10 lg:gap-10 items-stretch">
+          {/* 1. Left Column (~72%): Full-bleed Left Photo matching right column height */}
+          <div className="order-1 relative aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[540px] w-full rounded-none overflow-hidden">
             <Image
               src="/img/hero-day.webp"
               alt="Orchard Oasis Mukteshwar daytime view"
@@ -44,21 +44,22 @@ export function LocationTeaserSection() {
             />
           </div>
 
-          {/* 2. Right Column (~28%): Floating Map + Bottom-Aligned Editorial Text */}
-          <div className="order-2 flex flex-col justify-between gap-8 lg:gap-10">
-            {/* Floating Transparent Map */}
+          {/* 2. Right Column (~28%): Overlapping Topo Map + Editorial Text */}
+          <div className="order-2 flex flex-col justify-between gap-6 lg:gap-8">
+            {/* Floating Transparent Topo Map (Map 2 only, subtly overlapping photo edge) */}
             <a
               href={GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open The Orchard Oasis Mukteshwar in Google Maps"
-              className="order-3 lg:order-1 block w-full max-w-sm mx-auto lg:mx-0 lg:max-w-[440px] lg:-ml-44 lg:-mt-24 relative z-10 hover:opacity-80 transition-opacity"
+              className="order-3 lg:order-1 block w-full max-w-[340px] mx-auto lg:mx-0 lg:w-[130%] lg:max-w-[400px] lg:-ml-28 lg:-mt-20 relative z-10 hover:opacity-85 transition-opacity"
             >
               <Image
-                src="/img/uttarakhand-mukteshwar-map.svg"
-                alt="Map of Uttarakhand highlighting Dehradun and Mukteshwar"
-                width={460}
-                height={310}
+                src="/img/map-mukteshwar-topo.webp"
+                alt="Topographic map showing Nainital, Bhimtal, and Mukteshwar"
+                width={1698}
+                height={1535}
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 340px, 34vw"
                 className="w-full h-auto"
               />
             </a>
@@ -66,12 +67,14 @@ export function LocationTeaserSection() {
             {/* Editorial Copy Stack */}
             <div className="order-2 lg:order-2 space-y-6">
               <div className="space-y-2.5">
-                <h3 className="font-cormorant font-medium text-[26px] sm:text-3xl text-wire-ink leading-[1.16] tracking-[-0.015em]">
-                  Mukteshwar,
+                <h3 className="font-sans font-semibold text-[24px] sm:text-[28px] text-wire-ink leading-[1.12] tracking-[-0.025em]">
+                  Orchard Oasis,
                   <br />
-                  a quiet orchard stay
-                  <br />
-                  in the hills.
+                  <span className="font-cormorant italic font-normal text-[1.18em] tracking-[-0.01em] text-[#6d675d]">
+                    a quiet orchard stay
+                    <br />
+                    in Mukteshwar.
+                  </span>
                 </h3>
                 <p className="text-[14.5px] sm:text-[15px] font-normal text-[#4e4941] leading-[1.68]">
                   144, Bhatt Estate, Darima
@@ -82,11 +85,12 @@ export function LocationTeaserSection() {
                 </p>
               </div>
 
-              <div className="space-y-3.5 text-[14px] sm:text-[14px] text-[#4e4941] leading-[1.74]">
+              <div className="space-y-3.5 text-[14px] text-[#4e4941] leading-[1.74]">
                 <p>
-                  Set on a quiet orchard slope in the Kumaon hills, the homestay
-                  is an easy 1.5 km walk from Chauli Ki Jali and Mukteshwar
-                  Mahadev Temple.
+                  Reached by a gentle 700 m walk down from the main road, the
+                  homestay sits on a quiet orchard slope in the Kumaon
+                  hills&mdash;an easy 1.5 km walk from Chauli Ki Jali and
+                  Mukteshwar Mahadev Temple.
                 </p>
                 <p>
                   Reachable via a 2 hour drive from Kathgodam Railway Station,

@@ -199,8 +199,9 @@ export default function StayPage() {
 
       {/* Closing CTA Banner */}
       <FinalInquiryBanner
-        backgroundImage="/img/stay/cta-sunset-clouds.webp"
-        objectPositionClass="object-[center_52%]"
+        variant="wall"
+        backgroundImage="/img/cta-brick-wall.webp"
+        objectPositionClass="object-[78%_50%]"
         whatsAppMessage="Hi Orchard Oasis, I was browsing the rooms & Mud House and would love to check availability."
       />
     </ExplorePageShell>

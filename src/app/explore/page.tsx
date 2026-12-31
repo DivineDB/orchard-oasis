@@ -155,8 +155,9 @@ export default function ExplorePage() {
 
       {/* Closing CTA Banner */}
       <FinalInquiryBanner
-        backgroundImage="/img/explore-sunset.webp"
-        objectPositionClass="object-[center_48%]"
+        variant="wall"
+        backgroundImage="/img/cta-brick-wall.webp"
+        objectPositionClass="object-[78%_50%]"
         whatsAppMessage="Hi Orchard Oasis, I was exploring Mukteshwar spots on your site and would love to plan a trip."
       />
     </ExplorePageShell>

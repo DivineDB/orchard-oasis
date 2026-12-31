@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { StorySplitSection } from "@/components/about/StorySplitSection";
 import { MeetHostSection } from "@/components/about/MeetHostSection";
 import { OrchardCollageSection } from "@/components/home/OrchardCollageSection";
-import { OrchardSeasonsSection } from "@/components/about/OrchardSeasonsSection";
 import { PhotoStripSection } from "@/components/about/PhotoStripSection";
 import { FinalInquiryBanner } from "@/components/home/FinalInquiryBanner";
 import { ExplorePageShell } from "@/components/explore/ExploreMotion";
@@ -20,11 +19,11 @@ export default function AboutPage() {
         <StorySplitSection />
         <MeetHostSection />
         <OrchardCollageSection />
-        <OrchardSeasonsSection />
         <PhotoStripSection />
         <FinalInquiryBanner
-          backgroundImage="/img/stay/mud-clouds.webp"
-          objectPositionClass="object-[center_45%]"
+          variant="wall"
+          backgroundImage="/img/cta-brick-wall.webp"
+          objectPositionClass="object-[78%_50%]"
           whatsAppMessage="Hi Orchard Oasis, I read about your home and family story and would love to plan a stay."
         />
       </div>

@@ -1,9 +1,8 @@
 "use client";
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRef } from "react";
 import {
   EDITORIAL_EASE,
@@ -17,22 +16,20 @@ interface FinalInquiryBannerProps {
   backgroundImage?: string;
   objectPositionClass?: string;
   whatsAppMessage?: string;
-  /** Visual variant: "wall" showcases the terracotta Aipan art unobstructed on the right. */
+  /** Visual variant: "wall" keeps the watercolor brick & Aipan art crisp and unobstructed. */
   variant?: "wall" | "classic";
 }
 
 /**
- * HOME / STAY / ABOUT / EXPLORE: Final Inquiry Banner
- * - "wall" (default for main homepage CTA): full-bleed terracotta brick & Kumaoni Aipan
- *   art illustration with warm chalk-ivory typography on the left, keeping the hanging
- *   circular art piece unobstructed on the right.
+ * Global Inquiry Banner (Home / Stay / About / Explore)
+ * - "wall": compact, minimal typography over the crisp solid terracotta brick & Aipan wall.
  * - "classic": atmospheric mountain backdrop with floating white guest review card.
  */
 export function FinalInquiryBanner({
-  backgroundImage = "/img/inquiry-cta-wall.webp",
-  objectPositionClass = "object-[72%_50%]",
+  backgroundImage = "/img/cta-brick-wall.webp",
+  objectPositionClass = "object-[80%_50%]",
   whatsAppMessage = "Hi Orchard Oasis, I'd love to check availability and rates for a stay.",
-  variant = "classic",
+  variant = "wall",
 }: FinalInquiryBannerProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: false, amount: "some" });
@@ -45,30 +42,32 @@ export function FinalInquiryBanner({
       aria-label="Plan Your Stay"
       className={`relative overflow-hidden border-t ${
         isWall
-          ? "border-[#542219]/40 bg-[#6e2c21]"
+          ? "border-[#5e261b]/30 bg-[#8d3f2f]"
           : "border-wire-border/70 bg-[#9aaab8]"
       }`}
     >
-      {/* Backdrop with gentle settle */}
+      {/* Edge-to-edge crisp brick wall backdrop */}
       <motion.div
         aria-hidden="true"
-        initial={reduced ? { scale: 1 } : { scale: 1.04 }}
-        animate={inView || reduced ? { scale: 1 } : { scale: 1.04 }}
-        transition={{ duration: 1.2, ease: EDITORIAL_EASE }}
+        initial={reduced ? { scale: 1 } : { scale: 1.02 }}
+        animate={inView || reduced ? { scale: 1 } : { scale: 1.02 }}
+        transition={{ duration: 1.1, ease: EDITORIAL_EASE }}
         className="absolute inset-0 will-change-transform"
       >
         <Image
           src={backgroundImage}
           alt=""
           fill
-          quality={90}
+          unoptimized
           sizes="100vw"
-          className={`object-cover ${objectPositionClass}`}
+          className={`object-cover object-[72%_50%] ${
+            isWall ? "lg:object-[80%_50%]" : objectPositionClass
+          }`}
         />
         {isWall ? (
           <>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#28100b]/82 via-[#3a1710]/52 to-transparent lg:via-[#3a1710]/38" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#260f0a]/42 via-transparent to-[#260f0a]/16" />
+            <div className="absolute inset-0 bg-[#220d08]/28 sm:hidden" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#220d08]/58 via-[#220d08]/28 to-transparent lg:via-[#220d08]/16" />
           </>
         ) : (
           <>
@@ -82,129 +81,94 @@ export function FinalInquiryBanner({
       <div
         className={`relative z-10 wire-container ${
           isWall
-            ? "py-20 sm:py-24 lg:py-28 min-h-[500px] lg:min-h-[560px] flex items-center"
+            ? "py-12 sm:py-16 lg:py-20 min-h-[260px] sm:min-h-[320px] lg:min-h-[360px] flex items-center"
             : "py-16 sm:py-20 lg:py-24"
         }`}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
-          {/* Left: Eyebrow Badge, Headline, Copy, Buttons (and inline Aipan-chalk quote for wall variant) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+          {/* Refined editorial left copy + single confident CTA paired with quiet WhatsApp action */}
           <div
             className={`${
-              isWall ? "lg:col-span-7 max-w-[580px]" : "lg:col-span-6 max-w-xl"
+              isWall ? "lg:col-span-8 max-w-[640px]" : "lg:col-span-6 max-w-xl"
             } space-y-5`}
           >
-            <RevealFade delay={0.04} y={10}>
-              <span
-                className={`inline-flex items-center px-3.5 py-1.5 text-[10px] font-sans uppercase tracking-[0.24em] font-medium ${
-                  isWall
-                    ? "bg-[#fbf6ee]/95 text-[#3b1912] border border-[#fbf6ee]/40"
-                    : "bg-[#faf8f5]/92 text-wire-ink"
-                }`}
-              >
-                Plan Your Stay
-              </span>
-            </RevealFade>
+            {isWall ? (
+              <RevealFade delay={0.04} y={8}>
+                <p className="inline-flex items-center gap-3 text-[10.5px] font-sans uppercase tracking-[0.22em] text-[#f2dcc0]/90">
+                  <span
+                    aria-hidden="true"
+                    className="w-7 h-px bg-[#f2dcc0]/65 shrink-0"
+                  />
+                  <span>Mukteshwar &middot; Est. 1918</span>
+                </p>
+              </RevealFade>
+            ) : (
+              <RevealFade delay={0.04} y={10}>
+                <span className="inline-flex items-center px-3.5 py-1.5 text-[10px] font-sans uppercase tracking-[0.24em] font-medium bg-[#faf8f5]/92 text-wire-ink">
+                  Plan Your Stay
+                </span>
+              </RevealFade>
+            )}
 
             <h2
-              className={`font-sans font-semibold leading-[1.06] tracking-[-0.03em] ${
+              className={`font-sans font-semibold leading-[1.05] tracking-[-0.035em] ${
                 isWall
-                  ? "text-[2.25rem] sm:text-[2.85rem] lg:text-[3.35rem] text-[#fbf6ee] drop-shadow-[0_2px_18px_rgba(26,9,6,0.3)]"
+                  ? "text-[1.9rem] sm:text-[2.55rem] lg:text-[3.05rem] text-[#fffaf2]"
                   : "text-[2.1rem] sm:text-[2.65rem] lg:text-[3rem] text-[#faf8f5]"
               }`}
             >
-              <RevealLine delay={0.1}>Come slow down in the</RevealLine>
+              <RevealLine delay={0.08}>Come slow down</RevealLine>
               <RevealLine
-                delay={0.2}
-                className={`font-cormorant italic font-normal text-[1.18em] tracking-[-0.01em] ${
-                  isWall ? "text-[#f2dcc0]" : "text-[#e9e2d6]"
+                delay={0.16}
+                className={`font-cormorant italic font-normal text-[1.22em] leading-[1.06] tracking-[-0.01em] ${
+                  isWall ? "text-[#f5e3c8]" : "text-[#e9e2d6]"
                 }`}
               >
-                Kumaon hills.
+                in the Kumaon hills.
               </RevealLine>
             </h2>
 
-            <RevealFade delay={0.24} y={12}>
+            <RevealFade delay={0.22} y={10}>
               <p
-                className={`font-editorial text-[15.5px] sm:text-[17px] leading-[1.68] max-w-[44ch] ${
-                  isWall ? "text-[#f6ece0]/92" : "text-[#f2eee7]/90"
+                className={`font-sans text-[14px] sm:text-[15px] leading-[1.6] ${
+                  isWall
+                    ? "text-[#fff7eb]/88 max-w-[44ch]"
+                    : "text-[#f2eee7]/90 max-w-[44ch]"
                 }`}
               >
-                Share your preferred dates and we will reply personally with
-                availability, room suggestions, and seasonal rates.
+                Message us your dates and we&rsquo;ll help plan a quiet,
+                unhurried stay in the orchard.
               </p>
             </RevealFade>
 
-            <RevealFade delay={0.3} y={12}>
-              <div className="flex flex-col sm:flex-row gap-3 pt-2 w-full sm:w-auto">
-                <Link
-                  href="/inquire"
-                  className={`group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 border text-[10.5px] uppercase tracking-[0.22em] font-medium transition-colors duration-300 ${
-                    isWall
-                      ? "bg-[#fbf6ee] text-[#2c120d] border-[#fbf6ee] hover:bg-[#f2dcc0] hover:border-[#f2dcc0]"
-                      : "bg-[#faf8f5] text-wire-ink border-[#faf8f5] hover:bg-[#efe9de] hover:border-[#efe9de]"
-                  }`}
-                >
-                  <span>Send Inquiry</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
+            <RevealFade delay={0.28} y={10}>
+              <div className="pt-2">
                 <a
                   href={`https://wa.me/917454806930?text=${encodeURIComponent(
                     whatsAppMessage
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 backdrop-blur-sm border text-[10.5px] uppercase tracking-[0.22em] font-medium transition-colors duration-300 ${
+                  className={`group inline-flex items-center gap-3 pb-2.5 border-b-[1.5px] text-[12.5px] font-sans uppercase tracking-[0.16em] font-bold transition-opacity duration-300 hover:opacity-80 ${
                     isWall
-                      ? "bg-[#2c120d]/35 text-[#fbf6ee] border-[#fbf6ee]/55 hover:bg-[#fbf6ee]/15 hover:border-[#fbf6ee]"
-                      : "bg-[#141311]/25 text-[#faf8f5] border-[#faf8f5]/55 hover:bg-[#faf8f5]/15 hover:border-[#faf8f5]"
+                      ? "text-[#fffaf2] border-[#fffaf2]/85"
+                      : "text-[#faf8f5] border-[#faf8f5]/85"
                   }`}
                 >
-                  <span>WhatsApp</span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  <span>Book your stay</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 stroke-[2.25] transition-transform duration-300 group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </a>
               </div>
             </RevealFade>
-
-            {/* Minimal Aipan-chalk guest quote inside left column so the art plate stays unobstructed */}
-            {isWall && (
-              <RevealFade delay={0.36} y={12}>
-                <figure className="pt-6 mt-6 border-t border-[#fbf6ee]/22 max-w-[490px] space-y-3">
-                  <blockquote className="font-hand text-[22px] sm:text-[26px] leading-[1.3] text-[#fbf6ee]/95">
-                    &ldquo;Extremely peaceful, clean, and relaxing. It feels
-                    like staying at a loved one&rsquo;s home.&rdquo;
-                  </blockquote>
-                  <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                    <div
-                      className="flex items-center gap-0.5 text-[#f0be59]"
-                      aria-label="Rated 5 out of 5 stars"
-                    >
-                      {STARS.map((star) => (
-                        <Star
-                          key={star}
-                          className="h-3.5 w-3.5 fill-current stroke-none"
-                          aria-hidden="true"
-                        />
-                      ))}
-                    </div>
-                    <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-[#f2e2ce]/85">
-                      Deepanshu Pandey &middot; Verified Guest
-                    </span>
-                  </figcaption>
-                </figure>
-              </RevealFade>
-            )}
           </div>
 
-          {/* Right: Unobstructed spacer for Aipan art plate on "wall" variant, or floating review card on "classic" */}
+          {/* Right spacer keeps the hanging Aipan plaque completely clear */}
           {isWall ? (
             <div
-              className="hidden lg:block lg:col-span-5"
+              className="hidden lg:block lg:col-span-4"
               aria-hidden="true"
             />
           ) : (
@@ -280,3 +244,4 @@ export function FinalInquiryBanner({
     </section>
   );
 }
+
