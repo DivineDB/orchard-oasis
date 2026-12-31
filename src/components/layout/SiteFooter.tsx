@@ -25,14 +25,11 @@ const WHATSAPP_RESERVE_URL =
   "https://wa.me/917454806930?text=Hi%20Orchard%20Oasis%2C%20I%27d%20love%20to%20reserve%20a%20stay%20in%20Mukteshwar.";
 
 const EXPLORE_LINKS: readonly { href: string; label: string; external?: boolean }[] = [
-  { href: "/stay", label: "The Homestay" },
-  { href: "/about", label: "Orchard & Kitchen" },
+  { href: "/stay", label: "The Stay" },
+  { href: "/about", label: "About" },
+  { href: "/explore", label: "Explore" },
   { href: "/Our%20Kitchen%20Menu.pdf", label: "Our Food Menu", external: true },
-  { href: "/explore", label: "Experiences" },
-  { href: "/explore#nearby-spots", label: "Local Trails" },
-  { href: "/inquire#getting-here", label: "Getting Here" },
-  { href: "/inquire", label: "Rates & Booking" },
-  { href: "https://wa.me/917454806930", label: "WhatsApp", external: true },
+  { href: "/inquire", label: "Inquire" },
 ];
 
 /**
